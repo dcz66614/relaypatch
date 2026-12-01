@@ -1,0 +1,94 @@
+{
+ "acceptance": "artifacts/R8/release_acceptance.md",
+ "candidate_wheel": {
+  "bytes": 133312,
+  "entries": 41,
+  "file": "artifacts/R8/release_candidate/relaypatch-0.0.1-py3-none-any.whl",
+  "sha256": "6e865d4de275e6dc33e122cb5f82b2ebe275a81482bcda099a191c5439039b97"
+ },
+ "experiment": "R8 release-candidate acceptance",
+ "freeze": {
+  "MANIFEST.sha256": {
+   "note": "root freeze snapshot; NOT modified by this task",
+   "sha256": "d03676156393ae2829108402209f328672046ca079a685bd9b3da087c6a58645"
+  },
+  "artifacts/R1/review_package.md": {
+   "bytes": 74787,
+   "sha256": "28ceb170b718fbae7bde908f76624d56df86c39bd8d4b791c4ba31c52149df8c"
+  },
+  "artifacts/W12/live3.md": {
+   "bytes": 36528,
+   "sha256": "019b3ea6b3e3ce93fa38981c050eeb40200baa98b156a5d1771195dd079912ee"
+  },
+  "artifacts/W13/report.json": {
+   "bytes": 36310,
+   "sha256": "8a8114d3f687e4ffb9932d56a6eb9fbc58149182f00ac82056a03fd4bf46250c"
+  },
+  "artifacts/W13/report_validation.json": {
+   "bytes": 3141,
+   "sha256": "3e61b3cc2d015d7677ee31745bfd51ea8dc8846bf43a59bcee9dd3fc82e5e7fe"
+  },
+  "artifacts/W13/validate_report.py": {
+   "bytes": 25615,
+   "sha256": "3dd5bd6e780de63d244a57e934287ff58d412ce01f9b0fc0f01e3aa08363a360"
+  },
+  "artifacts/W14/release_decision.md": {
+   "bytes": 27571,
+   "sha256": "5cfd5898d46ef1633c8c38b77582d13aa409d4f98ede9525fc068be1f6ecf70d"
+  },
+  "relaypatch/examples/report.html": {
+   "bytes": 29271,
+   "sha256": "1fd5393f5eb18335999a35084d66da2146b59d112b8ec1339c08f11876fcd609"
+  },
+  "relaypatch/relaypatch/report.py": {
+   "bytes": 56763,
+   "sha256": "9463bdd51c952f7595a69d0f03b7be42a206341ae83813df8cad407778f49d2a"
+  },
+  "relaypatch/relaypatch/verification/verifiers.py": {
+   "bytes": 83864,
+   "sha256": "b860cdb7496823aac16b976776dc4151ed83ba59e87d64141112fd56f2452fb8"
+  },
+  "relaypatch/tests/test_recovery.py": {
+   "bytes": 75117,
+   "sha256": "11e387c3d9e15850529bccd9005e9ea60b12bf18a12cb3bd38ce465992bc852b"
+  }
+ },
+ "live_probe": {
+  "evidence": "artifacts/R6/live_probe_exemption.md",
+  "exempted": true,
+  "ran": false,
+  "reason": "P1-R5-02: adapter modules 5/5 byte-identical to W14 probe-passed wheel; re-checked R8 vs R7 wheel by Worker D"
+ },
+ "superseded_wheels_not_candidates": [
+  {
+   "bytes": 103662,
+   "file": "relaypatch/dist/relaypatch-0.0.1-py3-none-any.whl",
+   "note": "W14 wheel; probe-passed, kept for exemption linkage; NOT a candidate",
+   "sha256": "a0c54013acdacfb751514810aa3f9ce5f278269e0ec502b60362f0366b46a825"
+  },
+  {
+   "bytes": 103662,
+   "file": "artifacts/W14/release_candidate/relaypatch-0.0.1-py3-none-any.whl",
+   "note": "W14 wheel copy; NOT a candidate",
+   "sha256": "a0c54013acdacfb751514810aa3f9ce5f278269e0ec502b60362f0366b46a825"
+  },
+  {
+   "bytes": 124292,
+   "file": "artifacts/R5/release_candidate/relaypatch-0.0.1-py3-none-any.whl",
+   "note": "R5 wheel; SUPERSEDED; not deleted, not renamed",
+   "sha256": "6e1f579a63f7d2fbdb743b595b051e6e966b9c6b2f3e2e12200a36049923d1a7"
+  },
+  {
+   "bytes": 125927,
+   "file": "artifacts/R6/release_candidate/relaypatch-0.0.1-py3-none-any.whl",
+   "note": "R6 wheel; SUPERSEDED; not deleted, not renamed",
+   "sha256": "f6cb106ad092c75fb5f46455d73e5ff06e30353fd625fa2871c89a190fb376aa"
+  },
+  {
+   "bytes": 127932,
+   "file": "artifacts/R7/release_candidate/relaypatch-0.0.1-py3-none-any.whl",
+   "note": "R7 wheel; SUPERSEDED by the R8 candidate; not deleted, not renamed",
+   "sha256": "2887c2531709b750370e068ee303e520922e23ba66a28683f515e2e721dad209"
+  }
+ ]
+}

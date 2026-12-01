@@ -1,0 +1,76 @@
+COMMAND: cd relaypatch && python3 /tmp/r14_repro1.py && python3 /tmp/r14_repro2.py
+COMMAND: cd relaypatch && python3 -m unittest discover -s tests -k test_r14 -v
+COMMAND: cd relaypatch && python3 -m unittest tests.test_recovery.ExecutionSafetyTests.test_r12_expired_lease_not_reused_when_proc_scan_fails -v
+COMMAND: cd relaypatch && python3 -m unittest discover -s tests -v (full suite; output appended separately)
+DATE: 2026-11-30 17:35:01 UTC
+PRODUCT verifiers.py (R14 fixed): e5bb00f4bcd34f70a055a8bd06302a44037067953cde6c0ae17ad45b0c0ed618  relaypatch/relaypatch/verification/verifiers.py
+TESTS test_recovery.py (R14 tests + updated R12 proc-fail test): 8869fab060f6e5430d3a62aba31dcda67ff00e70772de8e582ca084cc3159149  relaypatch/tests/test_recovery.py
+NOTE: R14 fix applied (postfix run). All 13 new tests and the updated R12 proc-fail test must PASS here; both GPT repros must reverse.
+
+===== REPRO 1 (GPT R13 verdict section 1.2, verbatim conditions) =====
+candidate_has_passwd_account=False
+holder_pid=18342
+holder_status_readable_before_injection=True
+strict_scan_after_injection=None
+uid_in_use_after_injection=None
+id_usable_after_injection=False
+preconditions:
+  caller_alive=True
+  holder_uid=60000
+  R11_namespace_fields_absent=True
+  lease_expired=True
+strict_scan_unknown=True
+best_effort_uid_in_use=None
+lease_stale=False
+second_acquire_result=RelayError: isolation_violation: no safe sandbox uid available (no usable subordinate range and no free, mappable id in the reserved range 60000-61183); refusing to run
+new_lease_run_id=None
+live_holder_still_running=True
+RESULT:
+IDENTITY_REUSED_WHILE_LIVE_UID_HOLDER_EXISTS=False
+EXIT=0
+
+===== REPRO 2 (GPT R13 verdict section 1.3, verbatim conditions) =====
+caller_alive=True
+sandbox_pid_dead=True
+r11_lease_has_namespaces=False
+strict_scan_contains_live_uid_holder=True
+tree_alive=None
+lease_stale=False
+EXIT=0
+
+===== NEW R14 TESTS, POST-FIX =====
+test_r14_acquire_gid_single_status_eacces_refuses_60000 (test_recovery.ExecutionSafetyTests.test_r14_acquire_gid_single_status_eacces_refuses_60000) ... ok
+test_r14_acquire_gid_single_status_eio_refuses_60000 (test_recovery.ExecutionSafetyTests.test_r14_acquire_gid_single_status_eio_refuses_60000) ... ok
+test_r14_acquire_gid_single_status_eperm_refuses_60000 (test_recovery.ExecutionSafetyTests.test_r14_acquire_gid_single_status_eperm_refuses_60000) ... ok
+test_r14_acquire_proc_listdir_failure_refuses_allocation (test_recovery.ExecutionSafetyTests.test_r14_acquire_proc_listdir_failure_refuses_allocation) ... ok
+test_r14_acquire_uid_single_status_eacces_refuses_60000 (test_recovery.ExecutionSafetyTests.test_r14_acquire_uid_single_status_eacces_refuses_60000) ... ok
+test_r14_acquire_uid_single_status_eio_refuses_60000 (test_recovery.ExecutionSafetyTests.test_r14_acquire_uid_single_status_eio_refuses_60000) ... ok
+test_r14_acquire_uid_single_status_eperm_refuses_60000 (test_recovery.ExecutionSafetyTests.test_r14_acquire_uid_single_status_eperm_refuses_60000) ... ok
+test_r14_bound_dead_tree_live_while_foreign_holder_alive (test_recovery.ExecutionSafetyTests.test_r14_bound_dead_tree_live_while_foreign_holder_alive) ... ok
+test_r14_never_bound_lease_live_while_foreign_holder_alive (test_recovery.ExecutionSafetyTests.test_r14_never_bound_lease_live_while_foreign_holder_alive) ... ok
+test_r14_r11_lease_caller_alive_expired_live_holder_not_stale (test_recovery.ExecutionSafetyTests.test_r14_r11_lease_caller_alive_expired_live_holder_not_stale) ... ok
+test_r14_r11_lease_caller_alive_expired_no_holder_stays_live (test_recovery.ExecutionSafetyTests.test_r14_r11_lease_caller_alive_expired_no_holder_stays_live) ... ok
+test_r14_r11_lease_caller_alive_never_bound_expired_goes_stale (test_recovery.ExecutionSafetyTests.test_r14_r11_lease_caller_alive_never_bound_expired_goes_stale) ... ok
+test_r14_r11_lease_caller_dead_expired_live_holder_not_stale (test_recovery.ExecutionSafetyTests.test_r14_r11_lease_caller_dead_expired_live_holder_not_stale) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.952s
+
+OK
+EXIT=0
+
+===== UPDATED R12 PROC-FAIL TEST, POST-FIX =====
+test_r12_expired_lease_not_reused_when_proc_scan_fails (tests.test_recovery.ExecutionSafetyTests.test_r12_expired_lease_not_reused_when_proc_scan_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 4.894s
+
+OK
+EXIT=0
+
+===== FULL SUITE, POST-FIX (final tree) =====
+COMMAND: cd relaypatch && python3 -m unittest discover -s tests -v
+Ran 385 tests in 207.561s
+OK (skipped=2)
+ExecutionSafetyTests: 102 ok (3 pre-existing ResourceWarning lines for unclosed files, tests still ok; 1 pre-existing skip: host already sets NoNewPrivs=1)
+New R14 tests in this run: 13 ok; updated R12 proc-fail test: ok; all 10 R13 tests: ok.

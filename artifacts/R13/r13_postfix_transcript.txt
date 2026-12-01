@@ -1,0 +1,21 @@
+COMMAND: cd relaypatch && python3 -m unittest discover -s tests -k test_r13 -v
+DATE: 2026-11-30 01:25:32 UTC
+PRODUCT verifiers.py (R13 fixed): 36d19af7acf8fc69a94052e9c118c4699a8a64cfccd70adc04ac2c512d21c572  relaypatch/verification/verifiers.py
+TESTS test_recovery.py (R13 tests, final): 94b6d9b72a7ac3d5f317eb4300d0f7b97bb89e57f1843722a6e0b08228297809  tests/test_recovery.py
+NOTE: R13 fix applied (postfix run). All 10 tests must PASS here.
+
+test_r13_namespace_readlink_eacces_fails_closed (test_recovery.ExecutionSafetyTests.test_r13_namespace_readlink_eacces_fails_closed) ... ok
+test_r13_namespace_readlink_eio_fails_closed (test_recovery.ExecutionSafetyTests.test_r13_namespace_readlink_eio_fails_closed) ... ok
+test_r13_namespace_readlink_eperm_fails_closed (test_recovery.ExecutionSafetyTests.test_r13_namespace_readlink_eperm_fails_closed) ... ok
+test_r13_no_namespace_dead_bootstrap_is_unknown_not_dead (test_recovery.ExecutionSafetyTests.test_r13_no_namespace_dead_bootstrap_is_unknown_not_dead) ... ok
+test_r13_r11_lease_with_live_uid_holder_blocks_second_acquire (test_recovery.ExecutionSafetyTests.test_r13_r11_lease_with_live_uid_holder_blocks_second_acquire) ... ok
+test_r13_strict_gid_scan_single_entry_eacces_returns_unknown (test_recovery.ExecutionSafetyTests.test_r13_strict_gid_scan_single_entry_eacces_returns_unknown) ... ok
+test_r13_strict_gid_scan_single_entry_eperm_returns_unknown (test_recovery.ExecutionSafetyTests.test_r13_strict_gid_scan_single_entry_eperm_returns_unknown) ... ok
+test_r13_strict_uid_scan_single_entry_eacces_returns_unknown (test_recovery.ExecutionSafetyTests.test_r13_strict_uid_scan_single_entry_eacces_returns_unknown) ... ok
+test_r13_strict_uid_scan_single_entry_eio_returns_unknown (test_recovery.ExecutionSafetyTests.test_r13_strict_uid_scan_single_entry_eio_returns_unknown) ... ok
+test_r13_strict_uid_scan_single_entry_eperm_returns_unknown (test_recovery.ExecutionSafetyTests.test_r13_strict_uid_scan_single_entry_eperm_returns_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 32.643s
+
+OK

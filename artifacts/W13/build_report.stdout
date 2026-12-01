@@ -1,0 +1,5 @@
+report.json: /home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/artifacts/W13/report.json
+report.html: /home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/examples/report.html
+verdict: PASS
+trace replay all match: True
+events: [('live2_pause', '2026-11-28T13:25:31Z', '2026-11-28T13:31:03Z'), ('live2_pause', '2026-11-28T14:25:34Z', '2026-11-28T14:57:50Z'), ('planned_cutover', '2026-11-28T16:15:04Z', '2026-11-28T16:33:31Z'), ('runner_stopped', '2026-11-28T17:18:15Z', '2026-11-28T17:22:31Z'), ('runner_stopped', '2026-11-28T18:23:55Z', '2026-11-28T18:27:39Z')]

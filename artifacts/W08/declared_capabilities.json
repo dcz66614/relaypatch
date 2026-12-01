@@ -1,0 +1,81 @@
+{
+  "checked_on": "2026-11-23",
+  "note": "SDK versions read from pypi.org/pypi/<package>/json on 2026-11-23 14:33-14:43 UTC. Declared capabilities read from each provider's official docs the same day. session is null for all three: provider-continuable session behaviour is a RelayPatch contract question, not a declared SDK capability, and stays unprobed until a key and budget are authorized. timeout for anthropic is null: not verified against official docs in this session. Native flags default to false until proven.",
+  "providers": [
+    {
+      "declared": {
+        "model_id": true,
+        "session": null,
+        "text": true,
+        "timeout": true,
+        "tools": true,
+        "usage": true
+      },
+      "provider": "openai",
+      "sdk": "openai",
+      "sdk_version": "3.57.0",
+      "source": "https://pypi.org/project/openai/",
+      "probed": {
+        "text": true,
+        "tools": null,
+        "usage": true,
+        "timeout": true,
+        "model_id": true,
+        "session": null
+      },
+      "probe_evidence": "sha256:98ba215fe90f8280ef456fd4ce98dccb79b9c786ee18c9b719c021a14ce68e57"
+    },
+    {
+      "declared": {
+        "model_id": true,
+        "session": null,
+        "text": true,
+        "timeout": null,
+        "tools": true,
+        "usage": true
+      },
+      "provider": "anthropic",
+      "sdk": "anthropic",
+      "sdk_version": "2.12.0",
+      "source": "https://pypi.org/project/anthropic/"
+    },
+    {
+      "declared": {
+        "model_id": true,
+        "session": null,
+        "text": true,
+        "timeout": true,
+        "tools": true,
+        "usage": true
+      },
+      "provider": "gemini",
+      "sdk": "google-genai",
+      "sdk_version": "3.6.1",
+      "source": "https://pypi.org/project/google-genai/"
+    },
+    {
+      "provider": "deepseek",
+      "sdk": "openai",
+      "sdk_version": "3.57.0",
+      "source": "https://api-docs.deepseek.com/api/create-chat-completion",
+      "declared": {
+        "text": true,
+        "tools": true,
+        "usage": true,
+        "timeout": true,
+        "model_id": true,
+        "session": null
+      },
+      "note": "No own Python SDK: DeepSeek docs specify the OpenAI SDK with base_url https://api.deepseek.com/v1. Documented models at check time: deepseek-flash, deepseek-v4-pro. Added 2026-11-24 per Sam's choice (OpenAI + DeepSeek) in place of the plan's Anthropic/Gemini alternates.",
+      "probed": {
+        "text": true,
+        "tools": null,
+        "usage": true,
+        "timeout": true,
+        "model_id": true,
+        "session": null
+      },
+      "probe_evidence": "sha256:98ba215fe90f8280ef456fd4ce98dccb79b9c786ee18c9b719c021a14ce68e57"
+    }
+  ]
+}

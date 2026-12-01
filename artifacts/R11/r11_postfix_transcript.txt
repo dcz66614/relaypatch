@@ -1,0 +1,28 @@
+CANDIDATES (('unshare', '-m', '-n', '-p', '-f', '-i'), ('unshare', '-U', '-n', '-p', '-f', '-i'))
+MQ_NAME /relaypatch-r11-mq-8765 SYSV_KEY 0x5100223d SECRET R11_IPC_SECRET_8765
+HOST_IPCNS ipc:[4026532497]
+=== RUN A stdout ===
+IPCNS ipc:[4026532876]
+MQUEUE_LIST
+MQ_CREATED /relaypatch-r11-mq-8765
+SYSV_MSG_CREATED 0
+SYSV_SEM_CREATED 0
+SYSV_SHM_CREATED 0
+IPC_CREATED_ALL
+MQUEUE_LIST relaypatch-r11-mq-8765
+=== RUN A stderr ===
+
+RUN A outer uid/gid: 60000 60000 exit: 0
+HOST_CANNOT_SEE_IPC: OK (host mq_open/msgget ENOENT, /dev/mqueue clean)
+=== RUN B stdout ===
+IPCNS ipc:[4026532876]
+MQUEUE_LIST
+MQ_READ DENIED 2
+SYSV_MSG_MISSING 2
+SYSV_SEM_MISSING 2
+SYSV_SHM_MISSING 2
+=== RUN B stderr ===
+
+RUN B outer uid/gid: 60000 60000 exit: 0
+LEAKED: False
+IDENTITY_REUSED: True

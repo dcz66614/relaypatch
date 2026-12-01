@@ -1,0 +1,305 @@
+{
+ "all": {
+  "blocked_401": {
+   "calibration": 177,
+   "holdout": 66
+  },
+  "budget_termination": {
+   "calibration": 185,
+   "holdout": 58
+  },
+  "concurrent_cas": {
+   "calibration": 184,
+   "holdout": 59
+  },
+  "currency_mismatch": {
+   "calibration": 167,
+   "holdout": 76
+  },
+  "date_filter_tz": {
+   "calibration": 172,
+   "holdout": 71
+  },
+  "duplicate_rows": {
+   "calibration": 171,
+   "holdout": 72
+  },
+  "empty_table": {
+   "calibration": 153,
+   "holdout": 90
+  },
+  "epoch_restart": {
+   "calibration": 173,
+   "holdout": 70
+  },
+  "error_location": {
+   "calibration": 162,
+   "holdout": 81
+  },
+  "idempotent_diff": {
+   "calibration": 189,
+   "holdout": 54
+  },
+  "idempotent_same": {
+   "calibration": 182,
+   "holdout": 61
+  },
+  "missing_base": {
+   "calibration": 181,
+   "holdout": 62
+  },
+  "missing_usage": {
+   "calibration": 190,
+   "holdout": 53
+  },
+  "model_switch": {
+   "calibration": 181,
+   "holdout": 62
+  },
+  "native_unimplemented": {
+   "calibration": 190,
+   "holdout": 53
+  },
+  "negative_amount": {
+   "calibration": 164,
+   "holdout": 79
+  },
+  "numeric_unit_error": {
+   "calibration": 170,
+   "holdout": 73
+  },
+  "oversize_payload": {
+   "calibration": 191,
+   "holdout": 52
+  },
+  "repeat_ack": {
+   "calibration": 179,
+   "holdout": 65
+  },
+  "similar_ids": {
+   "calibration": 153,
+   "holdout": 90
+  },
+  "tax_gross": {
+   "calibration": 327,
+   "holdout": 159
+  },
+  "tax_missing": {
+   "calibration": 171,
+   "holdout": 72
+  },
+  "unit_convert": {
+   "calibration": 158,
+   "holdout": 85
+  },
+  "unknown_schema": {
+   "calibration": 188,
+   "holdout": 55
+  },
+  "version_delta": {
+   "calibration": 146,
+   "holdout": 97
+  },
+  "wrong_digest": {
+   "calibration": 189,
+   "holdout": 54
+  },
+  "wrong_scope": {
+   "calibration": 168,
+   "holdout": 75
+  }
+ },
+ "frozen": {
+  "blocked_401": {
+   "calibration": 1
+  },
+  "budget_termination": {
+   "calibration": 1
+  },
+  "concurrent_cas": {
+   "calibration": 1
+  },
+  "currency_mismatch": {
+   "holdout": 1
+  },
+  "date_filter_tz": {
+   "calibration": 1
+  },
+  "duplicate_rows": {
+   "holdout": 1
+  },
+  "empty_table": {
+   "calibration": 1
+  },
+  "epoch_restart": {
+   "calibration": 1
+  },
+  "error_location": {
+   "holdout": 1
+  },
+  "idempotent_diff": {
+   "calibration": 1
+  },
+  "idempotent_same": {
+   "calibration": 1
+  },
+  "missing_base": {
+   "holdout": 1
+  },
+  "missing_usage": {
+   "calibration": 1
+  },
+  "model_switch": {
+   "holdout": 1
+  },
+  "native_unimplemented": {
+   "calibration": 1
+  },
+  "negative_amount": {
+   "calibration": 1
+  },
+  "numeric_unit_error": {
+   "holdout": 1
+  },
+  "oversize_payload": {
+   "holdout": 1
+  },
+  "repeat_ack": {
+   "calibration": 1
+  },
+  "similar_ids": {
+   "calibration": 1
+  },
+  "tax_gross": {
+   "calibration": 2
+  },
+  "tax_missing": {
+   "calibration": 1
+  },
+  "unit_convert": {
+   "holdout": 1
+  },
+  "unknown_schema": {
+   "calibration": 1
+  },
+  "version_delta": {
+   "calibration": 1
+  },
+  "wrong_digest": {
+   "calibration": 1
+  },
+  "wrong_scope": {
+   "calibration": 1
+  }
+ },
+ "new": {
+  "blocked_401": {
+   "calibration": 176,
+   "holdout": 66
+  },
+  "budget_termination": {
+   "calibration": 184,
+   "holdout": 58
+  },
+  "concurrent_cas": {
+   "calibration": 183,
+   "holdout": 59
+  },
+  "currency_mismatch": {
+   "calibration": 167,
+   "holdout": 75
+  },
+  "date_filter_tz": {
+   "calibration": 171,
+   "holdout": 71
+  },
+  "duplicate_rows": {
+   "calibration": 171,
+   "holdout": 71
+  },
+  "empty_table": {
+   "calibration": 152,
+   "holdout": 90
+  },
+  "epoch_restart": {
+   "calibration": 172,
+   "holdout": 70
+  },
+  "error_location": {
+   "calibration": 162,
+   "holdout": 80
+  },
+  "idempotent_diff": {
+   "calibration": 188,
+   "holdout": 54
+  },
+  "idempotent_same": {
+   "calibration": 181,
+   "holdout": 61
+  },
+  "missing_base": {
+   "calibration": 181,
+   "holdout": 61
+  },
+  "missing_usage": {
+   "calibration": 189,
+   "holdout": 53
+  },
+  "model_switch": {
+   "calibration": 181,
+   "holdout": 61
+  },
+  "native_unimplemented": {
+   "calibration": 189,
+   "holdout": 53
+  },
+  "negative_amount": {
+   "calibration": 163,
+   "holdout": 79
+  },
+  "numeric_unit_error": {
+   "calibration": 170,
+   "holdout": 72
+  },
+  "oversize_payload": {
+   "calibration": 191,
+   "holdout": 51
+  },
+  "repeat_ack": {
+   "calibration": 178,
+   "holdout": 65
+  },
+  "similar_ids": {
+   "calibration": 152,
+   "holdout": 90
+  },
+  "tax_gross": {
+   "calibration": 325,
+   "holdout": 159
+  },
+  "tax_missing": {
+   "calibration": 170,
+   "holdout": 72
+  },
+  "unit_convert": {
+   "calibration": 158,
+   "holdout": 84
+  },
+  "unknown_schema": {
+   "calibration": 187,
+   "holdout": 55
+  },
+  "version_delta": {
+   "calibration": 145,
+   "holdout": 97
+  },
+  "wrong_digest": {
+   "calibration": 188,
+   "holdout": 54
+  },
+  "wrong_scope": {
+   "calibration": 167,
+   "holdout": 75
+  }
+ }
+}

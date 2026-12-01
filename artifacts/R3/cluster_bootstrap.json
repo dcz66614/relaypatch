@@ -1,0 +1,238 @@
+{
+ "task_unit_replication": {
+  "B5_relaypatch_vs_B1_native_handoff": {
+   "obs_pp": 18.821944648542736,
+   "ci95_pp": [
+    17.92799412196914,
+    19.74773450893951
+   ],
+   "lower1sided95_pp": 18.070046534410974,
+   "p_vs_bound": 0.0,
+   "p_holm": 0.0
+  },
+  "B2_native_cache_vs_B1_native_handoff": {
+   "obs_pp": -0.01959343619887339,
+   "ci95_pp": [
+    -0.22538574577516526,
+    0.1836884643644379
+   ],
+   "lower1sided95_pp": -0.19593436198873376,
+   "p_vs_bound": 0.0,
+   "p_holm": 0.0
+  },
+  "B3_rule_reference_vs_B1_native_handoff": {
+   "obs_pp": 11.349497918197404,
+   "ci95_pp": [
+    10.658768062698996,
+    12.050024491795249
+   ],
+   "lower1sided95_pp": 10.7739407298555,
+   "p_vs_bound": 0.0,
+   "p_holm": 0.0
+  }
+ },
+ "cluster_bootstrap": {
+  "B5_relaypatch_vs_B1_native_handoff": {
+   "obs_pp": 18.821944648542736,
+   "ci95_pp": [
+    5.539406176978564,
+    33.402839016264934
+   ],
+   "lower1sided95_pp": 7.410172615926591,
+   "p_vs_bound": 0.0005,
+   "boot_mean_pp": 18.818385709562403,
+   "boot_sd_pp": 7.11195969439128,
+   "p_holm": 0.001
+  },
+  "B2_native_cache_vs_B1_native_handoff": {
+   "obs_pp": -0.01959343619887339,
+   "ci95_pp": [
+    -0.16003657978966615,
+    0.11019769489624517
+   ],
+   "lower1sided95_pp": -0.13480913864055624,
+   "p_vs_bound": 0.0,
+   "boot_mean_pp": -0.01750153100354503,
+   "boot_sd_pp": 0.0689253656135751,
+   "p_holm": 0.0
+  },
+  "B3_rule_reference_vs_B1_native_handoff": {
+   "obs_pp": 11.349497918197404,
+   "ci95_pp": [
+    0.9830781019203132,
+    23.948352971786242
+   ],
+   "lower1sided95_pp": 2.2313278680926496,
+   "p_vs_bound": 0.0008,
+   "boot_mean_pp": 11.296951922438685,
+   "boot_sd_pp": 5.947125703338556,
+   "p_holm": 0.001
+  }
+ },
+ "seed_cluster": 20261130,
+ "nres_cluster": 10000,
+ "per_template": {
+  "blocked_401": {
+   "B5_relaypatch_vs_B1_native_handoff": -2.194787379972565,
+   "B2_native_cache_vs_B1_native_handoff": -0.06858710562414269,
+   "B3_rule_reference_vs_B1_native_handoff": -0.13717421124828533,
+   "n": 243
+  },
+  "budget_termination": {
+   "B5_relaypatch_vs_B1_native_handoff": -3.155006858710562,
+   "B2_native_cache_vs_B1_native_handoff": 0.06858710562414261,
+   "B3_rule_reference_vs_B1_native_handoff": -0.06858710562414269,
+   "n": 243
+  },
+  "concurrent_cas": {
+   "B5_relaypatch_vs_B1_native_handoff": -2.5377229080932784,
+   "B2_native_cache_vs_B1_native_handoff": 0.06858710562414265,
+   "B3_rule_reference_vs_B1_native_handoff": 0.1371742112482853,
+   "n": 243
+  },
+  "currency_mismatch": {
+   "B5_relaypatch_vs_B1_native_handoff": 0.0,
+   "B2_native_cache_vs_B1_native_handoff": 0.0,
+   "B3_rule_reference_vs_B1_native_handoff": 0.0,
+   "n": 243
+  },
+  "date_filter_tz": {
+   "B5_relaypatch_vs_B1_native_handoff": -25.44581618655693,
+   "B2_native_cache_vs_B1_native_handoff": 0.20576131687242769,
+   "B3_rule_reference_vs_B1_native_handoff": -4.458161865569274,
+   "n": 243
+  },
+  "duplicate_rows": {
+   "B5_relaypatch_vs_B1_native_handoff": 0.0,
+   "B2_native_cache_vs_B1_native_handoff": 0.0,
+   "B3_rule_reference_vs_B1_native_handoff": 0.0,
+   "n": 243
+  },
+  "empty_table": {
+   "B5_relaypatch_vs_B1_native_handoff": 0.0,
+   "B2_native_cache_vs_B1_native_handoff": 0.0,
+   "B3_rule_reference_vs_B1_native_handoff": 0.0,
+   "n": 243
+  },
+  "epoch_restart": {
+   "B5_relaypatch_vs_B1_native_handoff": -2.2633744855967075,
+   "B2_native_cache_vs_B1_native_handoff": -0.06858710562414265,
+   "B3_rule_reference_vs_B1_native_handoff": -0.06858710562414265,
+   "n": 243
+  },
+  "error_location": {
+   "B5_relaypatch_vs_B1_native_handoff": 41.56378600823045,
+   "B2_native_cache_vs_B1_native_handoff": -0.06858710562414265,
+   "B3_rule_reference_vs_B1_native_handoff": -18.792866941015088,
+   "n": 243
+  },
+  "idempotent_diff": {
+   "B5_relaypatch_vs_B1_native_handoff": -2.05761316872428,
+   "B2_native_cache_vs_B1_native_handoff": -0.2743484224965706,
+   "B3_rule_reference_vs_B1_native_handoff": -0.13717421124828533,
+   "n": 243
+  },
+  "idempotent_same": {
+   "B5_relaypatch_vs_B1_native_handoff": -1.9890260631001366,
+   "B2_native_cache_vs_B1_native_handoff": 4.568819031379245e-17,
+   "B3_rule_reference_vs_B1_native_handoff": -0.06858710562414265,
+   "n": 243
+  },
+  "missing_base": {
+   "B5_relaypatch_vs_B1_native_handoff": 98.559670781893,
+   "B2_native_cache_vs_B1_native_handoff": 0.0,
+   "B3_rule_reference_vs_B1_native_handoff": 0.0,
+   "n": 243
+  },
+  "missing_usage": {
+   "B5_relaypatch_vs_B1_native_handoff": -2.1262002743484225,
+   "B2_native_cache_vs_B1_native_handoff": -0.06858710562414261,
+   "B3_rule_reference_vs_B1_native_handoff": -0.20576131687242788,
+   "n": 243
+  },
+  "model_switch": {
+   "B5_relaypatch_vs_B1_native_handoff": -1.8518518518518514,
+   "B2_native_cache_vs_B1_native_handoff": 4.568819031379245e-17,
+   "B3_rule_reference_vs_B1_native_handoff": -0.06858710562414265,
+   "n": 243
+  },
+  "native_unimplemented": {
+   "B5_relaypatch_vs_B1_native_handoff": -1.0973936899862824,
+   "B2_native_cache_vs_B1_native_handoff": 0.0,
+   "B3_rule_reference_vs_B1_native_handoff": 0.1371742112482853,
+   "n": 243
+  },
+  "negative_amount": {
+   "B5_relaypatch_vs_B1_native_handoff": 90.53497942386831,
+   "B2_native_cache_vs_B1_native_handoff": 0.823045267489712,
+   "B3_rule_reference_vs_B1_native_handoff": 89.7119341563786,
+   "n": 243
+  },
+  "numeric_unit_error": {
+   "B5_relaypatch_vs_B1_native_handoff": 98.21673525377228,
+   "B2_native_cache_vs_B1_native_handoff": -0.2743484224965706,
+   "B3_rule_reference_vs_B1_native_handoff": 15.775034293552814,
+   "n": 243
+  },
+  "oversize_payload": {
+   "B5_relaypatch_vs_B1_native_handoff": -1.371742112482853,
+   "B2_native_cache_vs_B1_native_handoff": -0.27434842249657065,
+   "B3_rule_reference_vs_B1_native_handoff": -0.2743484224965706,
+   "n": 243
+  },
+  "repeat_ack": {
+   "B5_relaypatch_vs_B1_native_handoff": -1.4344262295081964,
+   "B2_native_cache_vs_B1_native_handoff": 0.13661202185792348,
+   "B3_rule_reference_vs_B1_native_handoff": 0.0,
+   "n": 244
+  },
+  "similar_ids": {
+   "B5_relaypatch_vs_B1_native_handoff": 81.20713305898491,
+   "B2_native_cache_vs_B1_native_handoff": 0.48010973936899864,
+   "B3_rule_reference_vs_B1_native_handoff": 64.12894375857339,
+   "n": 243
+  },
+  "tax_gross": {
+   "B5_relaypatch_vs_B1_native_handoff": 59.465020576131685,
+   "B2_native_cache_vs_B1_native_handoff": -0.7544581618655692,
+   "B3_rule_reference_vs_B1_native_handoff": 72.9766803840878,
+   "n": 486
+  },
+  "tax_missing": {
+   "B5_relaypatch_vs_B1_native_handoff": 52.331961591220846,
+   "B2_native_cache_vs_B1_native_handoff": 0.1371742112482853,
+   "B3_rule_reference_vs_B1_native_handoff": 27.36625514403292,
+   "n": 243
+  },
+  "unit_convert": {
+   "B5_relaypatch_vs_B1_native_handoff": -0.3429355281207133,
+   "B2_native_cache_vs_B1_native_handoff": 0.205761316872428,
+   "B3_rule_reference_vs_B1_native_handoff": -0.205761316872428,
+   "n": 243
+  },
+  "unknown_schema": {
+   "B5_relaypatch_vs_B1_native_handoff": -1.1659807956104251,
+   "B2_native_cache_vs_B1_native_handoff": 0.34293552812071326,
+   "B3_rule_reference_vs_B1_native_handoff": -0.205761316872428,
+   "n": 243
+  },
+  "version_delta": {
+   "B5_relaypatch_vs_B1_native_handoff": -0.5486968449931413,
+   "B2_native_cache_vs_B1_native_handoff": -0.4801097393689986,
+   "B3_rule_reference_vs_B1_native_handoff": -0.8916323731138546,
+   "n": 243
+  },
+  "wrong_digest": {
+   "B5_relaypatch_vs_B1_native_handoff": -2.3319615912208502,
+   "B2_native_cache_vs_B1_native_handoff": 0.06858710562414265,
+   "B3_rule_reference_vs_B1_native_handoff": 0.0,
+   "n": 243
+  },
+  "wrong_scope": {
+   "B5_relaypatch_vs_B1_native_handoff": -2.3319615912208502,
+   "B2_native_cache_vs_B1_native_handoff": 0.0,
+   "B3_rule_reference_vs_B1_native_handoff": 0.205761316872428,
+   "n": 243
+  }
+ }
+}

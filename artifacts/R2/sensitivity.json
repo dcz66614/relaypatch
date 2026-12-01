@@ -1,0 +1,280 @@
+{
+ "S0_frozen_exact_reproduction": {
+  "B5_relaypatch_vs_B1_native_handoff": {
+   "observed_mean_difference_pp": 18.821944648542736,
+   "bootstrap_95ci_pp": [
+    17.92799412196914,
+    19.74773450893951
+   ],
+   "bootstrap_one_sided_95_lower_bound_pp": 18.070046534410974,
+   "non_inferiority_passes": true,
+   "p_value_one_sided_vs_bound": 0.0,
+   "p_value_holm_adjusted": 0.0
+  },
+  "B2_native_cache_vs_B1_native_handoff": {
+   "observed_mean_difference_pp": -0.01959343619887339,
+   "bootstrap_95ci_pp": [
+    -0.22538574577516526,
+    0.1836884643644379
+   ],
+   "bootstrap_one_sided_95_lower_bound_pp": -0.19593436198873376,
+   "non_inferiority_passes": true,
+   "p_value_one_sided_vs_bound": 0.0,
+   "p_value_holm_adjusted": 0.0
+  },
+  "B3_rule_reference_vs_B1_native_handoff": {
+   "observed_mean_difference_pp": 11.349497918197404,
+   "bootstrap_95ci_pp": [
+    10.658768062698996,
+    12.050024491795249
+   ],
+   "bootstrap_one_sided_95_lower_bound_pp": 10.7739407298555,
+   "non_inferiority_passes": true,
+   "p_value_one_sided_vs_bound": 0.0,
+   "p_value_holm_adjusted": 0.0
+  }
+ },
+ "S2a_harness_excluded_from_denominators": {
+  "B5_relaypatch_vs_B1_native_handoff": {
+   "observed_mean_difference_pp": 18.80969875091844,
+   "bootstrap_95ci_pp": [
+    17.91328679892236,
+    19.712503061474408
+   ],
+   "bootstrap_one_sided_95_lower_bound_pp": 18.049448934606907,
+   "non_inferiority_passes": true,
+   "p_value_one_sided_vs_bound": 0.0,
+   "p_value_holm_adjusted": 0.0
+  },
+  "B2_native_cache_vs_B1_native_handoff": {
+   "observed_mean_difference_pp": -0.04359539554249327,
+   "bootstrap_95ci_pp": [
+    -0.2454077883908891,
+    0.15724957139358298
+   ],
+   "bootstrap_one_sided_95_lower_bound_pp": -0.2135929463629684,
+   "non_inferiority_passes": true,
+   "p_value_one_sided_vs_bound": 0.0,
+   "p_value_holm_adjusted": 0.0
+  },
+  "B3_rule_reference_vs_B1_native_handoff": {
+   "observed_mean_difference_pp": 11.32402645113887,
+   "bootstrap_95ci_pp": [
+    10.621589517511632,
+    12.037252020573106
+   ],
+   "bootstrap_one_sided_95_lower_bound_pp": 10.73132500612295,
+   "non_inferiority_passes": true,
+   "p_value_one_sided_vs_bound": 0.0,
+   "p_value_holm_adjusted": 0.0
+  }
+ },
+ "S2b_harness_as_failure_equals_S0": {
+  "identical_diffs": true,
+  "note": "All 263 harness-error runs already carry task_passed=False and are included in the frozen per-task denominators as failures; counting them as failures changes nothing vs S0.",
+  "harness_task_passed_values_seen": [
+   false
+  ]
+ },
+ "S3_adversarial_B1_failures_as_passes": {
+  "B5_relaypatch_vs_B1_native_handoff": {
+   "observed_mean_difference_pp": 18.65295126132746,
+   "bootstrap_95ci_pp": [
+    17.746754837129565,
+    19.583700710262065
+   ],
+   "bootstrap_one_sided_95_lower_bound_pp": 17.88145971099682,
+   "non_inferiority_passes": true,
+   "p_value_one_sided_vs_bound": 0.0,
+   "p_value_holm_adjusted": 0.0
+  },
+  "B2_native_cache_vs_B1_native_handoff": {
+   "observed_mean_difference_pp": -0.18858682341415625,
+   "bootstrap_95ci_pp": [
+    -0.4041146216017634,
+    0.0195934361988734
+   ],
+   "bootstrap_one_sided_95_lower_bound_pp": -0.36737692872887584,
+   "non_inferiority_passes": true,
+   "p_value_one_sided_vs_bound": 0.0,
+   "p_value_holm_adjusted": 0.0
+  },
+  "B3_rule_reference_vs_B1_native_handoff": {
+   "observed_mean_difference_pp": 11.180504530982121,
+   "bootstrap_95ci_pp": [
+    10.475140827822678,
+    11.880969875091845
+   ],
+   "bootstrap_one_sided_95_lower_bound_pp": 10.575557188341907,
+   "non_inferiority_passes": true,
+   "p_value_one_sided_vs_bound": 0.0,
+   "p_value_holm_adjusted": 0.0
+  }
+ },
+ "S4_openai_only": {
+  "B5_relaypatch_vs_B1_native_handoff": {
+   "observed_mean_difference_pp": 20.8278226794024,
+   "bootstrap_95ci_pp": [
+    19.804065638011263,
+    21.876071516042124
+   ],
+   "bootstrap_one_sided_95_lower_bound_pp": 19.970609845701688,
+   "non_inferiority_passes": true,
+   "p_value_one_sided_vs_bound": 0.0,
+   "p_value_holm_adjusted": 0.0
+  },
+  "B2_native_cache_vs_B1_native_handoff": {
+   "observed_mean_difference_pp": -0.05878030859662014,
+   "bootstrap_95ci_pp": [
+    -0.23512123438648053,
+    0.12245897624295861
+   ],
+   "bootstrap_one_sided_95_lower_bound_pp": -0.20573108008817048,
+   "non_inferiority_passes": true,
+   "p_value_one_sided_vs_bound": 0.0,
+   "p_value_holm_adjusted": 0.0
+  },
+  "B3_rule_reference_vs_B1_native_handoff": {
+   "observed_mean_difference_pp": 12.902277736958117,
+   "bootstrap_95ci_pp": [
+    12.094048493754592,
+    13.734998775410235
+   ],
+   "bootstrap_one_sided_95_lower_bound_pp": 12.22140582904727,
+   "non_inferiority_passes": true,
+   "p_value_one_sided_vs_bound": 0.0,
+   "p_value_holm_adjusted": 0.0
+  }
+ },
+ "S4_deepseek_only": {
+  "B5_relaypatch_vs_B1_native_handoff": {
+   "observed_mean_difference_pp": 16.816066617683077,
+   "bootstrap_95ci_pp": [
+    15.890276757286312,
+    17.73695811903012
+   ],
+   "bootstrap_one_sided_95_lower_bound_pp": 16.05167768797453,
+   "non_inferiority_passes": true,
+   "p_value_one_sided_vs_bound": 0.0,
+   "p_value_holm_adjusted": 0.0
+  },
+  "B2_native_cache_vs_B1_native_handoff": {
+   "observed_mean_difference_pp": 0.01959343619887336,
+   "bootstrap_95ci_pp": [
+    -0.34778349253000246,
+    0.3918687239774675
+   ],
+   "bootstrap_one_sided_95_lower_bound_pp": -0.28410482488366395,
+   "non_inferiority_passes": true,
+   "p_value_one_sided_vs_bound": 0.0,
+   "p_value_holm_adjusted": 0.0
+  },
+  "B3_rule_reference_vs_B1_native_handoff": {
+   "observed_mean_difference_pp": 9.79671809943669,
+   "bootstrap_95ci_pp": [
+    9.106049473426403,
+    10.482488366397257
+   ],
+   "bootstrap_one_sided_95_lower_bound_pp": 9.218711731569924,
+   "non_inferiority_passes": true,
+   "p_value_one_sided_vs_bound": 0.0,
+   "p_value_holm_adjusted": 0.0
+  }
+ },
+ "S5_holdout_1944_tasks": {
+  "B5_relaypatch_vs_B1_native_handoff": {
+   "observed_mean_difference_pp": 21.167695473251026,
+   "bootstrap_95ci_pp": [
+    19.435871056241428,
+    22.89951989026063
+   ],
+   "bootstrap_one_sided_95_lower_bound_pp": 19.71879286694102,
+   "non_inferiority_passes": true,
+   "p_value_one_sided_vs_bound": 0.0,
+   "p_value_holm_adjusted": 0.0
+  },
+  "B2_native_cache_vs_B1_native_handoff": {
+   "observed_mean_difference_pp": -0.008573388203017826,
+   "bootstrap_95ci_pp": [
+    -0.4029492455418381,
+    0.4029492455418381
+   ],
+   "bootstrap_one_sided_95_lower_bound_pp": -0.3429355281207133,
+   "non_inferiority_passes": true,
+   "p_value_one_sided_vs_bound": 0.0,
+   "p_value_holm_adjusted": 0.0
+  },
+  "B3_rule_reference_vs_B1_native_handoff": {
+   "observed_mean_difference_pp": 12.7400548696845,
+   "bootstrap_95ci_pp": [
+    11.385459533607682,
+    14.129158093278459
+   ],
+   "bootstrap_one_sided_95_lower_bound_pp": 11.582647462277093,
+   "non_inferiority_passes": true,
+   "p_value_one_sided_vs_bound": 0.0,
+   "p_value_holm_adjusted": 0.0
+  }
+ },
+ "S5_calibration_4861_tasks": {
+  "B5_relaypatch_vs_B1_native_handoff": {
+   "observed_mean_difference_pp": 17.8838373448536,
+   "bootstrap_95ci_pp": [
+    16.851813755742988,
+    18.929575533155045
+   ],
+   "bootstrap_one_sided_95_lower_bound_pp": 17.009360213947748,
+   "non_inferiority_passes": true,
+   "p_value_one_sided_vs_bound": 0.0,
+   "p_value_holm_adjusted": 0.0
+  },
+  "B2_native_cache_vs_B1_native_handoff": {
+   "observed_mean_difference_pp": -0.024000548583967676,
+   "bootstrap_95ci_pp": [
+    -0.26743468422135364,
+    0.2160049372557086
+   ],
+   "bootstrap_one_sided_95_lower_bound_pp": -0.22629088664883767,
+   "non_inferiority_passes": true,
+   "p_value_one_sided_vs_bound": 0.0,
+   "p_value_holm_adjusted": 0.0
+  },
+  "B3_rule_reference_vs_B1_native_handoff": {
+   "observed_mean_difference_pp": 10.793389563190017,
+   "bootstrap_95ci_pp": [
+    9.980713844887884,
+    11.612922581087567
+   ],
+   "bootstrap_one_sided_95_lower_bound_pp": 10.104230953850374,
+   "non_inferiority_passes": true,
+   "p_value_one_sided_vs_bound": 0.0,
+   "p_value_holm_adjusted": 0.0
+  }
+ },
+ "supporting_counts": {
+  "failed_by_condition_and_class": {
+   "B0_single_agent|harness": 49,
+   "B0_single_agent|parse": 4,
+   "B0_single_agent|transport": 22,
+   "B1_native_handoff|harness": 50,
+   "B1_native_handoff|parse": 1,
+   "B1_native_handoff|transport": 18,
+   "B2_native_cache|harness": 42,
+   "B2_native_cache|parse": 2,
+   "B2_native_cache|transport": 27,
+   "B3_rule_reference|harness": 36,
+   "B3_rule_reference|parse": 7,
+   "B3_rule_reference|transport": 26,
+   "B5_relaypatch|harness": 39,
+   "B5_relaypatch|transport": 30,
+   "naive_full_history|harness": 47,
+   "naive_full_history|parse": 1,
+   "naive_full_history|transport": 24
+  },
+  "harness_runs_total": 263,
+  "b1_failed_runs_total": 69,
+  "n_tasks": 6805,
+  "n_holdout": 1944,
+  "n_calibration": 4861
+ }
+}

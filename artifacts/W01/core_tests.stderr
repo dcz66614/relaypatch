@@ -1,0 +1,38 @@
+test_envelope_v01_validates_and_rejects_unknown_kind (test_contracts.EnvelopeV01Tests.test_envelope_v01_validates_and_rejects_unknown_kind) ... ok
+test_v0_envelope_maps_only_with_host_supplied_fields (test_contracts.EnvelopeV01Tests.test_v0_envelope_maps_only_with_host_supplied_fields) ... ok
+test_capability_portable_usable_and_native_not (test_contracts.ReceiptAndCapabilityTests.test_capability_portable_usable_and_native_not) ... ok
+test_receipt_upgrade_adds_only_schema_version (test_contracts.ReceiptAndCapabilityTests.test_receipt_upgrade_adds_only_schema_version) ... ok
+test_contract_rejects_missing_field_float_budget_and_bad_deadline (test_contracts.TaskContractTests.test_contract_rejects_missing_field_float_budget_and_bad_deadline) ... ok
+test_exact_projection_contract_is_valid (test_contracts.TaskContractTests.test_exact_projection_contract_is_valid) ... ok
+test_canonical_error_vectors (test_contracts.VectorTests.test_canonical_error_vectors) ... ok
+test_canonical_vectors_match_recorded_bytes_and_digest (test_contracts.VectorTests.test_canonical_vectors_match_recorded_bytes_and_digest) ... ok
+test_decode_error_vectors (test_contracts.VectorTests.test_decode_error_vectors) ... ok
+test_key_order_does_not_change_digest (test_contracts.VectorTests.test_key_order_does_not_change_digest) ... ok
+test_money_is_a_decimal_string (test_contracts.VectorTests.test_money_is_a_decimal_string) ... ok
+test_record_error_vectors (test_contracts.VectorTests.test_record_error_vectors) ... ok
+test_record_ok_vectors (test_contracts.VectorTests.test_record_ok_vectors) ... ok
+test_vectors_file_has_at_least_twelve (test_contracts.VectorTests.test_vectors_file_has_at_least_twelve) ... ok
+test_invalid_types_duplicate_keys_and_limits (test_core.CanonicalTests.test_invalid_types_duplicate_keys_and_limits) ... ok
+test_stable_order_unicode_and_type_identity (test_core.CanonicalTests.test_stable_order_unicode_and_type_identity) ... ok
+test_decimal_actual_estimates_unknown_and_replay (test_core.CostTests.test_decimal_actual_estimates_unknown_and_replay) ... ok
+test_demo_and_read_only_verification (test_core.EndToEndTests.test_demo_and_read_only_verification) ... ok
+test_exact_identity_is_required_and_backend_never_faked (test_core.NativeTests.test_exact_identity_is_required_and_backend_never_faked) ... ok
+test_ack_never_schedules_execution_and_ready_is_idempotent (test_core.RuntimeTests.test_ack_never_schedules_execution_and_ready_is_idempotent) ... ok
+test_auth_scope_and_budget_errors_do_not_retry (test_core.RuntimeTests.test_auth_scope_and_budget_errors_do_not_retry) ... ok
+test_bad_result_is_terminal_and_cannot_be_relabeled (test_core.RuntimeTests.test_bad_result_is_terminal_and_cannot_be_relabeled) ... ok
+test_completion_tampering_cannot_change_a_failed_result (test_core.RuntimeTests.test_completion_tampering_cannot_change_a_failed_result) ... ok
+test_event_corruption_is_detected (test_core.RuntimeTests.test_event_corruption_is_detected) ... ok
+test_full_fallback_handles_more_than_256_source_fields (test_core.RuntimeTests.test_full_fallback_handles_more_than_256_source_fields) ... ok
+test_missing_evidence_bounded_repairs_and_full_fallback (test_core.RuntimeTests.test_missing_evidence_bounded_repairs_and_full_fallback) ... ok
+test_offer_replay_conflict_and_unknown_field (test_core.RuntimeTests.test_offer_replay_conflict_and_unknown_field) ... ok
+test_receipt_is_bound_to_request_not_just_artifact (test_core.RuntimeTests.test_receipt_is_bound_to_request_not_just_artifact) ... ok
+test_epoch_rotation_and_exact_fields (test_core.StoreTests.test_epoch_rotation_and_exact_fields) ... ok
+test_exact_delta_cas_and_no_effect (test_core.StoreTests.test_exact_delta_cas_and_no_effect) ... ok
+test_scope_isolation_and_corruption (test_core.StoreTests.test_scope_isolation_and_corruption) ... ok
+test_two_connections_cannot_apply_the_same_base (test_core.StoreTests.test_two_connections_cannot_apply_the_same_base) ... ok
+test_new_handoffs_share_budget_replays_do_not_charge_and_restart_preserves (test_core.TaskBudgetTests.test_new_handoffs_share_budget_replays_do_not_charge_and_restart_preserves) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.115s
+
+OK

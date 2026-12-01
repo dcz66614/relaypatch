@@ -1,0 +1,106 @@
+{
+  "schema_version": "relaypatch.handoff/0.1",
+  "generated_by": "artifacts/W05/make_lifecycle_matrix.py",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "model_calls_performed": 0,
+  "note": "All values are measured from this run. A receipt proves material was available, not that a model understood it.",
+  "steps": [
+    {
+      "name": "hash_only_receiver",
+      "matrix": {
+        "artifact_digest": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "stored": false,
+        "materialized": false,
+        "submitted": false,
+        "continuable": false,
+        "note": "A receipt proves material was available, not that a model understood it."
+      }
+    },
+    {
+      "name": "exact_projection_delivery",
+      "delivery": "exact_projection",
+      "layer": "submitted",
+      "fragments": [
+        {
+          "field": "limit_cents",
+          "byte_range": [
+            1,
+            20
+          ]
+        },
+        {
+          "field": "status",
+          "byte_range": [
+            21,
+            40
+          ]
+        }
+      ],
+      "receipt_meaning": "available_not_understood",
+      "matrix": {
+        "artifact_digest": "sha256:8e05eeb82eb9bfe231aee7414957f29fcb2864e90128e6d1fc7891c0254965db",
+        "stored": true,
+        "materialized": true,
+        "submitted": true,
+        "continuable": true,
+        "note": "A receipt proves material was available, not that a model understood it."
+      }
+    },
+    {
+      "name": "cache_hit_vs_not_provided",
+      "cache_hit": {
+        "delivery": "cache_hit",
+        "layer": "submitted"
+      },
+      "not_provided": {
+        "delivery": "not_provided",
+        "layer": "materialized"
+      }
+    },
+    {
+      "name": "257_field_object",
+      "exact_projection_outcome": "fields must be a nonempty list of at most 256 names",
+      "full_context_fragments": [
+        {
+          "field": null,
+          "byte_range": [
+            0,
+            4003
+          ]
+        }
+      ],
+      "full_context_size_bytes": 4003
+    },
+    {
+      "name": "revalidation",
+      "same_context": {
+        "reusable": true,
+        "reason": "delivery still valid for this request"
+      },
+      "system_prompt_changed": {
+        "reusable": false,
+        "reason": "system prompt changed"
+      },
+      "epoch_rotated": {
+        "reusable": false,
+        "reason": "epoch rotated"
+      }
+    },
+    {
+      "name": "restart_persistence",
+      "revalidation_after_restart": {
+        "reusable": true,
+        "reason": "delivery still valid for this request"
+      },
+      "matrix_after_restart": {
+        "artifact_digest": "sha256:8e05eeb82eb9bfe231aee7414957f29fcb2864e90128e6d1fc7891c0254965db",
+        "stored": true,
+        "materialized": true,
+        "submitted": true,
+        "continuable": true,
+        "note": "A receipt proves material was available, not that a model understood it."
+      }
+    }
+  ]
+}

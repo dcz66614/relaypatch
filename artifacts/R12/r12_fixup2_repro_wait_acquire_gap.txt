@@ -1,0 +1,5 @@
+baseline acquire -> 60000/60000 (expect 60000/60000)
+uid 60000 live before wait: False
+acquire with holder live in the gap -> 60001/60001
+REPRODUCED: wait said free, acquire returned 60001 (run-19 failures 1/2 signature)
+acquire after holder dies -> 60000/60000 (expect 60000/60000)

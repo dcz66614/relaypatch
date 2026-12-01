@@ -1,0 +1,24 @@
+test_caller_death_kills_sandbox_tree_and_frees_lease (tests.test_recovery.ExecutionSafetyTests.test_caller_death_kills_sandbox_tree_and_frees_lease) ... /home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py:3550: ResourceWarning: unclosed file <_io.TextIOWrapper name=3 encoding='utf-8'>
+  lease_dir, driver_dir) = self._caller_death_scenario("9")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py:3550: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='utf-8'>
+  lease_dir, driver_dir) = self._caller_death_scenario("9")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_lease_blocks_live_and_reclaims_stale (tests.test_recovery.ExecutionSafetyTests.test_lease_blocks_live_and_reclaims_stale) ... ok
+test_lease_renewal_disabled_allows_takeover (tests.test_recovery.ExecutionSafetyTests.test_lease_renewal_disabled_allows_takeover) ... ok
+test_r12_expired_lease_live_while_tree_alive (tests.test_recovery.ExecutionSafetyTests.test_r12_expired_lease_live_while_tree_alive) ... ok
+test_r12_expired_lease_not_reused_when_proc_scan_fails (tests.test_recovery.ExecutionSafetyTests.test_r12_expired_lease_not_reused_when_proc_scan_fails) ... FAIL
+
+======================================================================
+FAIL: test_r12_expired_lease_not_reused_when_proc_scan_fails (tests.test_recovery.ExecutionSafetyTests.test_r12_expired_lease_not_reused_when_proc_scan_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 4870, in test_r12_expired_lease_not_reused_when_proc_scan_fails
+    self.assertTrue(self._pids_with_uid(victim_uid),
+AssertionError: [] is not true : orphan tree died
+
+----------------------------------------------------------------------
+Ran 5 tests in 19.678s
+
+FAILED (failures=1)

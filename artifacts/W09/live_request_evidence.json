@@ -1,0 +1,200 @@
+{
+  "schema_version": "relaypatch.handoff/0.1",
+  "generated_by": "artifacts/W09/run_live_probe.py",
+  "checked_on": "2026-11-25",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "budget_usd": "1",
+  "estimated_total_cost_usd": "0.00002535",
+  "money_origin": "list_price_estimate",
+  "cost_ledger": {
+    "entries": [
+      {
+        "basis": "estimate",
+        "component": "reservation",
+        "entry_id": "live-probe:reservation",
+        "unit": "USD",
+        "value": "1"
+      }
+    ],
+    "by_unit": {
+      "USD": {
+        "estimate_known_subtotal": "1",
+        "local_measured_known_subtotal": null,
+        "provider_actual_known_subtotal": null,
+        "unmeasured_components": [],
+        "complete_total": null
+      }
+    },
+    "note": "known subtotals are not a complete invoice; estimates and local measurements stay separate"
+  },
+  "held_reservations": {
+    "live-probe": {
+      "held": "1",
+      "outcome": "unknown"
+    }
+  },
+  "settlement": {
+    "reservation_id": "live-probe",
+    "status": "unknown_outcome",
+    "held": "1",
+    "reason": "outcome unknown; reservation stays held"
+  },
+  "note": "The estimate is priced from provider-reported usage at list prices; the invoice amount is unknown until the providers bill it, so the reservation stays held.",
+  "providers": {
+    "openai": {
+      "status": "PROBED",
+      "provider": "openai",
+      "configured_model": "gpt-4o-mini",
+      "budget_usd": 1.0,
+      "estimated_cost_usd": "0.00000615",
+      "money_origin": "list_price_estimate",
+      "steps": {
+        "text_completion": {
+          "text": "PONG",
+          "configured_model": "gpt-4o-mini",
+          "returned_model": "gpt-4o-mini-2024-07-18",
+          "provider_request_id": "chatcmpl-EnvW49OQxM1tD3woLuia1G5jIe1pI",
+          "resolved_revision": "unknown",
+          "revision_visibility": "unknown"
+        },
+        "timeout": {
+          "outcome": "failed_as_expected",
+          "error": "timeout"
+        },
+        "authentication_error": {
+          "outcome": "failed_as_expected",
+          "error": "authentication_error"
+        },
+        "usage_saved": {
+          "raw_usage": {
+            "completion_tokens": 2,
+            "prompt_tokens": 33,
+            "total_tokens": 35,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "normalized_usage": {
+            "raw_usage": {
+              "input_tokens": 33,
+              "output_tokens": 2,
+              "cached_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "quantity_origin": "provider_reported",
+            "input_total": 33,
+            "cached_tokens": 0,
+            "uncached_input": 33,
+            "output_total": 2,
+            "reasoning_tokens": 0,
+            "billable_output": 2,
+            "cache_included": true,
+            "reasoning_included": true
+          },
+          "estimated_cost_usd": "0.00000615",
+          "money_origin": "list_price_estimate"
+        },
+        "structured_result_failure": {
+          "live_parse": {
+            "word": "PONG"
+          },
+          "live_text": "{\"word\": \"PONG\"}",
+          "malformed_input_rejected": {
+            "outcome": "failed_as_expected",
+            "error": "structured result is not valid JSON: Expecting value: line 1 column 1 (char 0)"
+          }
+        }
+      }
+    },
+    "deepseek": {
+      "status": "PROBED",
+      "provider": "deepseek",
+      "configured_model": "deepseek-flash",
+      "budget_usd": 1.0,
+      "estimated_cost_usd": "0.0000192",
+      "money_origin": "list_price_estimate",
+      "steps": {
+        "text_completion": {
+          "text": "PONG",
+          "configured_model": "deepseek-flash",
+          "returned_model": "deepseek-flash",
+          "provider_request_id": "9cc905a3-fdf1-40a4-81e4-d922e1ee3415",
+          "resolved_revision": "unknown",
+          "revision_visibility": "unknown"
+        },
+        "timeout": {
+          "outcome": "failed_as_expected",
+          "error": "timeout"
+        },
+        "authentication_error": {
+          "outcome": "failed_as_expected",
+          "error": "authentication_error"
+        },
+        "usage_saved": {
+          "raw_usage": {
+            "completion_tokens": 3,
+            "prompt_tokens": 52,
+            "total_tokens": 55,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": null,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 52
+          },
+          "normalized_usage": {
+            "raw_usage": {
+              "input_tokens": 52,
+              "output_tokens": 3,
+              "cached_tokens": 0,
+              "reasoning_tokens": 0
+            },
+            "quantity_origin": "provider_reported",
+            "input_total": 52,
+            "cached_tokens": 0,
+            "uncached_input": 52,
+            "output_total": 3,
+            "reasoning_tokens": 0,
+            "billable_output": 3,
+            "cache_included": true,
+            "reasoning_included": true
+          },
+          "estimated_cost_usd": "0.0000192",
+          "money_origin": "list_price_estimate"
+        },
+        "structured_result_failure": {
+          "live_parse": {
+            "word": "PONG"
+          },
+          "live_text": "{\"word\":\"PONG\"}",
+          "malformed_input_rejected": {
+            "outcome": "failed_as_expected",
+            "error": "structured result is not valid JSON: Expecting value: line 1 column 1 (char 0)"
+          }
+        }
+      }
+    }
+  }
+}

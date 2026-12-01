@@ -1,0 +1,62 @@
+{
+ "experiment": "W14 release-candidate live probe",
+ "providers": [
+  "openai gpt-6-luna (direct)",
+  "deepseek deepseek-flash (official API)"
+ ],
+ "budget_usd_cap": "0.01",
+ "total_priced_usd_list_price_estimate": "0.0001198",
+ "invoice_usd": "unknown",
+ "results": [
+  {
+   "provider": "openai",
+   "configured_model": "gpt-6-luna",
+   "returned_model": "gpt-6-luna",
+   "provider_request_id": "chatcmpl-EpJcCIy11ABgupM345xKJa7joJeOT",
+   "resolved_revision": "unknown",
+   "answer": {
+    "limit_cents": 30000,
+    "status": "approved"
+   },
+   "verifier_passed": true,
+   "ticket_passed": true,
+   "usage": {
+    "input_tokens": 74,
+    "output_tokens": 40,
+    "cached_tokens": 0,
+    "reasoning_tokens": 16
+   },
+   "priced_usd_list_price_estimate": "0.0000274",
+   "latency_seconds": 1.687,
+   "authentication_error_probe": {
+    "passed": true,
+    "code": "authentication_error"
+   }
+  },
+  {
+   "provider": "deepseek",
+   "configured_model": "deepseek-flash",
+   "returned_model": "deepseek-flash",
+   "provider_request_id": "0a00ad59-3de0-499c-baf9-83fd6e8b830e",
+   "resolved_revision": "unknown",
+   "answer": {
+    "limit_cents": 30000,
+    "status": "approved"
+   },
+   "verifier_passed": true,
+   "ticket_passed": true,
+   "usage": {
+    "input_tokens": 116,
+    "output_tokens": 48,
+    "cached_tokens": 0,
+    "reasoning_tokens": 35
+   },
+   "priced_usd_list_price_estimate": "0.0000924",
+   "latency_seconds": 0.952,
+   "authentication_error_probe": {
+    "passed": true,
+    "code": "authentication_error"
+   }
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+=== RelayPatch R15-01 POST-FIX transcript ===
+Date (UTC): 2026-11-30 19:08:16
+Product (FIXED): relaypatch/relaypatch/verification/verifiers.py
+  SHA256: d83a566b96ed9ee162f9f53cf348a7dac75f28cf00acef5c1c16b27871aef08f (221115 B)
+Tests: relaypatch/tests/test_recovery.py
+  SHA256: b509437f67b912a57a26e16ce93fbaad85976c4d7994b58a41a2c41b8b37bdec (391016 B, R14 + 5 new test_r15_* tests, unchanged since pre-fix run)
+Prefix transcript: artifacts/R15/r15_prefix_transcript.txt SHA256 7dfeab0897282cc0cace23e695e6fe565a5d95b339803ee5b7baff0a3853bd8d (5916 B)
+Python: 3.12.3
+
+--- Step 3: post-fix repro on FIXED product (/tmp/r15_repro.py) ---
+Same GPT R14 conditions as pre-fix. Both GPT repro points reversed:
+lease_stale=True -> False; real _acquire_one_id() takes UID 60000 -> raises RelayError;
+IDENTITY_REUSED_WHILE_SANDBOX_PID_LIVENESS_UNKNOWN True -> False; victim lease run_id stays r15-victim.
+
+verifiers_sha256: d83a566b96ed9ee162f9f53cf348a7dac75f28cf00acef5c1c16b27871aef08f (221115 B)
+caller_pid_dead=True
+sandbox_pid_still_running=True
+sandbox_pid_liveness=None
+tree_alive=None
+strict_scan_sees_candidate_uid=False
+lease_stale=False
+second_acquire=RelayError: isolation_violation: no safe sandbox uid available (no usable subordinate range and no free, mappable id in the reserved range 60000-61183); refusing to run
+victim_lease_run_id_after=r15-victim
+IDENTITY_REUSED_WHILE_SANDBOX_PID_LIVENESS_UNKNOWN=False
+
+--- Step 3: post-fix run of the 5 new test_r15_* tests (FIXED product) ---
+Expected: (1)-(5) all ok.
+
+test_r15_sandbox_pid_stat_eacces_stays_live (tests.test_recovery.ExecutionSafetyTests.test_r15_sandbox_pid_stat_eacces_stays_live) ... ok
+test_r15_sandbox_pid_stat_eperm_stays_live (tests.test_recovery.ExecutionSafetyTests.test_r15_sandbox_pid_stat_eperm_stays_live) ... ok
+test_r15_sandbox_pid_stat_eio_stays_live (tests.test_recovery.ExecutionSafetyTests.test_r15_sandbox_pid_stat_eio_stays_live) ... ok
+test_r15_caller_dead_no_holder_expired_not_reclaimed (tests.test_recovery.ExecutionSafetyTests.test_r15_caller_dead_no_holder_expired_not_reclaimed) ... ok
+test_r15_sandbox_pid_dead_expired_still_reclaimed (tests.test_recovery.ExecutionSafetyTests.test_r15_sandbox_pid_dead_expired_still_reclaimed) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.029s
+
+OK
+
+--- Step 3 summary (post-fix, FIXED product) ---
+(1) test_r15_sandbox_pid_stat_eacces_stays_live: ok
+(2) test_r15_sandbox_pid_stat_eperm_stays_live: ok
+(3) test_r15_sandbox_pid_stat_eio_stays_live: ok
+(4) test_r15_caller_dead_no_holder_expired_not_reclaimed: ok
+(5) test_r15_sandbox_pid_dead_expired_still_reclaimed: ok
+Ran 5 tests: OK

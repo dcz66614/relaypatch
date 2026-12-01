@@ -1,0 +1,36 @@
+test_r12_caller_pid_absent_refuses_preexec (test_recovery.ExecutionSafetyTests.test_r12_caller_pid_absent_refuses_preexec) ... ok
+test_r12_caller_pid_correct_allows_preexec (test_recovery.ExecutionSafetyTests.test_r12_caller_pid_correct_allows_preexec) ... ok
+test_r12_caller_pid_fault_refuses_run (test_recovery.ExecutionSafetyTests.test_r12_caller_pid_fault_refuses_run) ... ok
+test_r12_caller_pid_wrong_refuses_preexec (test_recovery.ExecutionSafetyTests.test_r12_caller_pid_wrong_refuses_preexec) ... ok
+test_r12_concurrent_runs_never_publish_caller_pid_env (test_recovery.ExecutionSafetyTests.test_r12_concurrent_runs_never_publish_caller_pid_env) ... ok
+test_r12_expired_lease_live_while_tree_alive (test_recovery.ExecutionSafetyTests.test_r12_expired_lease_live_while_tree_alive) ... ok
+test_r12_expired_lease_not_reused_when_proc_scan_fails (test_recovery.ExecutionSafetyTests.test_r12_expired_lease_not_reused_when_proc_scan_fails) ... ok
+test_r12_kill_asap_loop_no_orphans (test_recovery.ExecutionSafetyTests.test_r12_kill_asap_loop_no_orphans) ... ok
+test_r12_kill_caller_before_bootstrap_fork (test_recovery.ExecutionSafetyTests.test_r12_kill_caller_before_bootstrap_fork) ... /usr/lib/python3.12/unittest/case.py:589: ResourceWarning: unclosed file <_io.TextIOWrapper name=3 encoding='utf-8'>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/unittest/case.py:589: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='utf-8'>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_r12_kill_caller_before_launcher_pdeathsig (test_recovery.ExecutionSafetyTests.test_r12_kill_caller_before_launcher_pdeathsig) ... ok
+test_r12_kill_caller_before_launcher_pdeathsig_without_pdeathsig_leaves_orphan (test_recovery.ExecutionSafetyTests.test_r12_kill_caller_before_launcher_pdeathsig_without_pdeathsig_leaves_orphan) ... ok
+test_r12_kill_caller_during_unshare_creation (test_recovery.ExecutionSafetyTests.test_r12_kill_caller_during_unshare_creation) ... ok
+test_r12_kill_caller_during_unshare_creation_without_pdeathsig_leaves_orphan (test_recovery.ExecutionSafetyTests.test_r12_kill_caller_during_unshare_creation_without_pdeathsig_leaves_orphan) ... ok
+test_r12_launcher_timeout_bounds_orphan (test_recovery.ExecutionSafetyTests.test_r12_launcher_timeout_bounds_orphan) ... ok
+test_r12_lease_binds_sandbox_tree_namespaces (test_recovery.ExecutionSafetyTests.test_r12_lease_binds_sandbox_tree_namespaces) ... ok
+test_r12_lease_live_when_bootstrap_dead_but_tree_alive (test_recovery.ExecutionSafetyTests.test_r12_lease_live_when_bootstrap_dead_but_tree_alive) ... ok
+test_r12_lease_live_when_proc_scan_fails (test_recovery.ExecutionSafetyTests.test_r12_lease_live_when_proc_scan_fails) ... ok
+test_r12_pipe_creation_failure_refuses_bootstrap (test_recovery.ExecutionSafetyTests.test_r12_pipe_creation_failure_refuses_bootstrap) ... ok
+test_r12_pipe_creation_failure_refuses_run (test_recovery.ExecutionSafetyTests.test_r12_pipe_creation_failure_refuses_run) ... ok
+test_r12_pipe_invalid_fd_refuses_launcher (test_recovery.ExecutionSafetyTests.test_r12_pipe_invalid_fd_refuses_launcher) ... ok
+test_r12_pipe_invalid_fd_refuses_run (test_recovery.ExecutionSafetyTests.test_r12_pipe_invalid_fd_refuses_run) ... ok
+test_r12_pipe_missing_refuses_launcher (test_recovery.ExecutionSafetyTests.test_r12_pipe_missing_refuses_launcher) ... ok
+test_r12_pipe_read_error_refuses_launcher (test_recovery.ExecutionSafetyTests.test_r12_pipe_read_error_refuses_launcher) ... ok
+test_r12_pipe_read_error_refuses_run (test_recovery.ExecutionSafetyTests.test_r12_pipe_read_error_refuses_run) ... ok
+test_r12_pipe_valid_pipe_runs (test_recovery.ExecutionSafetyTests.test_r12_pipe_valid_pipe_runs) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 129.708s
+
+OK

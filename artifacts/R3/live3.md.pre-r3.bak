@@ -1,0 +1,87 @@
+# W12 live3 对比结果（RP-W12-20261128-live3）
+
+**Verdict: PASS** — live quality measured on the full formal sample (6805 tasks; every task-condition has scored runs); live cost measured: reconciled total 12.1531821 USD (JSONL priced 12.1305367 + first-attempt costs of re-attempted jobs 0.0226454); 410 runs unknown (held reservations 0.9551872 USD bound the gap; CPAO partial); every primary comparison's one-sided 95% lower bound exceeds the -2 pp bound。
+
+冻结设计：6805 个任务 × 6 个条件 × 3 次重复 × 2 个供应商 = 244980 次调用；种子 20261129；每任务随机化条件顺序；冷（第 1 次）/热（第 2–3 次）分层；提示词 v2；任务列表 hash `sha256:221045bf9907f000e6085fa3a038b925a067864ece457eaa71b02dd3262549a8`。
+继承：48,876 条 openai 记录从 live2 继承（同模型 gpt-6-luna、同直连 API、同提示词 v2、同任务/条件/重复，离线字段 0 不符）；deepseek 臂全部 122,490 次在反代上新跑（裸 id deepseek-v4.1-flash，$0）。live2 的 deepseek 记录（官方 API）未继承。
+严格读法说明：本次聚合有 263 条 harness-error 记录；按 live2 脚本字面代码（`not harness_errors`）verdict 应为 INCONCLUSIVE；按其注释与 04 §6 的任务单位规则（harness-error 仅在使某任务-条件无评分运行时才破坏完整性），本次 0 个任务-条件无评分运行，verdict 按比较结果定。两种读法的数字都在 live3_run.json 的 verdict 里，复核者可推翻本判断。
+运行窗口：2026-11-28T13:22:03Z – 2026-11-28T19:08:11Z（UTC）。
+
+## 执行
+
+- 记录：244980 / 244980（缺失 0，重复 0，多余 0）
+- 状态：{'completed': 244555, 'failed': 425}；未评分 0；harness 错误 263；传输失败 147
+- 尝试：244720 次调用，3 次重试，传输错误 150 次
+- 通过：165571 / 244980（67.6%）
+
+## 费用（三栏）
+
+- 供应商 raw usage：输入 85123965 token（其中缓存命中 16217111），输出 18137843 token（其中推理 12169629）
+- 按当日明确价格计算：$12.130537（list-price estimate）
+- 对账后实际总花费：$12.153182（JSONL priced 合计 $12.130537 + 两次崩溃重启后重跑作业的首轮调用费用 $0.022645；ledger 与 JSONL 各只记了重跑作业其中一轮的费用，300 个重跑作业，见 live3_run.json 的 reconciliation）
+- 发票栏：unknown（不是 0）
+- 预留总额：$1,323.709235；结算后持有：$0.955187；ledger 与 JSONL 对账后一致（reconciliation）：True
+- CPAO（全部已知成本 / 合格结果）：$0.000073（PARTIAL：有 410 次运行未收到 usage，费用 unknown，不作为省钱结论）
+- 未收到 usage 的运行：410 次（费用 unknown，对应预留持有 $0.955187，不是支出）
+
+## 条件对比
+
+| 条件 | 通过率 | 费用 | CPAO | 字节 |
+|---|---|---|---|---|
+| B0_single_agent | 76.4% (31202/40830) | $1.848360 | $0.000059 | 6575590 |
+| B1_native_handoff | 55.7% (22762/40830) | $1.533825 | $0.000067 | 1641384 |
+| B2_native_cache | 55.7% (22754/40830) | $1.526374 | $0.000067 | 628372 |
+| B3_rule_reference | 67.1% (27396/40830) | $1.952739 | $0.000071 | 8060601 |
+| B5_relaypatch | 74.6% (30447/40830) | $3.170651 | $0.000104 | 84691964 |
+| naive_full_history | 75.9% (31010/40830) | $2.098587 | $0.000068 | 10531863 |
+
+## 主要比较（配对 bootstrap 10,000 次，任务为单位，Holm 校正）
+
+- B5_relaypatch_vs_B1_native_handoff：+18.8pp，95% CI [+17.9, +19.7]，单侧下界 +18.1pp，非劣界限 通过，费用比 2.07，CPAO 比 1.55
+- B2_native_cache_vs_B1_native_handoff：-0.0pp，95% CI [-0.2, +0.2]，单侧下界 -0.2pp，非劣界限 通过，费用比 1.00，CPAO 比 1.00
+- B3_rule_reference_vs_B1_native_handoff：+11.3pp，95% CI [+10.7, +12.1]，单侧下界 +10.8pp，非劣界限 通过，费用比 1.27，CPAO 比 1.06
+
+## 失败原因
+
+- verifier_mismatch：35149
+- structured_missing：9483
+- verifier_missing：9450
+- verifier_missing+verifier_mismatch：6646
+- structured_missing+structured_mismatch+verifier_missing：5621
+- scorer_error:verifier_error: only restricted JSON values are allowed; floats forbidden：4619
+- structured_missing+verifier_mismatch：2209
+- structured_missing+verifier_missing：2079
+- structured_missing+structured_mismatch+verifier_mismatch：2010
+- structured_mismatch+verifier_mismatch：1460
+- score_failed_unspecified：425
+- structured_missing+structured_mismatch：131
+- structured_mismatch：82
+- scorer_error:scorer_error: object of type 'int' has no len()：27
+- scorer_error:scorer_error: only restricted JSON values are allowed; floats forbidden：16
+- scorer_error:scorer_error: 'NoneType' object has no attribute 'replace'：1
+- structured_mismatch+verifier_missing：1
+
+## 成本与质量联合读数（04 §9）
+
+B5 质量非劣通过，但费用高于 B1（费用比 2.07）：允许作为调试或诊断功能，不能默认标省钱。本轮没有省钱结论。
+
+## 局限与说明
+
+- 模型 revision 均为 unknown（供应商不暴露 revision）
+- DeepSeek 价格按每次调用的 UTC 时段分峰/谷；预留一律按峰时价
+- OpenAI SDK 在适配器内对 429/5xx 做有限重试（默认最多 2 次）；本聚合统计的是适配器级尝试，SDK 内部重试不单独记为尝试，但重试的调用无 completion、无费用，不影响费用合计
+- 传输失败的运行（连接错误等）按保守口径计为未通过（与 live2 聚合一致）；敏感性分析（将其从分母中排除）的比较结果见 live3_run.json的 sensitivity_transport_failed_excluded，不改变 verdict；harness-error 的运行不计入质量分析，按 key + 原因列在 live3_run.json 的 excluded_samples 里，永不静默丢弃；任务级样本单位是任务（04 §6/§8），一次运行失败不使该任务未测量
+- 适配器把未分类的连接错误记为 error_code 'unknown'，runner 不重试该类错误（只重试 rate_limited/timeout/server_error）；这是 live1 沿用的行为，见 live3.md 执行一节的传输失败计数
+- live3_run.json 不内嵌全部 244,980 条运行记录；完整记录见 results/live3_runs.jsonl
+- 费用为 list-price estimate，不是发票；发票栏 unknown
+- 对账：ledger 与 JSONL 的表面差额已按 reservation_id 逐条对账，系崩溃重启后重跑作业的首轮费用（ledger 记首轮、JSONL 记末轮），对账后两边完全一致；逐条核对脚本见 reconciliation_check.py 与 ledger_join_check.py
+
+## 证据文件
+
+- results/live3_run.json（聚合 + 每任务 + 比较 + verdict）
+- results/live3_runs.jsonl（全部运行记录）
+- results/live3_verdict.json（verdict 记录）
+- live3_costs.sqlite3（W06 ledger，新跑部分）
+- live2_costs.sqlite3（W06 ledger，继承部分）
+- live3_cost_note.md（成本定夺）
+- live3_preregistration.json（已冻结）

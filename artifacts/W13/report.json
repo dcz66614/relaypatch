@@ -1,0 +1,634 @@
+{
+ "schema_version": "relaypatch.report/0.1",
+ "generated_from": {
+  "run_aggregates": "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/artifacts/W12/results/live3_run.json",
+  "verdict": "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/artifacts/W12/results/live3_verdict.json",
+  "preregistration": "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/artifacts/W12/live3_preregistration.json",
+  "task_list": "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/artifacts/W12/live2_tasks.json",
+  "raw_records": "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/artifacts/W12/results/live3_runs.jsonl"
+ },
+ "experiment": {
+  "experiment_id": "RP-W12-20261128-live3",
+  "models": {
+   "openai": "gpt-6-luna (direct API)",
+   "deepseek": "deepseek-flash (official API, live2 carried records only) and deepseek-v4.1-flash (WorkBuddy relay, free, live3 fresh calls)"
+  },
+  "prompt_version": "v2",
+  "prompt_sha256": "sha256:15f8712106715bcb7baf4c5d583caa36bbc02f60f8bb6876c0158fbfbf40dace",
+  "task_list_sha256": "sha256:221045bf9907f000e6085fa3a038b925a067864ece457eaa71b02dd3262549a8",
+  "seed": 20261129,
+  "formal_n_tasks": 6805,
+  "formal_n_required_conservative": 5831,
+  "run_window": {
+   "first_attempt_utc": "2026-11-28T13:22:03Z",
+   "last_attempt_utc": "2026-11-28T19:08:11Z",
+   "live3_fresh_attempts_window": {
+    "first_attempt_utc": "2026-11-28T16:33:31Z",
+    "last_attempt_utc": "2026-11-28T19:08:11Z"
+   },
+   "note": "The full window starts 2026-11-28T13:22:03Z because the 48,876 carried openai records were called under live2; live3 fresh calls start 2026-11-28T16:33Z."
+  }
+ },
+ "verdict": {
+  "verdict": "INCONCLUSIVE",
+  "reason": "live quality measured on the full formal sample (6805 tasks; every task-condition has scored runs); every primary comparison's one-sided 95% lower bound exceeds the -2 pp bound; BUT live cost NOT fully measured on the formal sample: 410 runs never got usage so their cost is unknown (never $0); held reservations 0.9551872 USD bound the gap; reconciled total 12.1531821 USD is known-cost-only (JSONL priced 12.1305367 + first-attempt costs of 249 re-attempted jobs 0.0196632 + single-call orphan settlements of 51 jobs 0.0029822; the two sum to 0.0226454); CPAO partial; invoice unknown. Cost completeness is a necessary condition for PASS (preregistration literal reading: INCONCLUSIVE unless live quality AND live cost are both measured); verdict INCONCLUSIVE.",
+  "formal_n_tasks": 6805,
+  "formal_n_required_conservative": 5831,
+  "strict_reading_verdict": "INCONCLUSIVE",
+  "strict_reading_note": "Under the live2 script's literal code shorthand (`not harness_errors`), any harness error voids coverage and the verdict would be INCONCLUSIVE. This aggregation follows the stated rule instead (the 263 harness-error runs are listed in excluded_samples and counted in the denominator as failures under S0; the from-denominator-excluded recomputation is S2a only, changing the three mean differences by at most 0.025pp; coverage breaks only if a task-condition is left unmeasured). A reviewer may overrule this call; the numbers for the strict reading are in this record.",
+  "coverage_complete": true,
+  "cost_complete": false,
+  "unknown_cost_runs": 410
+ },
+ "headline": [
+  {
+   "condition": "B0_single_agent",
+   "label": "B0 optimized single agent",
+   "calls": 40830,
+   "calls_unit": "calls",
+   "passed": 31202,
+   "pass_rate_pct": 76.42,
+   "pass_rate_display": "76.42% (31,202 / 40,830 calls)",
+   "cost_usd": "1.8483605",
+   "cost_unit": "USD (list-price estimate)",
+   "cost_display": "$1.8483605 USD (list-price estimate, 40,830 calls)",
+   "cpao_usd": "0.00005923852637651432600474328569",
+   "cpao_unit": "USD per qualified result (partial: unknown-cost runs excluded)",
+   "material_bytes_sent": 6575590,
+   "material_bytes_unit": "bytes of offline material sent",
+   "tasks_covered": 5587,
+   "tasks_total": 6805
+  },
+  {
+   "condition": "B1_native_handoff",
+   "label": "B1 framework-native handoff",
+   "calls": 40830,
+   "calls_unit": "calls",
+   "passed": 22762,
+   "pass_rate_pct": 55.75,
+   "pass_rate_display": "55.75% (22,762 / 40,830 calls)",
+   "cost_usd": "1.5338250",
+   "cost_unit": "USD (list-price estimate)",
+   "cost_display": "$1.5338250 USD (list-price estimate, 40,830 calls)",
+   "cpao_usd": "0.00006738533520780247781390036025",
+   "cpao_unit": "USD per qualified result (partial: unknown-cost runs excluded)",
+   "material_bytes_sent": 1641384,
+   "material_bytes_unit": "bytes of offline material sent",
+   "tasks_covered": 4484,
+   "tasks_total": 6805
+  },
+  {
+   "condition": "B2_native_cache",
+   "label": "B2 native cache",
+   "calls": 40830,
+   "calls_unit": "calls",
+   "passed": 22754,
+   "pass_rate_pct": 55.73,
+   "pass_rate_display": "55.73% (22,754 / 40,830 calls)",
+   "cost_usd": "1.5263741",
+   "cost_unit": "USD (list-price estimate)",
+   "cost_display": "$1.5263741 USD (list-price estimate, 40,830 calls)",
+   "cpao_usd": "0.00006708157247077436934165421464",
+   "cpao_unit": "USD per qualified result (partial: unknown-cost runs excluded)",
+   "material_bytes_sent": 628372,
+   "material_bytes_unit": "bytes of offline material sent",
+   "tasks_covered": 4474,
+   "tasks_total": 6805,
+   "cache_effect": "NOT_ESTABLISHED",
+   "offline_byte_accounting": "MEASURED",
+   "note": "B2_LIVE_CACHE_EFFECT: NOT_ESTABLISHED; B2_OFFLINE_BYTE_ACCOUNTING: MEASURED. B1/B2 model payloads byte-identical on all 6,805 tasks (0 mismatches); supplier cached_tokens identical per cell (OpenAI all 0; DeepSeek cold/hot 31,104 / 62,208 on both arms); B2 differs only in offline byte accounting (1,013,384 cache-hit bytes on hot runs). No live supplier-cache on/off effect measured."
+  },
+  {
+   "condition": "B3_rule_reference",
+   "label": "B3 rule-based reference",
+   "calls": 40830,
+   "calls_unit": "calls",
+   "passed": 27396,
+   "pass_rate_pct": 67.1,
+   "pass_rate_display": "67.1% (27,396 / 40,830 calls)",
+   "cost_usd": "1.9527394",
+   "cost_unit": "USD (list-price estimate)",
+   "cost_display": "$1.9527394 USD (list-price estimate, 40,830 calls)",
+   "cpao_usd": "0.00007127826690027741276098700540",
+   "cpao_unit": "USD per qualified result (partial: unknown-cost runs excluded)",
+   "material_bytes_sent": 8060601,
+   "material_bytes_unit": "bytes of offline material sent",
+   "tasks_covered": 5033,
+   "tasks_total": 6805
+  },
+  {
+   "condition": "B5_relaypatch",
+   "label": "B5 RelayPatch",
+   "calls": 40830,
+   "calls_unit": "calls",
+   "passed": 30447,
+   "pass_rate_pct": 74.57,
+   "pass_rate_display": "74.57% (30,447 / 40,830 calls)",
+   "cost_usd": "3.1706507",
+   "cost_unit": "USD (list-price estimate)",
+   "cost_display": "$3.1706507 USD (list-price estimate, 40,830 calls)",
+   "cpao_usd": "0.0001041367195454396163825664269",
+   "cpao_unit": "USD per qualified result (partial: unknown-cost runs excluded)",
+   "material_bytes_sent": 84691964,
+   "material_bytes_unit": "bytes of offline material sent",
+   "tasks_covered": 5543,
+   "tasks_total": 6805
+  },
+  {
+   "condition": "naive_full_history",
+   "label": "naive full history (teaching only)",
+   "calls": 40830,
+   "calls_unit": "calls",
+   "passed": 31010,
+   "pass_rate_pct": 75.95,
+   "pass_rate_display": "75.95% (31,010 / 40,830 calls)",
+   "cost_usd": "2.0985870",
+   "cost_unit": "USD (list-price estimate)",
+   "cost_display": "$2.0985870 USD (list-price estimate, 40,830 calls)",
+   "cpao_usd": "0.00006767452434698484359883908417",
+   "cpao_unit": "USD per qualified result (partial: unknown-cost runs excluded)",
+   "material_bytes_sent": 10531863,
+   "material_bytes_unit": "bytes of offline material sent",
+   "tasks_covered": 5581,
+   "tasks_total": 6805
+  }
+ ],
+ "comparisons": [
+  {
+   "name": "B2_native_cache_vs_B1_native_handoff",
+   "observed_difference_pp": -0.02,
+   "one_sided_95_lower_bound_pp": -0.2,
+   "non_inferiority_bound_pp": -2.0,
+   "passes": true,
+   "p_value_holm_adjusted": 0.0,
+   "paired_disagreement_tasks": 975,
+   "total_cost_ratio": 1.0,
+   "cpao_ratio": 1.0,
+   "difference_display": "-0.02 pp (one-sided 95% lower bound -0.2 pp; bound -2 pp; 975 disagreement tasks of 6,805)",
+   "cache_effect": "NOT_ESTABLISHED",
+   "offline_byte_accounting": "MEASURED",
+   "note": "B2_LIVE_CACHE_EFFECT: NOT_ESTABLISHED; B2_OFFLINE_BYTE_ACCOUNTING: MEASURED. The −0.02pp difference does not measure a supplier-cache effect: B1/B2 payloads are byte-identical and cached_tokens are identical per cell; only offline byte accounting differs."
+  },
+  {
+   "name": "B3_rule_reference_vs_B1_native_handoff",
+   "observed_difference_pp": 11.35,
+   "one_sided_95_lower_bound_pp": 10.77,
+   "non_inferiority_bound_pp": -2.0,
+   "passes": true,
+   "p_value_holm_adjusted": 0.0,
+   "paired_disagreement_tasks": 1630,
+   "total_cost_ratio": 1.27,
+   "cpao_ratio": 1.06,
+   "difference_display": "11.35 pp (one-sided 95% lower bound 10.77 pp; bound -2 pp; 1,630 disagreement tasks of 6,805)"
+  },
+  {
+   "name": "B5_relaypatch_vs_B1_native_handoff",
+   "observed_difference_pp": 18.82,
+   "one_sided_95_lower_bound_pp": 18.07,
+   "non_inferiority_bound_pp": -2.0,
+   "passes": true,
+   "p_value_holm_adjusted": 0.0,
+   "paired_disagreement_tasks": 2500,
+   "total_cost_ratio": 2.07,
+   "cpao_ratio": 1.55,
+   "difference_display": "18.82 pp (one-sided 95% lower bound 18.07 pp; bound -2 pp; 2,500 disagreement tasks of 6,805)"
+  }
+ ],
+ "costs": {
+  "priced_usd": "12.1305367",
+  "priced_unit": "USD (list-price estimate; invoice unknown)",
+  "reconciled_usd": "12.1531821",
+  "reconciled_unit": "USD (JSONL priced sum + re-run first-attempt costs $0.0196632 + single-call orphan settlements $0.0029822)",
+  "invoice_usd": "unknown",
+  "invoice_unit": "USD (no invoice received; never rendered as 0)",
+  "reserved_usd": "1323.7092352",
+  "held_usd": "0.9551872",
+  "held_unit": "USD (reservations held for the unknown-cost runs)",
+  "unknown_cost_runs": 410,
+  "unknown_cost_runs_unit": "runs (of all runs)",
+  "cpao_usd": "0.00007340163494814913239637376111",
+  "cpao_partial": true,
+  "cpao_unit": "USD per qualified result (partial: unknown-cost runs excluded)",
+  "input_tokens_total": 85123965,
+  "output_tokens_total": 18137843,
+  "cached_tokens_total": 16217111,
+  "reasoning_tokens_total": 12169629,
+  "tokens_unit": "tokens (provider-reported usage, all runs)",
+  "note": "priced cost sums only runs that returned usage; runs that never got usage have unknown cost (held reservations), never $0"
+ },
+ "failures": {
+  "failed_runs": 425,
+  "failed_runs_unit": "runs (of all runs)",
+  "harness_errors": 263,
+  "harness_errors_unit": "runs (FD-leak cluster; attempts: 0)",
+  "transport_errors": 147,
+  "transport_errors_unit": "runs (provider connection errors)",
+  "other_failed_runs": 15,
+  "other_failed_by_reason": {
+   "structured_parse_error: structured result is not valid JSON: Expecting ',' delimiter: line 1 column 93 (char 92)": 1,
+   "structured_parse_error: structured result is not valid JSON: Expecting value: line 1 column 1 (char 0)": 4,
+   "structured_parse_error: structured result is not valid JSON: Extra data: line 2 column 1 (char 70)": 1,
+   "structured_parse_error: structured result is not valid JSON: Expecting ',' delimiter: line 1 column 38 (char 37)": 3,
+   "structured_parse_error: structured result is not valid JSON: Extra data: line 3 column 1 (char 44)": 1,
+   "structured_parse_error: structured result is not valid JSON: Extra data: line 3 column 1 (char 90)": 1,
+   "structured_parse_error: structured result is not valid JSON: Extra data: line 1 column 69 (char 68)": 1,
+   "structured_parse_error: structured result is not valid JSON: Extra data: line 1 column 114 (char 113)": 1,
+   "structured_parse_error: structured result is not valid JSON: Expecting ',' delimiter: line 1 column 55 (char 54)": 1,
+   "structured_parse_error: structured result is not valid JSON: Extra data: line 1 column 89 (char 88)": 1
+  },
+  "by_reason": {
+   "harness_error: OSError: [Errno 24] Too many open files": 185,
+   "transport_error:unknown": 147,
+   "harness_error: OSError: [Errno 24] Too many open files: '/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/artifacts/W12/results/live3_runs.jsonl'": 73,
+   "harness_error: OperationalError: unable to open database file": 5,
+   "structured_parse_error: structured result is not valid JSON: Expecting value: line 1 column 1 (char 0)": 4,
+   "structured_parse_error: structured result is not valid JSON: Expecting ',' delimiter: line 1 column 38 (char 37)": 3,
+   "structured_parse_error: structured result is not valid JSON: Expecting ',' delimiter: line 1 column 93 (char 92)": 1,
+   "structured_parse_error: structured result is not valid JSON: Extra data: line 2 column 1 (char 70)": 1,
+   "structured_parse_error: structured result is not valid JSON: Extra data: line 3 column 1 (char 44)": 1,
+   "structured_parse_error: structured result is not valid JSON: Extra data: line 3 column 1 (char 90)": 1,
+   "structured_parse_error: structured result is not valid JSON: Extra data: line 1 column 69 (char 68)": 1,
+   "structured_parse_error: structured result is not valid JSON: Extra data: line 1 column 114 (char 113)": 1,
+   "structured_parse_error: structured result is not valid JSON: Expecting ',' delimiter: line 1 column 55 (char 54)": 1,
+   "structured_parse_error: structured result is not valid JSON: Extra data: line 1 column 89 (char 88)": 1
+  },
+  "note": "Failed runs stay in the record and count in every denominator; the 263 harness-error runs are listed in excluded_samples and counted in the denominator as failures (S0: harness-error counted as failure; S2a is the from-denominator-excluded sensitivity recomputation, which changes the three mean differences by at most 0.025pp)."
+ },
+ "events": [
+  {
+   "kind": "live2_pause",
+   "start_utc": "2026-11-28T13:25:31Z",
+   "end_utc": "2026-11-28T13:31:03Z",
+   "gap_seconds": 332,
+   "gap_minutes": 5.5,
+   "description": "A gap in the carried live2 records (live2's own pause or guard-trip stop, before the live3 cutover); not a live3 incident."
+  },
+  {
+   "kind": "live2_pause",
+   "start_utc": "2026-11-28T14:25:34Z",
+   "end_utc": "2026-11-28T14:57:50Z",
+   "gap_seconds": 1936,
+   "gap_minutes": 32.3,
+   "description": "A gap in the carried live2 records (live2's own pause or guard-trip stop, before the live3 cutover); not a live3 incident."
+  },
+  {
+   "kind": "planned_cutover",
+   "start_utc": "2026-11-28T16:15:04Z",
+   "end_utc": "2026-11-28T16:33:31Z",
+   "gap_seconds": 1107,
+   "gap_minutes": 18.4,
+   "description": "No attempts between the live2 openai arm stop and the live3 fresh window: the planned cutover, not an incident."
+  },
+  {
+   "kind": "runner_stopped",
+   "start_utc": "2026-11-28T17:18:15Z",
+   "end_utc": "2026-11-28T17:22:31Z",
+   "gap_seconds": 256,
+   "gap_minutes": 4.3,
+   "description": "No model attempt was made in this window: the runner was down and the watchdog restarted it. Causes are in artifacts/W12/live3_cost_note.md and the archived stderr (ARM STOPPED counts below)."
+  },
+  {
+   "kind": "runner_stopped",
+   "start_utc": "2026-11-28T18:23:55Z",
+   "end_utc": "2026-11-28T18:27:39Z",
+   "gap_seconds": 224,
+   "gap_minutes": 3.7,
+   "description": "No model attempt was made in this window: the runner was down and the watchdog restarted it. Causes are in artifacts/W12/live3_cost_note.md and the archived stderr (ARM STOPPED counts below)."
+  }
+ ],
+ "arm_stopped_counts": [
+  {
+   "archive": "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/artifacts/W12/live3_run.stderr.20261128-182702",
+   "arm_stopped_lines": 55,
+   "deepseek_arm_stopped": 27,
+   "openai_arm_stopped": 28
+  },
+  {
+   "archive": "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/artifacts/W12/live3_run.stderr.20261128-173440",
+   "arm_stopped_lines": 0,
+   "deepseek_arm_stopped": 0,
+   "openai_arm_stopped": 0
+  }
+ ],
+ "trace": {
+  "task_id": "P07_missing_base",
+  "cluster": "protocol",
+  "split": "holdout (observed, not a blind holdout)",
+  "kind": "protocol",
+  "objective": "Check the deterministic protocol behaviour for P07_missing_base.",
+  "required_material": [
+   "limit_cents",
+   "status",
+   "revision_note"
+  ],
+  "runs_total": 36,
+  "mechanism": "B1_native_handoff sends only required_fields (limit_cents, status: 41 bytes) and drops revision_note, so the receiver cannot copy it and the verifier fails. B5_relaypatch (the W10 compiler) delivers the full required material (2206 bytes) including revision_note, so the receiver copies it and passes. The difference is material delivered, not model capability: the same two models were used on both arms.",
+  "per_condition": {
+   "B0_single_agent": {
+    "runs": 6,
+    "passed": 6,
+    "pass_rate_pct": 100.0
+   },
+   "B1_native_handoff": {
+    "runs": 6,
+    "passed": 0,
+    "pass_rate_pct": 0.0
+   },
+   "B2_native_cache": {
+    "runs": 6,
+    "passed": 0,
+    "pass_rate_pct": 0.0
+   },
+   "B3_rule_reference": {
+    "runs": 6,
+    "passed": 0,
+    "pass_rate_pct": 0.0
+   },
+   "B5_relaypatch": {
+    "runs": 6,
+    "passed": 6,
+    "pass_rate_pct": 100.0
+   },
+   "naive_full_history": {
+    "runs": 6,
+    "passed": 6,
+    "pass_rate_pct": 100.0
+   }
+  },
+  "runs": [
+   {
+    "key": "deepseek|P07_missing_base|B1_native_handoff|1",
+    "condition": "B1_native_handoff",
+    "provider": "deepseek",
+    "repeat": 1,
+    "stratum": "cold",
+    "triggered_by": "run_live3.py worker for condition B1_native_handoff (task P07_missing_base, repeat 1, provider deepseek); the model was called only because this condition's offline payload was ready",
+    "material_delivered": {
+     "offline_bytes_sent": 41,
+     "offline_bytes_total": 41,
+     "offline_cache_hit_bytes": 0,
+     "completeness": {
+      "passed": false,
+      "missing": [
+       "revision_note"
+      ]
+     }
+    },
+    "request_structure": {
+     "system_prompt_sha256": "sha256:15f8712106715bcb7baf4c5d583caa36bbc02f60f8bb6876c0158fbfbf40dace",
+     "prompt_version": "v2",
+     "user_evidence_bytes": 190,
+     "user_evidence_excerpt": "{\"answer_fields\":[\"limit_cents\",\"status\",\"revision_note\"],\"material\":{\"limit_cents\":30000,\"status\":\"approved\"},\"objective\":\"Check the deterministic protocol behaviour for P07_missing_base.\"}",
+     "user_evidence_truncated_chars": 0,
+     "answer_fields": [
+      "limit_cents",
+      "status",
+      "revision_note"
+     ]
+    },
+    "attempt": {
+     "latency_seconds": 2.542,
+     "priced_usd": "0",
+     "money_origin": "list_price_estimate",
+     "provider_request_id": "chatcmpl-26b2725d8225e383",
+     "resolved_revision": "unknown",
+     "returned_model": "deepseek-v4.1-flash"
+    },
+    "answer": {
+     "limit_cents": 30000,
+     "status": "approved"
+    },
+    "score": {
+     "passed": false,
+     "structured": null,
+     "verifier": {
+      "passed": false,
+      "missing": [
+       "revision_note"
+      ],
+      "mismatches": [],
+      "checked_fields": 3
+     },
+     "control_passed": true
+    },
+    "task_passed": false,
+    "replay": {
+     "payload_bytes_match": true,
+     "score_match": true,
+     "control_match": true,
+     "rebuilt_bytes_sent": 41,
+     "recorded_bytes_sent": 41
+    }
+   },
+   {
+    "key": "openai|P07_missing_base|B1_native_handoff|1",
+    "condition": "B1_native_handoff",
+    "provider": "openai",
+    "repeat": 1,
+    "stratum": "cold",
+    "triggered_by": "run_live3.py worker for condition B1_native_handoff (task P07_missing_base, repeat 1, provider openai); the model was called only because this condition's offline payload was ready",
+    "material_delivered": {
+     "offline_bytes_sent": 41,
+     "offline_bytes_total": 41,
+     "offline_cache_hit_bytes": 0,
+     "completeness": {
+      "passed": false,
+      "missing": [
+       "revision_note"
+      ]
+     }
+    },
+    "request_structure": {
+     "system_prompt_sha256": "sha256:15f8712106715bcb7baf4c5d583caa36bbc02f60f8bb6876c0158fbfbf40dace",
+     "prompt_version": "v2",
+     "user_evidence_bytes": 190,
+     "user_evidence_excerpt": "{\"answer_fields\":[\"limit_cents\",\"status\",\"revision_note\"],\"material\":{\"limit_cents\":30000,\"status\":\"approved\"},\"objective\":\"Check the deterministic protocol behaviour for P07_missing_base.\"}",
+     "user_evidence_truncated_chars": 0,
+     "answer_fields": [
+      "limit_cents",
+      "status",
+      "revision_note"
+     ]
+    },
+    "attempt": {
+     "latency_seconds": 1.212,
+     "priced_usd": "0.000047",
+     "money_origin": "list_price_estimate",
+     "provider_request_id": "chatcmpl-EpCgMCYPvgdW5itKDDE5rRp9X30qr",
+     "resolved_revision": "unknown",
+     "returned_model": "gpt-6-luna"
+    },
+    "answer": {
+     "limit_cents": 30000,
+     "status": "approved"
+    },
+    "score": {
+     "passed": false,
+     "structured": null,
+     "verifier": {
+      "passed": false,
+      "missing": [
+       "revision_note"
+      ],
+      "mismatches": [],
+      "checked_fields": 3
+     },
+     "control_passed": true
+    },
+    "task_passed": false,
+    "replay": {
+     "payload_bytes_match": true,
+     "score_match": true,
+     "control_match": true,
+     "rebuilt_bytes_sent": 41,
+     "recorded_bytes_sent": 41
+    }
+   },
+   {
+    "key": "deepseek|P07_missing_base|B5_relaypatch|1",
+    "condition": "B5_relaypatch",
+    "provider": "deepseek",
+    "repeat": 1,
+    "stratum": "cold",
+    "triggered_by": "run_live3.py worker for condition B5_relaypatch (task P07_missing_base, repeat 1, provider deepseek); the model was called only because this condition's offline payload was ready",
+    "material_delivered": {
+     "offline_bytes_sent": 2206,
+     "offline_bytes_total": 2206,
+     "offline_cache_hit_bytes": 0,
+     "completeness": {
+      "passed": true,
+      "missing": [],
+      "unmet": []
+     }
+    },
+    "request_structure": {
+     "system_prompt_sha256": "sha256:15f8712106715bcb7baf4c5d583caa36bbc02f60f8bb6876c0158fbfbf40dace",
+     "prompt_version": "v2",
+     "user_evidence_bytes": 2355,
+     "user_evidence_excerpt": "{\"answer_fields\":[\"limit_cents\",\"status\",\"revision_note\"],\"material\":{\"items\":[{\"bytes\":66,\"content\":\"Check the deterministic protocol behaviour for P07_missing_base.\",\"kind\":\"objective\",\"source\":{\"artifact\":\"contract\",\"byte_range\":null,\"field\":\"objective\",\"line\":null}},{\"bytes\":26,\"content\":\"Do NOT change the limit.\",\"kind\":\"invariant\",\"source\":{\"artifact\":\"contract\",\"byte_range\":null,\"field\":\"invariants\",\"line\":null}},{\"bytes\":8,\"content\":\"review\",\"kind\":\"allowed_operation\",\"source\":{\"artifact\":\"contract\",\"byte_range\":null,\"field\":\"allowed_operations\",\"line\":null}},{\"bytes\":33,\"content\":{\"am",
+     "user_evidence_truncated_chars": 1755,
+     "answer_fields": [
+      "limit_cents",
+      "status",
+      "revision_note"
+     ]
+    },
+    "attempt": {
+     "latency_seconds": 2.823,
+     "priced_usd": "0",
+     "money_origin": "list_price_estimate",
+     "provider_request_id": "chatcmpl-ffbaefe5fcafd3c6",
+     "resolved_revision": "unknown",
+     "returned_model": "deepseek-v4.1-flash"
+    },
+    "answer": {
+     "limit_cents": 30000,
+     "status": "approved",
+     "revision_note": "draft"
+    },
+    "score": {
+     "passed": true,
+     "structured": null,
+     "verifier": {
+      "passed": true,
+      "missing": [],
+      "mismatches": [],
+      "checked_fields": 3
+     },
+     "control_passed": true
+    },
+    "task_passed": true,
+    "replay": {
+     "payload_bytes_match": true,
+     "score_match": true,
+     "control_match": true,
+     "rebuilt_bytes_sent": 2206,
+     "recorded_bytes_sent": 2206
+    }
+   },
+   {
+    "key": "openai|P07_missing_base|B5_relaypatch|1",
+    "condition": "B5_relaypatch",
+    "provider": "openai",
+    "repeat": 1,
+    "stratum": "cold",
+    "triggered_by": "run_live3.py worker for condition B5_relaypatch (task P07_missing_base, repeat 1, provider openai); the model was called only because this condition's offline payload was ready",
+    "material_delivered": {
+     "offline_bytes_sent": 2206,
+     "offline_bytes_total": 2206,
+     "offline_cache_hit_bytes": 0,
+     "completeness": {
+      "passed": true,
+      "missing": [],
+      "unmet": []
+     }
+    },
+    "request_structure": {
+     "system_prompt_sha256": "sha256:15f8712106715bcb7baf4c5d583caa36bbc02f60f8bb6876c0158fbfbf40dace",
+     "prompt_version": "v2",
+     "user_evidence_bytes": 2355,
+     "user_evidence_excerpt": "{\"answer_fields\":[\"limit_cents\",\"status\",\"revision_note\"],\"material\":{\"items\":[{\"bytes\":66,\"content\":\"Check the deterministic protocol behaviour for P07_missing_base.\",\"kind\":\"objective\",\"source\":{\"artifact\":\"contract\",\"byte_range\":null,\"field\":\"objective\",\"line\":null}},{\"bytes\":26,\"content\":\"Do NOT change the limit.\",\"kind\":\"invariant\",\"source\":{\"artifact\":\"contract\",\"byte_range\":null,\"field\":\"invariants\",\"line\":null}},{\"bytes\":8,\"content\":\"review\",\"kind\":\"allowed_operation\",\"source\":{\"artifact\":\"contract\",\"byte_range\":null,\"field\":\"allowed_operations\",\"line\":null}},{\"bytes\":33,\"content\":{\"am",
+     "user_evidence_truncated_chars": 1755,
+     "answer_fields": [
+      "limit_cents",
+      "status",
+      "revision_note"
+     ]
+    },
+    "attempt": {
+     "latency_seconds": 1.749,
+     "priced_usd": "0.0001281",
+     "money_origin": "list_price_estimate",
+     "provider_request_id": "chatcmpl-EpCgM9DsTRnwOiCtw6coUbmU04ILL",
+     "resolved_revision": "unknown",
+     "returned_model": "gpt-6-luna"
+    },
+    "answer": {
+     "limit_cents": 30000,
+     "status": "approved",
+     "revision_note": "draft"
+    },
+    "score": {
+     "passed": true,
+     "structured": null,
+     "verifier": {
+      "passed": true,
+      "missing": [],
+      "mismatches": [],
+      "checked_fields": 3
+     },
+     "control_passed": true
+    },
+    "task_passed": true,
+    "replay": {
+     "payload_bytes_match": true,
+     "score_match": true,
+     "control_match": true,
+     "rebuilt_bytes_sent": 2206,
+     "recorded_bytes_sent": 2206
+    }
+   }
+  ],
+  "replay_command": "python3 artifacts/W13/validate_report.py  -- replays this trace offline (rebuilds the payloads and re-scores the recorded answers with the runner's own deterministic code; no model call, no spend)"
+ },
+ "limitations": [
+  "No savings conclusion: B5 RelayPatch costs 2.07x B1 in total and 1.55x per qualified result (CPAO ratio). Higher quality at higher cost is a diagnostic result (04_EVALUATION_PROTOCOL.md §9).",
+  "Invoice cost is unknown: the $12.1531821 reconciled total is a list-price estimate and the reconciled total within the recoverable scope (a lower bound), not the true total: it is JSONL priced $12.1305367 + re-run first-attempt costs $0.0196632 + single-call orphan settlements $0.0029822. The true total was NOT fully measured, so no interval is presented as the true total cost interval. Three parts are reported separately: (1) known recoverable cost, lower bound $12.1531821; (2) the same-price re-run gap, a conditional estimate — lower bound $0, conditional time-window upper bound $0.4398532, best estimate about $0.0013 (the upper bound is conditional on undetected same-price re-runs' final attempts falling inside the three detected clusters' time windows, so it is not a strict hard upper bound); the structural upper bound is $8.5891717, which depends on A1/A2 (see artifacts/R4/cost_interval.md §2) and is NOT an unconditional strict hard upper bound; (3) a further unknown-cost gap: 410 runs never got usage, held reservations $0.9551872 (a reservation, not spend); (4) a live2-lineage unknown first-attempt gap: 85 runs, held reservations $2.0824064 in the live2 ledger (a reservation, not spend), split per GPT R4 §2 into 64 OpenAI runs, $1.1534336, counted in the live3 lineage (same model, official API, and the jobs' completed records are live3 fresh results), and 21 DeepSeek runs, $0.9289728, attributed to live2 (old official-API path, not the live3 relay arm) and reported in the live2 cost gap instead (see artifacts/R5/cost_interval_r5.md §1). Under those stated assumptions only, a conditional scenario upper bound is $14.7016561 (= 12.1531821 + 0.4398532 + 0.9551872 + 1.1534336); the strict structural upper bound is $22.8509746 (same-price gap at $8.5891717); the assumption-free upper bound is $26.3923396 (same-price gap at the assumption-free reference upper bound $12.1305367) — none is a proven true bound. If the G3 split attribution is overturned and all 85 G3 runs are excluded from live3, the bounds fall back to a conditional scenario upper bound of $13.5482225 and a strict structural upper bound of $21.6975410. Best estimate about $12.1545 (exploratory point estimate only). No invoice was received. (R5 fee restatement per GPT R4 §2; the R3 sentence 'the true total lies in [$12.1531821, $12.5930353]' is withdrawn.)",
+  "410 runs have unknown cost (held reservations $0.9551872 bound the gap); CPAO is partial.",
+  "Stratified limitation (R3-05, 2026-11-28; source: artifacts/W12/results/live3_runs.jsonl, sha256 3da20852700f7842b8d6583789b702727c4b8f4896edd32b7603569f04da0f08; recompute script artifacts/R3/recompute_stratified.py): the overall B5 - B1 difference of +18.82pp (95% CI [+17.93, +19.75]pp) must not be cited on its own. It comes almost entirely from the 2,430 tasks where B1/B2/B3 did not receive the scored-required material: on those 2,430 tasks B5 passed 69.37% and B1 only 11.24%, a difference of +58.13pp (95% CI [+56.57, +59.71]pp). B1's failures there are by design — B1 sends only the contract required_fields, while the scorer requires 6 extra fields from required_material (currency on 1,458 tasks, revision_note 243, audit_note 243, expected_currency 243, source and duplicate_source 243), and missing any one fails the run; the offline completeness of B1/B2/B3 fails on exactly those 2,430 tasks. On the 4,375 tasks where B1 had complete material, B5 passed 77.46% and B1 80.47%, so B5 is lower by 3.01pp (paired mean difference -3.013pp, 95% CI [-3.30, -2.73]pp, one-sided 95% lower bound -3.25pp). That interval is entirely below 0 and entirely below the -2pp non-inferiority bound: on the material-complete subset judged alone against the -2pp bound, B5 fails the non-inferiority test. Using result-based subset definitions (R2: 4,442 tasks, -2.96pp; R3: 3,980 tasks, -2.64pp) gives the same conclusion. live3 therefore proves only that completing the material substantially raises the pass rate when B1 is deprived of scored-required material; it does not prove RelayPatch itself beats a strong baseline given the same information. On tasks where both sides had the same information, B5 is about 3pp below B1, for a reason not yet established. Any 'B5 beats B1' statement must carry this stratified result alongside it and must not report only the overall +18.82pp. Weighted contribution decomposition (R3 independent recomputation, accepted): the material-incomplete subset contributes +20.76pp to the overall difference and the material-complete subset contributes −1.94pp, totalling +18.82pp — the overall advantage is entirely produced by the material-incomplete subset and partly offset by the regression on the material-complete subset. Also: B2_LIVE_CACHE_EFFECT: NOT_ESTABLISHED; B2_OFFLINE_BYTE_ACCOUNTING: MEASURED. The payloads B1 and B2 send to the model are byte-identical (all 6,805 tasks rebuilt offline, 0 mismatches, canonical payload bytes 273,903 each; build_payload returns the same transmitted dict for B1 and B2, B2 only adding offline cache-hit accounting), and the supplier-reported cached_tokens are identical cell by cell on both arms (OpenAI arm all 0 on every run, also in the W09 probe evidence; DeepSeek arm cold/hot 31,104 / 62,208 on both arms); B2's difference exists only in offline byte accounting (1,013,384 cache-hit bytes on hot runs; 628,372 vs 1,641,384 bytes sent). live3 never measured a real supplier-cache on/off effect, so no live cache effect may be claimed for B2. B3's partial recovery on material-incomplete tasks (+32.41pp) must not be read as completing the missing fields either — B3 drops the same extra fields; its passes come partly from the scorer checking echoed fields for presence only, not value, and partly from the fixed budget {\"currency\": \"USD\"} leaking a USD prior (B3 passes 78.5% on tasks whose true currency is USD, about 63%-67% on other currencies). Correction: there is no standalone 'timezone' field — timezone information is encoded in the ISO 8601 offsets of the three date_filter_tz deadline values, which B1 sends in full, so those 243 tasks belong to the material-complete 4,375 subset.",
+  "Holdout marking (R3): the 1,944-task split previously called 'holdout' is observed, not a blind holdout — 已观察（observed），非盲测 holdout. All 27 templates appear on both sides of the calibration / observed-holdout split; relative to the frozen 28 tasks, 0 template types are truly new. Formal conclusion: if the frozen protocol cannot be satisfied using only existing data, the formal experiment stays INCONCLUSIVE and the existing data are downgraded to exploratory evidence. Template-level heterogeneity (R3 template_split.md §5.3): the +18.82pp average advantage is driven by 7 templates (missing_base +98.56, numeric_unit_error +98.22, negative_amount +90.53, similar_ids +81.21, tax_gross +59.47, tax_missing +52.33, error_location +41.56 pp); the other 20 templates' B5−B1 differences are all between −25.45pp and 0. The template-cluster bootstrap 95% CI is [+5.54, +33.40]pp (one-sided lower bound +7.41pp, seed 20261130) — far wider than the task-unit CI [+17.93, +19.75]pp — so +7.41pp is an exploratory lower bound only, not a formal conclusion.",
+  "Judgment calls, R5 status (2026-11-29): (a) the harness-error coverage rule — ACCEPTED, closed (harness-error runs count in the denominator as failures; the from-denominator-excluded sensitivity is S2a only); (b) the ledger reconciliation by re-attempt accounting — attempt-level evidence in artifacts/R3/attempt_ledger.csv (249 true re-runs plus 51 single-call orphans) with a same-price gap, conditional time-window upper bound $0.4398532 (structural upper bound $8.5891717, which depends on A1/A2 and is not an unconditional strict hard upper bound), best estimate about $0.0013 — R3 verdict: known-cost recovery ACCEPTED, the complete interval NOT ACCEPTED AS COMPLETE; the fee wording was restated in R5 per GPT R4 §2 (recoverable lower bound $12.1531821 reported separately from the gap estimates and the 410 unknown-cost runs, held $0.9551872), plus a live2-lineage unknown first-attempt gap of 85 runs, held $2.0824064 (see artifacts/R4/cost_interval.md §3.2), split into 64 OpenAI runs ($1.1534336) counted in the live3 lineage and 21 DeepSeek runs ($0.9289728) attributed to live2 (see artifacts/R5/cost_interval_r5.md §1); the conditional scenario upper bound is $14.7016561 and the strict structural upper bound is $22.8509746 (the R4 figures $15.6306289 / $23.7799474 counted all 85 G3 runs in live3; the earlier $13.5482225 omitted the live2-lineage gap entirely, and is now only the fallback if the G3 split attribution is overturned); (c) cost completeness as a necessary condition for PASS — ACCEPTED; the adjudicator was fixed (make_live3_results.py SHA 77f48658…, decide_verdict added) and the verdict is INCONCLUSIVE on disk, but the R3 Drive copies were stale pre-fix versions (live3_verdict.json still PASS; make_live3_results.py SHA 275ef98a… without decide_verdict), so GPT could not verify the fix in R3 — see the R4 section of artifacts/R1/review_package.md for the leak cause and the re-upload record.",
+  "Native channels (raw token IDs, same-model KV, heterogeneous latent) are unsupported research extensions, not measured here.",
+  "The DeepSeek arm ran on the WorkBuddy relay's free bare id deepseek-v4.1-flash; the free window ends around 2026-11-30, so the DeepSeek arm is not reproducible on that path afterwards."
+ ],
+ "cross_checks": {
+  "records_match": true,
+  "passed_match": true,
+  "priced_match": true,
+  "per_condition_match": true,
+  "harness_match": true,
+  "transport_match": true,
+  "prompt_hash_match": true,
+  "verdict_file_match": true
+ }
+}

@@ -1,0 +1,797 @@
+{
+  "generated_by": "artifacts/R3/recompute_stratified.py",
+  "method": "task as unit; per-task pass fraction over 6 runs (3 repeats x 2 providers); paired bootstrap 10,000 resamples, seed 20261129; harness/transport/parse failures counted as failures in the denominator",
+  "inputs": {
+    "live3_runs_jsonl": "artifacts/W12/results/live3_runs.jsonl",
+    "live3_runs_jsonl_lines": 244980,
+    "live3_runs_jsonl_sha256": "3da20852700f7842b8d6583789b702727c4b8f4896edd32b7603569f04da0f08",
+    "live2_tasks_json": "artifacts/W12/live2_tasks.json",
+    "tasks": 6805
+  },
+  "design": {
+    "n_tasks": 6805,
+    "n_extra_material_tasks": 2430,
+    "n_material_complete_tasks": 4375,
+    "extra_field_instances": {
+      "revision_note": 243,
+      "currency": 1458,
+      "audit_note": 243,
+      "expected_currency": 243,
+      "duplicate_source": 243,
+      "source": 243
+    },
+    "extra_by_kind": {
+      "protocol:revision_note": 243,
+      "protocol:currency": 243,
+      "structured:currency": 1215,
+      "structured:audit_note": 243,
+      "structured:expected_currency": 243,
+      "structured:duplicate_source+source": 243
+    },
+    "offline_completeness_matches_design": true,
+    "offline_missing_stable_across_B1_runs": true,
+    "b1_runs_with_offline_completeness_none": 50,
+    "b1_runs_with_offline_completeness_none_tasks": [
+      "P2119_missing_base",
+      "P2123_missing_usage",
+      "P2128_native_unimplemented",
+      "P2130_idempotent_same",
+      "P2131_idempotent_diff",
+      "P2132_blocked_401",
+      "P2133_wrong_scope",
+      "P2134_wrong_digest",
+      "P2135_missing_base",
+      "P2136_concurrent_cas",
+      "P2138_model_switch",
+      "P2139_missing_usage",
+      "P2141_oversize_payload",
+      "P2144_native_unimplemented",
+      "P2145_repeat_ack",
+      "P2147_idempotent_diff",
+      "P2148_blocked_401",
+      "P2159_numeric_unit_error",
+      "P2162_idempotent_same",
+      "P2163_idempotent_diff",
+      "P2165_wrong_scope",
+      "P2166_wrong_digest",
+      "P2168_concurrent_cas",
+      "P2177_repeat_ack",
+      "P2182_wrong_digest",
+      "P2190_unknown_schema",
+      "P2202_model_switch",
+      "P2204_budget_termination",
+      "P2216_concurrent_cas",
+      "P2222_unknown_schema",
+      "P2234_model_switch",
+      "P2236_budget_termination",
+      "P2238_unknown_schema",
+      "P2247_missing_base",
+      "P2251_missing_usage",
+      "P2254_unknown_schema",
+      "P2262_wrong_digest",
+      "P2263_missing_base",
+      "P2281_epoch_restart",
+      "P2282_model_switch",
+      "P2283_missing_usage",
+      "P2284_budget_termination",
+      "P2285_oversize_payload",
+      "P2286_unknown_schema",
+      "P2287_numeric_unit_error",
+      "P2295_missing_base",
+      "P2304_native_unimplemented"
+    ],
+    "note": "offline_completeness None occurs only on harness-error runs (no offline reference was built for them); those runs are failures with unknown completeness, never evidence of completeness"
+  },
+  "overall_sanity": {
+    "total_passed": 165571,
+    "total_runs": 244980,
+    "statuses": {
+      "completed": 244555,
+      "failed": 425
+    },
+    "score_null_by_condition": {
+      "naive_full_history": 72,
+      "B1_native_handoff": 69,
+      "B0_single_agent": 75,
+      "B2_native_cache": 71,
+      "B5_relaypatch": 69,
+      "B3_rule_reference": 69
+    },
+    "B1_passes": {
+      "passes": 22762,
+      "runs": 40830,
+      "pass_rate": 0.5574822434484448
+    },
+    "B5_passes": {
+      "passes": 30447,
+      "runs": 40830,
+      "pass_rate": 0.7457016899338722
+    }
+  },
+  "overall_B5_minus_B1_paired": {
+    "label": "overall",
+    "comparison": "B5_relaypatch_minus_B1_native_handoff",
+    "n_tasks": 6805,
+    "observed_mean_difference_pp": 18.821944648542736,
+    "bootstrap_95ci_pp": [
+      17.92799412196914,
+      19.74773450893951
+    ],
+    "bootstrap_one_sided_95_lower_bound_pp": 18.070046534410974,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 20261129,
+    "normal_approx_95ci_pp": [
+      17.913776211481125,
+      19.73011308560435
+    ],
+    "per_task_diff_sd_pp": 38.2229671825244,
+    "paired_disagreement_tasks": 2500,
+    "paired_disagreement_rate": 0.36737692872887584
+  },
+  "R1_design": {
+    "complete": {
+      "label": "R1 design: B1 material complete (required_material ⊆ required_fields)",
+      "n_tasks": 4375,
+      "B1_native_handoff": {
+        "passes": 21124,
+        "runs": 26250,
+        "pass_rate": 0.8047238095238095
+      },
+      "B2_native_cache": {
+        "passes": 21122,
+        "runs": 26250,
+        "pass_rate": 0.8046476190476191
+      },
+      "B3_rule_reference": {
+        "passes": 21032,
+        "runs": 26250,
+        "pass_rate": 0.8012190476190476
+      },
+      "B5_relaypatch": {
+        "passes": 20333,
+        "runs": 26250,
+        "pass_rate": 0.7745904761904762
+      },
+      "B5_minus_B1_pooled_pp": -3.0133333333333345,
+      "B5_minus_B1_paired": {
+        "label": "R1 design: B1 material complete (required_material ⊆ required_fields)",
+        "comparison": "B5_relaypatch_minus_B1_native_handoff",
+        "n_tasks": 4375,
+        "observed_mean_difference_pp": -3.0133333333333328,
+        "bootstrap_95ci_pp": [
+          -3.299047619047619,
+          -2.7276190476190476
+        ],
+        "bootstrap_one_sided_95_lower_bound_pp": -3.253333333333333,
+        "bootstrap_resamples": 10000,
+        "bootstrap_seed": 20261129,
+        "normal_approx_95ci_pp": [
+          -3.2996411331082593,
+          -2.727025533558406
+        ],
+        "per_task_diff_sd_pp": 9.661980058960852,
+        "paired_disagreement_tasks": 631,
+        "paired_disagreement_rate": 0.14422857142857143
+      },
+      "B2_minus_B1_paired": {
+        "label": "R1 design: B1 material complete (required_material ⊆ required_fields)",
+        "comparison": "B2_native_cache_minus_B1_native_handoff",
+        "n_tasks": 4375,
+        "observed_mean_difference_pp": -0.007619047619047635,
+        "bootstrap_95ci_pp": [
+          -0.14095238095238097,
+          0.1333333333333333
+        ],
+        "bootstrap_one_sided_95_lower_bound_pp": -0.12190476190476188,
+        "bootstrap_resamples": 10000,
+        "bootstrap_seed": 20261129,
+        "normal_approx_95ci_pp": [
+          -0.14531313043310976,
+          0.13007503519501445
+        ],
+        "per_task_diff_sd_pp": 4.646738522080882,
+        "paired_disagreement_tasks": 212,
+        "paired_disagreement_rate": 0.04845714285714286
+      },
+      "B3_minus_B1_paired": {
+        "label": "R1 design: B1 material complete (required_material ⊆ required_fields)",
+        "comparison": "B3_rule_reference_minus_B1_native_handoff",
+        "n_tasks": 4375,
+        "observed_mean_difference_pp": -0.3504761904761905,
+        "bootstrap_95ci_pp": [
+          -0.5104761904761905,
+          -0.18666666666666668
+        ],
+        "bootstrap_one_sided_95_lower_bound_pp": -0.48380952380952386,
+        "bootstrap_resamples": 10000,
+        "bootstrap_seed": 20261129,
+        "normal_approx_95ci_pp": [
+          -0.5116891018331685,
+          -0.18926327911921248
+        ],
+        "per_task_diff_sd_pp": 5.440424382439595,
+        "paired_disagreement_tasks": 239,
+        "paired_disagreement_rate": 0.05462857142857143
+      },
+      "B1_native_handoff_per_task_mean_rate": 0.8047238095238095,
+      "B5_relaypatch_per_task_mean_rate": 0.7745904761904763
+    },
+    "incomplete": {
+      "label": "R1 design: B1 material incomplete (extra field exists)",
+      "n_tasks": 2430,
+      "B1_native_handoff": {
+        "passes": 1638,
+        "runs": 14580,
+        "pass_rate": 0.11234567901234568
+      },
+      "B2_native_cache": {
+        "passes": 1632,
+        "runs": 14580,
+        "pass_rate": 0.11193415637860082
+      },
+      "B3_rule_reference": {
+        "passes": 6364,
+        "runs": 14580,
+        "pass_rate": 0.4364883401920439
+      },
+      "B5_relaypatch": {
+        "passes": 10114,
+        "runs": 14580,
+        "pass_rate": 0.6936899862825788
+      },
+      "B5_minus_B1_pooled_pp": 58.134430727023314,
+      "B5_minus_B1_paired": {
+        "label": "R1 design: B1 material incomplete (extra field exists)",
+        "comparison": "B5_relaypatch_minus_B1_native_handoff",
+        "n_tasks": 2430,
+        "observed_mean_difference_pp": 58.13443072702332,
+        "bootstrap_95ci_pp": [
+          56.57064471879287,
+          59.7119341563786
+        ],
+        "bootstrap_one_sided_95_lower_bound_pp": 56.81755829903978,
+        "bootstrap_resamples": 10000,
+        "bootstrap_seed": 20261129,
+        "normal_approx_95ci_pp": [
+          56.58452990153625,
+          59.68433155251039
+        ],
+        "per_task_diff_sd_pp": 38.98082038845067,
+        "paired_disagreement_tasks": 1869,
+        "paired_disagreement_rate": 0.7691358024691358
+      },
+      "B2_minus_B1_paired": {
+        "label": "R1 design: B1 material incomplete (extra field exists)",
+        "comparison": "B2_native_cache_minus_B1_native_handoff",
+        "n_tasks": 2430,
+        "observed_mean_difference_pp": -0.0411522633744856,
+        "bootstrap_95ci_pp": [
+          -0.5624142661179699,
+          0.4869684499314128
+        ],
+        "bootstrap_one_sided_95_lower_bound_pp": -0.4801097393689986,
+        "bootstrap_resamples": 10000,
+        "bootstrap_seed": 20261129,
+        "normal_approx_95ci_pp": [
+          -0.5639837022875948,
+          0.48167917553862355
+        ],
+        "per_task_diff_sd_pp": 13.149485488726262,
+        "paired_disagreement_tasks": 763,
+        "paired_disagreement_rate": 0.3139917695473251
+      },
+      "B3_minus_B1_paired": {
+        "label": "R1 design: B1 material incomplete (extra field exists)",
+        "comparison": "B3_rule_reference_minus_B1_native_handoff",
+        "n_tasks": 2430,
+        "observed_mean_difference_pp": 32.414266117969824,
+        "bootstrap_95ci_pp": [
+          30.727023319615913,
+          34.09465020576132
+        ],
+        "bootstrap_one_sided_95_lower_bound_pp": 31.02846364883402,
+        "bootstrap_resamples": 10000,
+        "bootstrap_seed": 20261129,
+        "normal_approx_95ci_pp": [
+          30.765485381474328,
+          34.06304685446532
+        ],
+        "per_task_diff_sd_pp": 41.46770212156684,
+        "paired_disagreement_tasks": 1391,
+        "paired_disagreement_rate": 0.5724279835390946
+      },
+      "B1_native_handoff_per_task_mean_rate": 0.11234567901234568,
+      "B5_relaypatch_per_task_mean_rate": 0.6936899862825789
+    }
+  },
+  "R2_outcome": {
+    "complete": {
+      "label": "R2 outcome: no B1 run with a missing-material-field signal",
+      "n_tasks": 4442,
+      "B1_native_handoff": {
+        "passes": 21315,
+        "runs": 26652,
+        "pass_rate": 0.7997523638000901
+      },
+      "B2_native_cache": {
+        "passes": 21276,
+        "runs": 26652,
+        "pass_rate": 0.7982890589824403
+      },
+      "B3_rule_reference": {
+        "passes": 21149,
+        "runs": 26652,
+        "pass_rate": 0.7935239381659913
+      },
+      "B5_relaypatch": {
+        "passes": 20526,
+        "runs": 26652,
+        "pass_rate": 0.7701485817199459
+      },
+      "B5_minus_B1_pooled_pp": -2.9603782080144136,
+      "B5_minus_B1_paired": {
+        "label": "R2 outcome: no B1 run with a missing-material-field signal",
+        "comparison": "B5_relaypatch_minus_B1_native_handoff",
+        "n_tasks": 4442,
+        "observed_mean_difference_pp": -2.960378208014408,
+        "bootstrap_95ci_pp": [
+          -3.2492871079093497,
+          -2.6826316974335898
+        ],
+        "bootstrap_one_sided_95_lower_bound_pp": -3.2005102806543597,
+        "bootstrap_resamples": 10000,
+        "bootstrap_seed": 20261129,
+        "normal_approx_95ci_pp": [
+          -3.243407592770706,
+          -2.677348823258111
+        ],
+        "per_task_diff_sd_pp": 9.624202073826417,
+        "paired_disagreement_tasks": 639,
+        "paired_disagreement_rate": 0.14385411976587123
+      },
+      "B2_minus_B1_paired": {
+        "label": "R2 outcome: no B1 run with a missing-material-field signal",
+        "comparison": "B2_native_cache_minus_B1_native_handoff",
+        "n_tasks": 4442,
+        "observed_mean_difference_pp": -0.14633048176497077,
+        "bootstrap_95ci_pp": [
+          -0.29266096352994153,
+          0.003752063634999231
+        ],
+        "bootstrap_one_sided_95_lower_bound_pp": -0.26639651808494674,
+        "bootstrap_resamples": 10000,
+        "bootstrap_seed": 20261129,
+        "normal_approx_95ci_pp": [
+          -0.2946470256187423,
+          0.001986062088800769
+        ],
+        "per_task_diff_sd_pp": 5.043392897770396,
+        "paired_disagreement_tasks": 238,
+        "paired_disagreement_rate": 0.053579468707789284
+      },
+      "B3_minus_B1_paired": {
+        "label": "R2 outcome: no B1 run with a missing-material-field signal",
+        "comparison": "B3_rule_reference_minus_B1_native_handoff",
+        "n_tasks": 4442,
+        "observed_mean_difference_pp": -0.6228425634098754,
+        "bootstrap_95ci_pp": [
+          -0.8141978087948372,
+          -0.4314873180249137
+        ],
+        "bootstrap_one_sided_95_lower_bound_pp": -0.7879333633498424,
+        "bootstrap_resamples": 10000,
+        "bootstrap_seed": 20261129,
+        "normal_approx_95ci_pp": [
+          -0.8165700329899418,
+          -0.429115093829809
+        ],
+        "per_task_diff_sd_pp": 6.587557387707375,
+        "paired_disagreement_tasks": 268,
+        "paired_disagreement_rate": 0.06033318325078793
+      },
+      "B1_native_handoff_per_task_mean_rate": 0.7997523638000901,
+      "B5_relaypatch_per_task_mean_rate": 0.7701485817199459
+    },
+    "incomplete": {
+      "label": "R2 outcome: >=1 B1 run with a missing-material-field signal",
+      "n_tasks": 2363,
+      "B1_native_handoff": {
+        "passes": 1447,
+        "runs": 14178,
+        "pass_rate": 0.10205952884751023
+      },
+      "B2_native_cache": {
+        "passes": 1478,
+        "runs": 14178,
+        "pass_rate": 0.10424601495274369
+      },
+      "B3_rule_reference": {
+        "passes": 6247,
+        "runs": 14178,
+        "pass_rate": 0.4406122161094654
+      },
+      "B5_relaypatch": {
+        "passes": 9921,
+        "runs": 14178,
+        "pass_rate": 0.6997460854845535
+      },
+      "B5_minus_B1_pooled_pp": 59.76865566370433,
+      "B5_minus_B1_paired": {
+        "label": "R2 outcome: >=1 B1 run with a missing-material-field signal",
+        "comparison": "B5_relaypatch_minus_B1_native_handoff",
+        "n_tasks": 2363,
+        "observed_mean_difference_pp": 59.76865566370433,
+        "bootstrap_95ci_pp": [
+          58.20990266610241,
+          61.32053180984624
+        ],
+        "bootstrap_one_sided_95_lower_bound_pp": 58.456764000564256,
+        "bootstrap_resamples": 10000,
+        "bootstrap_seed": 20261129,
+        "normal_approx_95ci_pp": [
+          58.22550333976556,
+          61.3118079876431
+        ],
+        "per_task_diff_sd_pp": 38.272302153642194,
+        "paired_disagreement_tasks": 1861,
+        "paired_disagreement_rate": 0.7875581887431231
+      },
+      "B2_minus_B1_paired": {
+        "label": "R2 outcome: >=1 B1 run with a missing-material-field signal",
+        "comparison": "B2_native_cache_minus_B1_native_handoff",
+        "n_tasks": 2363,
+        "observed_mean_difference_pp": 0.21864861052334605,
+        "bootstrap_95ci_pp": [
+          -0.3034631118634503,
+          0.7476371843701509
+        ],
+        "bootstrap_one_sided_95_lower_bound_pp": -0.22570179150797012,
+        "bootstrap_resamples": 10000,
+        "bootstrap_seed": 20261129,
+        "normal_approx_95ci_pp": [
+          -0.3068914342175676,
+          0.7441886552642597
+        ],
+        "per_task_diff_sd_pp": 13.034116641722399,
+        "paired_disagreement_tasks": 737,
+        "paired_disagreement_rate": 0.31189166314007616
+      },
+      "B3_minus_B1_paired": {
+        "label": "R2 outcome: >=1 B1 run with a missing-material-field signal",
+        "comparison": "B3_rule_reference_minus_B1_native_handoff",
+        "n_tasks": 2363,
+        "observed_mean_difference_pp": 33.85526872619551,
+        "bootstrap_95ci_pp": [
+          32.21187755677811,
+          35.498659895612924
+        ],
+        "bootstrap_one_sided_95_lower_bound_pp": 32.47989843419382,
+        "bootstrap_resamples": 10000,
+        "bootstrap_seed": 20261129,
+        "normal_approx_95ci_pp": [
+          32.204924091776945,
+          35.505613360614085
+        ],
+        "per_task_diff_sd_pp": 40.930819029512726,
+        "paired_disagreement_tasks": 1362,
+        "paired_disagreement_rate": 0.5763859500634786
+      },
+      "B1_native_handoff_per_task_mean_rate": 0.10205952884751023,
+      "B5_relaypatch_per_task_mean_rate": 0.6997460854845535
+    },
+    "n_complete": 4442,
+    "n_incomplete": 2363
+  },
+  "R3_classify": {
+    "n_complete": 3980,
+    "n_incomplete": 2825,
+    "complete_B5_minus_B1_paired": {
+      "label": "R3 complete",
+      "comparison": "B5_relaypatch_minus_B1_native_handoff",
+      "n_tasks": 3980,
+      "observed_mean_difference_pp": -2.642378559463986,
+      "bootstrap_95ci_pp": [
+        -2.927240368509212,
+        -2.3700795644891137
+      ],
+      "bootstrap_one_sided_95_lower_bound_pp": -2.8810720268006698,
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261129,
+      "normal_approx_95ci_pp": [
+        -2.9186802341403317,
+        -2.366076884787641
+      ],
+      "per_task_diff_sd_pp": 8.893423668058064,
+      "paired_disagreement_tasks": 550,
+      "paired_disagreement_rate": 0.13819095477386933
+    },
+    "incomplete_B5_minus_B1_paired": {
+      "label": "R3 incomplete",
+      "comparison": "B5_relaypatch_minus_B1_native_handoff",
+      "n_tasks": 2825,
+      "observed_mean_difference_pp": 49.06194690265487,
+      "bootstrap_95ci_pp": [
+        47.48672566371682,
+        50.649115044247786
+      ],
+      "bootstrap_one_sided_95_lower_bound_pp": 47.73451327433628,
+      "bootstrap_resamples": 10000,
+      "bootstrap_seed": 20261129,
+      "normal_approx_95ci_pp": [
+        47.47819322583878,
+        50.645700579470954
+      ],
+      "per_task_diff_sd_pp": 42.94778703063686,
+      "paired_disagreement_tasks": 1950,
+      "paired_disagreement_rate": 0.6902654867256637
+    }
+  },
+  "deterministic_failure_check": {
+    "never_pass_0_of_6_runs_by_condition": {
+      "B1_native_handoff": 2321,
+      "B2_native_cache": 2331,
+      "B3_rule_reference": 1772,
+      "B5_relaypatch": 1262,
+      "B0_single_agent": 1218,
+      "naive_full_history": 1224
+    },
+    "B1_runs_with_R2_missing_signal": {
+      "on_design_extra_tasks": 11163,
+      "on_design_complete_tasks": 1,
+      "denominator_extra_runs": 14580,
+      "denominator_complete_runs": 26250
+    },
+    "B1_failed_runs_by_classify_failure": {
+      "structured_missing": 4529,
+      "verifier_missing": 2927,
+      "structured_missing+structured_mismatch+verifier_missing": 2359,
+      "verifier_mismatch": 4451,
+      "scorer_error:verifier_error: only restricted JSON values are allowed; floats forbidden": 621,
+      "verifier_missing+verifier_mismatch": 1154,
+      "structured_missing+verifier_missing": 399,
+      "structured_missing+verifier_mismatch": 214,
+      "structured_mismatch+verifier_mismatch": 461,
+      "structured_missing+structured_mismatch+verifier_mismatch": 880,
+      "score_failed_unspecified": 69,
+      "scorer_error:scorer_error: only restricted JSON values are allowed; floats forbidden": 3,
+      "scorer_error:scorer_error: object of type 'int' has no len()": 1
+    },
+    "failed_runs_by_condition_and_reason": {
+      "B0_single_agent": {
+        "verifier_mismatch": 6196,
+        "structured_missing+verifier_mismatch": 511,
+        "scorer_error:verifier_error: only restricted JSON values are allowed; floats forbidden": 989,
+        "verifier_missing+verifier_mismatch": 1161,
+        "verifier_missing": 462,
+        "structured_missing+verifier_missing": 127,
+        "structured_mismatch+verifier_mismatch": 49,
+        "structured_missing+structured_mismatch+verifier_missing": 2,
+        "structured_mismatch": 16,
+        "scorer_error:scorer_error: only restricted JSON values are allowed; floats forbidden": 3,
+        "scorer_error:scorer_error: object of type 'int' has no len()": 12,
+        "score_failed_unspecified": 75,
+        "structured_missing": 23,
+        "structured_missing+structured_mismatch": 2
+      },
+      "B1_native_handoff": {
+        "structured_missing": 4529,
+        "verifier_missing": 2927,
+        "structured_missing+structured_mismatch+verifier_missing": 2359,
+        "verifier_mismatch": 4451,
+        "scorer_error:verifier_error: only restricted JSON values are allowed; floats forbidden": 621,
+        "verifier_missing+verifier_mismatch": 1154,
+        "structured_missing+verifier_missing": 399,
+        "structured_missing+verifier_mismatch": 214,
+        "structured_mismatch+verifier_mismatch": 461,
+        "structured_missing+structured_mismatch+verifier_mismatch": 880,
+        "score_failed_unspecified": 69,
+        "scorer_error:scorer_error: only restricted JSON values are allowed; floats forbidden": 3,
+        "scorer_error:scorer_error: object of type 'int' has no len()": 1
+      },
+      "B2_native_cache": {
+        "verifier_missing": 2926,
+        "structured_missing+structured_mismatch+verifier_missing": 2378,
+        "verifier_mismatch": 4439,
+        "structured_missing": 4517,
+        "verifier_missing+verifier_mismatch": 1159,
+        "structured_missing+verifier_missing": 415,
+        "structured_missing+verifier_mismatch": 221,
+        "scorer_error:verifier_error: only restricted JSON values are allowed; floats forbidden": 583,
+        "structured_missing+structured_mismatch+verifier_mismatch": 880,
+        "structured_mismatch+verifier_mismatch": 475,
+        "scorer_error:scorer_error: only restricted JSON values are allowed; floats forbidden": 9,
+        "score_failed_unspecified": 71,
+        "structured_missing+structured_mismatch": 1,
+        "scorer_error:scorer_error: object of type 'int' has no len()": 2
+      },
+      "B3_rule_reference": {
+        "verifier_missing": 1624,
+        "structured_mismatch+verifier_mismatch": 347,
+        "verifier_mismatch": 7060,
+        "structured_missing": 383,
+        "structured_missing+structured_mismatch+verifier_missing": 878,
+        "verifier_missing+verifier_mismatch": 1053,
+        "structured_missing+verifier_mismatch": 400,
+        "scorer_error:verifier_error: only restricted JSON values are allowed; floats forbidden": 650,
+        "structured_missing+verifier_missing": 582,
+        "structured_missing+structured_mismatch": 128,
+        "structured_missing+structured_mismatch+verifier_mismatch": 250,
+        "scorer_error:scorer_error: only restricted JSON values are allowed; floats forbidden": 1,
+        "scorer_error:scorer_error: object of type 'int' has no len()": 1,
+        "structured_mismatch": 7,
+        "score_failed_unspecified": 69,
+        "structured_mismatch+verifier_missing": 1
+      },
+      "B5_relaypatch": {
+        "verifier_mismatch": 6858,
+        "scorer_error:verifier_error: only restricted JSON values are allowed; floats forbidden": 639,
+        "verifier_missing+verifier_mismatch": 1027,
+        "structured_missing+verifier_missing": 291,
+        "structured_mismatch": 44,
+        "structured_mismatch+verifier_mismatch": 89,
+        "structured_missing+verifier_mismatch": 286,
+        "verifier_missing": 1056,
+        "structured_missing": 17,
+        "score_failed_unspecified": 69,
+        "scorer_error:scorer_error: object of type 'int' has no len()": 6,
+        "structured_missing+structured_mismatch+verifier_missing": 1
+      },
+      "naive_full_history": {
+        "verifier_missing": 455,
+        "structured_missing+verifier_mismatch": 577,
+        "scorer_error:verifier_error: only restricted JSON values are allowed; floats forbidden": 1137,
+        "verifier_mismatch": 6145,
+        "verifier_missing+verifier_mismatch": 1092,
+        "structured_missing+verifier_missing": 265,
+        "structured_mismatch+verifier_mismatch": 39,
+        "structured_missing+structured_mismatch+verifier_missing": 3,
+        "structured_mismatch": 15,
+        "score_failed_unspecified": 72,
+        "structured_missing": 14,
+        "scorer_error:scorer_error: object of type 'int' has no len()": 5,
+        "scorer_error:scorer_error: 'NoneType' object has no attribute 'replace'": 1
+      }
+    }
+  },
+  "b2_cache": {
+    "offline_cache_hit_bytes_by_condition_stratum": {
+      "B0_single_agent:cold": 0,
+      "B0_single_agent:hot": 0,
+      "B1_native_handoff:cold": 0,
+      "B1_native_handoff:hot": 0,
+      "B2_native_cache:cold": 0,
+      "B2_native_cache:hot": 1013384,
+      "B3_rule_reference:cold": 0,
+      "B3_rule_reference:hot": 0,
+      "B5_relaypatch:cold": 0,
+      "B5_relaypatch:hot": 0,
+      "naive_full_history:cold": 0,
+      "naive_full_history:hot": 0
+    },
+    "offline_bytes_sent_by_condition_stratum": {
+      "B0_single_agent:cold": 2194710,
+      "B0_single_agent:hot": 4380880,
+      "B1_native_handoff:cold": 547806,
+      "B1_native_handoff:hot": 1093578,
+      "B2_native_cache:cold": 547806,
+      "B2_native_cache:hot": 80566,
+      "B3_rule_reference:cold": 2689308,
+      "B3_rule_reference:hot": 5371293,
+      "B5_relaypatch:cold": 28259396,
+      "B5_relaypatch:hot": 56432568,
+      "naive_full_history:cold": 3514880,
+      "naive_full_history:hot": 7016983
+    },
+    "provider_cached_tokens_by_condition_stratum_provider": {
+      "B0_single_agent:cold:openai": 0,
+      "B0_single_agent:cold:deepseek": 77440,
+      "B0_single_agent:hot:openai": 0,
+      "B0_single_agent:hot:deepseek": 1154859,
+      "B1_native_handoff:cold:openai": 0,
+      "B1_native_handoff:cold:deepseek": 31104,
+      "B1_native_handoff:hot:openai": 0,
+      "B1_native_handoff:hot:deepseek": 62208,
+      "B2_native_cache:cold:openai": 0,
+      "B2_native_cache:cold:deepseek": 31104,
+      "B2_native_cache:hot:openai": 0,
+      "B2_native_cache:hot:deepseek": 62208,
+      "B3_rule_reference:cold:openai": 0,
+      "B3_rule_reference:cold:deepseek": 788352,
+      "B3_rule_reference:hot:openai": 0,
+      "B3_rule_reference:hot:deepseek": 1718214,
+      "B5_relaypatch:cold:openai": 0,
+      "B5_relaypatch:cold:deepseek": 870912,
+      "B5_relaypatch:hot:openai": 0,
+      "B5_relaypatch:hot:deepseek": 8818360,
+      "naive_full_history:cold:openai": 0,
+      "naive_full_history:cold:deepseek": 863360,
+      "naive_full_history:hot:openai": 0,
+      "naive_full_history:hot:deepseek": 1738990
+    },
+    "provider_runs_with_cached_tokens_gt0": {
+      "B0_single_agent:cold:openai": 0,
+      "B0_single_agent:cold:deepseek": 605,
+      "B0_single_agent:hot:openai": 0,
+      "B0_single_agent:hot:deepseek": 9231,
+      "B1_native_handoff:cold:openai": 0,
+      "B1_native_handoff:cold:deepseek": 243,
+      "B1_native_handoff:hot:openai": 0,
+      "B1_native_handoff:hot:deepseek": 486,
+      "B2_native_cache:cold:openai": 0,
+      "B2_native_cache:cold:deepseek": 243,
+      "B2_native_cache:hot:openai": 0,
+      "B2_native_cache:hot:deepseek": 486,
+      "B3_rule_reference:cold:openai": 0,
+      "B3_rule_reference:cold:deepseek": 6159,
+      "B3_rule_reference:hot:openai": 0,
+      "B3_rule_reference:hot:deepseek": 13450,
+      "B5_relaypatch:cold:openai": 0,
+      "B5_relaypatch:cold:deepseek": 6804,
+      "B5_relaypatch:hot:openai": 0,
+      "B5_relaypatch:hot:deepseek": 13584,
+      "naive_full_history:cold:openai": 0,
+      "naive_full_history:cold:deepseek": 6745,
+      "naive_full_history:hot:openai": 0,
+      "naive_full_history:hot:deepseek": 13588
+    },
+    "provider_runs": {
+      "B0_single_agent:cold:openai": 6805,
+      "B0_single_agent:cold:deepseek": 6805,
+      "B0_single_agent:hot:openai": 13610,
+      "B0_single_agent:hot:deepseek": 13610,
+      "B1_native_handoff:cold:openai": 6805,
+      "B1_native_handoff:cold:deepseek": 6805,
+      "B1_native_handoff:hot:openai": 13610,
+      "B1_native_handoff:hot:deepseek": 13610,
+      "B2_native_cache:cold:openai": 6805,
+      "B2_native_cache:cold:deepseek": 6805,
+      "B2_native_cache:hot:openai": 13610,
+      "B2_native_cache:hot:deepseek": 13610,
+      "B3_rule_reference:cold:openai": 6805,
+      "B3_rule_reference:cold:deepseek": 6805,
+      "B3_rule_reference:hot:openai": 13610,
+      "B3_rule_reference:hot:deepseek": 13610,
+      "B5_relaypatch:cold:openai": 6805,
+      "B5_relaypatch:cold:deepseek": 6805,
+      "B5_relaypatch:hot:openai": 13610,
+      "B5_relaypatch:hot:deepseek": 13610,
+      "naive_full_history:cold:openai": 6805,
+      "naive_full_history:cold:deepseek": 6805,
+      "naive_full_history:hot:openai": 13610,
+      "naive_full_history:hot:deepseek": 13610
+    },
+    "provider_input_tokens": {
+      "B0_single_agent:cold:openai": 1721140,
+      "B0_single_agent:cold:deepseek": 1753434,
+      "B0_single_agent:hot:openai": 3430895,
+      "B0_single_agent:hot:deepseek": 3500157,
+      "B1_native_handoff:cold:openai": 1514649,
+      "B1_native_handoff:cold:deepseek": 1507635,
+      "B1_native_handoff:hot:openai": 3019666,
+      "B1_native_handoff:hot:deepseek": 3010044,
+      "B2_native_cache:cold:openai": 1514649,
+      "B2_native_cache:cold:deepseek": 1507635,
+      "B2_native_cache:hot:openai": 3020092,
+      "B2_native_cache:hot:deepseek": 3009407,
+      "B3_rule_reference:cold:openai": 1812799,
+      "B3_rule_reference:cold:deepseek": 1834954,
+      "B3_rule_reference:hot:openai": 3615605,
+      "B3_rule_reference:hot:deepseek": 3663530,
+      "B5_relaypatch:cold:openai": 5659312,
+      "B5_relaypatch:cold:deepseek": 5781971,
+      "B5_relaypatch:hot:openai": 11281115,
+      "B5_relaypatch:hot:deepseek": 11540656,
+      "naive_full_history:cold:openai": 1891265,
+      "naive_full_history:cold:deepseek": 1923559,
+      "naive_full_history:hot:openai": 3768905,
+      "naive_full_history:hot:deepseek": 3840891
+    },
+    "total_cached_tokens_all_runs": 16217111,
+    "total_input_tokens_all_runs": 85123965
+  },
+  "b1_r2_detail_runs": {
+    "structured:structured_missing": 8551,
+    "protocol:verifier_missing": 2613,
+    "structured:verifier_missing_also": 4226
+  }
+}

@@ -1,0 +1,70 @@
+{
+ "patterns": [
+  "sav(e|ing|ings) case-insensitive"
+ ],
+ "honest_markers": [
+  "does not claim",
+  "does not call models",
+  "remain unmeasured",
+  "does not establish",
+  "no savings conclusion",
+  "\"provider_savings\": none",
+  "usage_saved"
+ ],
+ "claim_patterns": [
+  "\\bsaves?\\s+(us\\s+)?(money|cost|tokens?)\\b",
+  "\\bcheaper\\b",
+  "\\bcost\\s+(reduction|savings)\\b",
+  "\\bsaving[s]?\\s+of\\s",
+  "\\d+%\\s+(saving|cheaper)"
+ ],
+ "reviewed_honest_lines": [
+  {
+   "file": "relaypatch/README.md",
+   "line": 3,
+   "text": "RelayPatch explores verified handoffs between heterogeneous agents. This package is a **working offline mechanism demonstration**, using Python's standard library and SQLite. It does not call models, "
+  },
+  {
+   "file": "relaypatch/README.md",
+   "line": 38,
+   "text": "7. Reports canonical JSON representation sizes and measured local elapsed time. Provider usage, invoices, LLM quality and savings remain unmeasured."
+  },
+  {
+   "file": "relaypatch/relaypatch/cli.py",
+   "line": 220,
+   "text": "\"billing_and_model_tokens\": None, \"provider_savings\": None,"
+  },
+  {
+   "file": "relaypatch/relaypatch/demo.py",
+   "line": 81,
+   "text": "\"billing_and_model_tokens\": None, \"provider_savings\": None,"
+  },
+  {
+   "file": "relaypatch/relaypatch/demo.py",
+   "line": 86,
+   "text": "\"measurement_note\": \"Bytes are canonical JSON representation sizes, not an on-wire network capture. This run measures local control/data mechanisms only; it does not establish LLM quality, token savin"
+  },
+  {
+   "file": "relaypatch/relaypatch/report.py",
+   "line": 601,
+   "text": "\"No savings conclusion: B5 RelayPatch costs 2.07x B1 in total \""
+  },
+  {
+   "file": "relaypatch/relaypatch/adapters/probe.py",
+   "line": 26,
+   "text": "\"usage_saved\", \"structured_result_failure\")"
+  },
+  {
+   "file": "relaypatch/relaypatch/adapters/probe.py",
+   "line": 138,
+   "text": "steps[\"usage_saved\"] = {"
+  },
+  {
+   "file": "relaypatch/relaypatch/adapters/probe.py",
+   "line": 160,
+   "text": "total = Decimal(steps[\"usage_saved\"][\"estimated_cost_usd\"])"
+  }
+ ],
+ "unexpected_hits": [],
+ "all_passed": true
+}

@@ -1,0 +1,10 @@
+{
+  "status": "FAIL",
+  "files_checked": 95,
+  "scope": "declared delivery files; not a digital signature",
+  "errors": [
+    "hash mismatch: relaypatch/relaypatch/canonical.py",
+    "hash mismatch: tasks/NEXT_ACTION.md",
+    "hash mismatch: tasks/progress.json"
+  ]
+}

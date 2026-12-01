@@ -1,0 +1,11 @@
+Phase 1: unguarded (current test logic) -- expect thief 60001
+  guarded=False quiet=True in_flight=0 statuses=[]
+  victim lease recreated after rmtree: True (ours=True)
+  thief acquire -> 60001 (victim uid 60000)
+  thief took victim identity: False
+Phase 2: guarded wrapper -- expect thief takes victim identity
+  guarded=True quiet=True in_flight=0 statuses=[]
+  victim lease recreated after rmtree: False (ours=False)
+  thief acquire -> 60000 (victim uid 60000)
+  thief took victim identity: True
+REPRODUCED + GUARD VERIFIED: gap causes 60001; guard fixes it

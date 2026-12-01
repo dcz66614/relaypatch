@@ -1,0 +1,218 @@
+{
+  "description": "Cross-implementation test vectors for relaypatch.handoff/0.1 (W01). Canonical bytes follow the documented restricted-JSON rules: UTF-8, sorted keys, separators (',', ':'), no floats, no duplicate keys, no surrogates, safe-range integers, at most 1 MiB / depth 32 / 4096 entries. expected_canonical and expected_digest are filled by tools/fill_vectors.py using only the standard library, never by relaypatch code, so an independent implementation can recompute them from the inputs.",
+  "schema_version": "relaypatch.handoff/0.1",
+  "vectors": [
+    {
+      "description": "Key order does not change the canonical form or digest.",
+      "expected_canonical": "{\"a\":\"中文\",\"b\":2}",
+      "expected_digest": "sha256:257880e3654c372ee4dd773481c8ec19c1a0afe4d9d41078817518c4bd2aecc8",
+      "id": "key-order-a",
+      "input": {
+        "b": 2,
+        "a": "中文"
+      },
+      "kind": "canonical"
+    },
+    {
+      "description": "Same content in a different key order must produce the same digest as key-order-a.",
+      "expected_canonical": "{\"a\":\"中文\",\"b\":2}",
+      "expected_digest": "sha256:257880e3654c372ee4dd773481c8ec19c1a0afe4d9d41078817518c4bd2aecc8",
+      "id": "key-order-b",
+      "input": {
+        "a": "中文",
+        "b": 2
+      },
+      "kind": "canonical"
+    },
+    {
+      "description": "Chinese text and a composed accented character survive as UTF-8, not escapes.",
+      "expected_canonical": "{\"text\":\"café 中文\"}",
+      "expected_digest": "sha256:54e348c262070f8a76b86b3de2a039d69783350fcb5e70ad671f86aba66cdc06",
+      "id": "chinese-unicode",
+      "input": {
+        "text": "café 中文"
+      },
+      "kind": "canonical"
+    },
+    {
+      "description": "Empty object canonical form.",
+      "expected_canonical": "{}",
+      "expected_digest": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "id": "empty-object",
+      "input": {},
+      "kind": "canonical"
+    },
+    {
+      "description": "Empty array canonical form.",
+      "expected_canonical": "[]",
+      "expected_digest": "sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "id": "empty-array",
+      "input": [],
+      "kind": "canonical"
+    },
+    {
+      "description": "Explicit null field (receipt full-object marker) is preserved, not dropped.",
+      "expected_canonical": "{\"fields\":null}",
+      "expected_digest": "sha256:f0613db6af9ddfd5cac98e6f1a5c2088d194a23911b0e0a91828e308151de82b",
+      "id": "null-field",
+      "input": {
+        "fields": null
+      },
+      "kind": "canonical"
+    },
+    {
+      "description": "Boolean true canonicalizes to 'true', distinct from integer 1.",
+      "expected_canonical": "true",
+      "expected_digest": "sha256:b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "id": "bool-true",
+      "input": true,
+      "kind": "canonical"
+    },
+    {
+      "description": "Integer 1 canonicalizes to '1', distinct from boolean true.",
+      "expected_canonical": "1",
+      "expected_digest": "sha256:6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "id": "int-one",
+      "input": 1,
+      "kind": "canonical"
+    },
+    {
+      "description": "Largest interoperable safe integer is accepted.",
+      "expected_canonical": "9007199254740991",
+      "expected_digest": "sha256:f40b423c2dd95ff2b2f027e22208f438cf7242862e5e746860e697308c9add26",
+      "id": "huge-integer-ok",
+      "input": 9007199254740991,
+      "kind": "canonical"
+    },
+    {
+      "description": "Integer above the safe range is rejected.",
+      "expected_canonical": null,
+      "expected_digest": null,
+      "expected_error": "integer exceeds interoperable safe range",
+      "id": "huge-integer-reject",
+      "input": 9007199254740992,
+      "kind": "canonical-error"
+    },
+    {
+      "description": "Duplicate JSON keys are rejected at decode time.",
+      "expected_canonical": null,
+      "expected_digest": null,
+      "expected_error": "duplicate JSON key",
+      "id": "duplicate-keys",
+      "kind": "decode-error",
+      "raw": "{\"x\":1,\"x\":2}"
+    },
+    {
+      "description": "A float literal is rejected: only restricted JSON values are allowed.",
+      "expected_canonical": null,
+      "expected_digest": null,
+      "expected_error": "only restricted JSON values are allowed",
+      "id": "float-reject",
+      "kind": "decode-error",
+      "raw": "1.5"
+    },
+    {
+      "description": "33 nested arrays exceed the depth limit of 32.",
+      "expected_canonical": null,
+      "expected_digest": null,
+      "expected_error": "JSON nesting limit exceeded",
+      "id": "deep-nesting-reject",
+      "kind": "decode-error",
+      "raw": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]"
+    },
+    {
+      "description": "A record with an unknown schema version is rejected.",
+      "expected_canonical": null,
+      "expected_digest": null,
+      "expected_error": "unsupported schema version",
+      "id": "unknown-version",
+      "input": {
+        "digest": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "logical_version": 0,
+        "media_type": "application/json",
+        "schema_version": "relaypatch.handoff/9.9",
+        "size_bytes": 2
+      },
+      "kind": "record-error",
+      "validate": "artifact_ref"
+    },
+    {
+      "content": {
+        "a": 1
+      },
+      "description": "An ArtifactRef whose digest does not match its content is data tampering, not a format error. The digest here is sha256 of '{}', the content is {'a': 1}.",
+      "expected_canonical": null,
+      "expected_digest": null,
+      "expected_error": "artifact digest does not match content",
+      "id": "wrong-hash",
+      "input": {
+        "digest": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "logical_version": 0,
+        "media_type": "application/json",
+        "schema_version": "relaypatch.handoff/0.1",
+        "size_bytes": 7
+      },
+      "kind": "record-error",
+      "validate": "artifact_ref_content"
+    },
+    {
+      "description": "An unknown extra field is rejected, never ignored.",
+      "expected_canonical": null,
+      "expected_digest": null,
+      "expected_error": "missing or unknown fields",
+      "id": "extra-field",
+      "input": {
+        "digest": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "logical_version": 0,
+        "media_type": "application/json",
+        "schema_version": "relaypatch.handoff/0.1",
+        "size_bytes": 2,
+        "surprise": 1
+      },
+      "kind": "record-error",
+      "validate": "artifact_ref"
+    },
+    {
+      "description": "A valid v0.1 ArtifactRef passes strict validation.",
+      "expected_canonical": "{\"digest\":\"sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"logical_version\":0,\"media_type\":\"application/json\",\"schema_version\":\"relaypatch.handoff/0.1\",\"size_bytes\":2}",
+      "expected_digest": "sha256:eda37596140e1d2567073991629f40607089f65370b94ea4cb78f37a2b0a89bd",
+      "id": "artifact-ref-ok",
+      "input": {
+        "digest": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "logical_version": 0,
+        "media_type": "application/json",
+        "schema_version": "relaypatch.handoff/0.1",
+        "size_bytes": 2
+      },
+      "kind": "record-ok",
+      "validate": "artifact_ref"
+    },
+    {
+      "description": "A valid v0.1 Receipt with an explicit full-object marker (fields null) passes.",
+      "expected_canonical": "{\"epoch\":\"epoch-1\",\"fields\":null,\"materialized_digest\":\"sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"meaning\":\"available_not_understood\",\"receiver\":\"receiver-a\",\"request_id\":\"request-1\",\"schema_version\":\"relaypatch.handoff/0.1\",\"source_digest\":\"sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a\",\"task\":\"task-a\",\"tenant\":\"tenant-a\"}",
+      "expected_digest": "sha256:defdab7f22f7f5ebce1074357af13eb639bd4f7b82ed6960da8d62eb756be363",
+      "id": "receipt-ok",
+      "input": {
+        "epoch": "epoch-1",
+        "fields": null,
+        "materialized_digest": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "meaning": "available_not_understood",
+        "receiver": "receiver-a",
+        "request_id": "request-1",
+        "schema_version": "relaypatch.handoff/0.1",
+        "source_digest": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "task": "task-a",
+        "tenant": "tenant-a"
+      },
+      "kind": "record-ok",
+      "validate": "receipt"
+    },
+    {
+      "description": "Money is a decimal string: '0.20' normalizes to '0.2' and is never a float.",
+      "expected_amount": "0.2",
+      "id": "money-decimal",
+      "input": "0.20",
+      "kind": "decimal"
+    }
+  ]
+}

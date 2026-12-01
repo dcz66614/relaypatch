@@ -1,0 +1,62 @@
+{
+  "schema_version": "relaypatch.handoff/0.1",
+  "generated_by": "artifacts/W03/make_cas_results.py",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "model_calls_performed": 0,
+  "note": "All byte counts are measured canonical JSON sizes. No token or cost conversion is derived from them.",
+  "tests_run": 62,
+  "tests_passed": 62,
+  "scenarios": [
+    {
+      "name": "happy_path_set_and_delete",
+      "outcome": "applied",
+      "version_before": 0,
+      "version_after": 1,
+      "size_bytes_before": 60,
+      "size_bytes_after": 50,
+      "byte_change": -10
+    },
+    {
+      "name": "stale_base",
+      "outcome": "rejected",
+      "error": "stale delta base; fetch current state",
+      "version_before": 0,
+      "version_after": 0,
+      "size_bytes_before": 60,
+      "size_bytes_after": 60,
+      "byte_change": 0
+    },
+    {
+      "name": "replay_same_delta",
+      "outcome": "rejected",
+      "error": "stale delta base; fetch current state",
+      "version_before": 0,
+      "version_after": 1,
+      "size_bytes_before": 60,
+      "size_bytes_after": 60,
+      "byte_change": 0
+    },
+    {
+      "name": "wrong_expected_result_digest",
+      "outcome": "rejected",
+      "error": "delta result digest mismatch",
+      "version_before": 0,
+      "version_after": 0,
+      "size_bytes_before": 60,
+      "size_bytes_after": 60,
+      "byte_change": 0
+    },
+    {
+      "name": "concurrent_deltas_same_base",
+      "outcome": "exactly_one_applied",
+      "applied": 1,
+      "rejected": 1,
+      "version_before": 0,
+      "version_after": 1,
+      "size_bytes_before": 7,
+      "size_bytes_after": 7,
+      "byte_change": 0
+    }
+  ]
+}

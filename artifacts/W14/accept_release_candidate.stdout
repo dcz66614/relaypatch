@@ -1,0 +1,30 @@
+PASS pyproject_ships_report_html
+PASS rebuild_wheel — dist/relaypatch-0.0.1-py3-none-any.whl 103662 bytes sha256:a0c54013acdacfb7
+PASS clean_venv_install — Python 3.12.3; wheel rc=0, openai SDK rc=0
+PASS console_entrypoint_help
+PASS installed_demo — rc=0 model_calls=0
+PASS installed_demo_full — rc=0 status=OFFLINE_VERIFIED
+PASS installed_verify — rc=0
+PASS readme_api_hook_runs — rc=0 
+PASS packaged_data_ships_contracts_and_report — 7 contracts, 3 examples
+PASS core_negative_cases — rc=0
+PASS validate_request_missing_model — adapter request is missing: model
+PASS adapter_config_unknown_provider — unknown provider
+PASS map_error_401_authentication_no_retry — authentication_error
+PASS map_error_429_rate_limited_retry — rate_limited
+PASS stale_delta_rejected — stale delta base; fetch current state
+PASS duplicate_offer_ack_idempotent — state=OFFERED
+PASS complete_wrong_answer_fails_closed — passed=False
+PASS stale_receiver_epoch_rejected — receiver epoch is absent or stale; materialize again
+PASS unknown_revision_stays_unknown — unknown
+PASS invoke_native_unsupported — native token/KV/latent execution is not implemented; use portable JSON
+ALL NEGATIVE CASES PASSED
+
+PASS example_config_validates — failed: []
+PASS no_savings_claims — unexpected hits: 0; reviewed honest lines: 9
+{"providers": ["openai", "deepseek"], "all_tickets_passed": true, "all_auth_probes_passed": true, "total_priced_usd": "0.0001054"}
+
+
+PASS live_two_provider_end_to_end — rc=0
+RC dir: /home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/artifacts/W14/release_candidate
+ALL RC CHECKS PASSED

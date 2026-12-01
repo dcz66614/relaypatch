@@ -1,0 +1,215 @@
+{
+  "priced_by_segment_repeat_provider": {
+    "carried_from_1457|r1|openai": {
+      "n": 16826,
+      "sum": "2.4130445"
+    },
+    "carried_from_1457|r2|openai": {
+      "n": 6868,
+      "sum": "0.4543964"
+    },
+    "carried_from_1457|r3|openai": {
+      "n": 2,
+      "sum": "0.0002067"
+    },
+    "carried_pre_1457|r1|openai": {
+      "n": 24004,
+      "sum": "1.6297519"
+    },
+    "carried_pre_1457|r2|openai": {
+      "n": 588,
+      "sum": "0.0443140"
+    },
+    "carried_pre_1457|r3|openai": {
+      "n": 588,
+      "sum": "0.0435925"
+    },
+    "fresh_P1|r1|deepseek": {
+      "n": 40830,
+      "sum": "0"
+    },
+    "fresh_P1|r2|deepseek": {
+      "n": 12782,
+      "sum": "0"
+    },
+    "fresh_P1|r2|openai": {
+      "n": 5842,
+      "sum": "0.3824596"
+    },
+    "fresh_P1|r3|openai": {
+      "n": 8,
+      "sum": "0.0005155"
+    },
+    "fresh_P2|r2|deepseek": {
+      "n": 27940,
+      "sum": "0"
+    },
+    "fresh_P2|r2|openai": {
+      "n": 27271,
+      "sum": "3.1556004"
+    },
+    "fresh_P2|r3|deepseek": {
+      "n": 15298,
+      "sum": "0"
+    },
+    "fresh_P2|r3|openai": {
+      "n": 14949,
+      "sum": "0.9861284"
+    },
+    "fresh_P3|r3|deepseek": {
+      "n": 25491,
+      "sum": "0"
+    },
+    "fresh_P3|r3|openai": {
+      "n": 25283,
+      "sum": "3.0205268"
+    }
+  },
+  "utc_range_by_segment_repeat": {
+    "carried_from_1457|r1": {
+      "min": "2026-11-28T14:57:50Z",
+      "max": "2026-11-28T16:02:43Z",
+      "n": 16826
+    },
+    "carried_from_1457|r2": {
+      "min": "2026-11-28T16:05:22Z",
+      "max": "2026-11-28T16:15:04Z",
+      "n": 6868
+    },
+    "carried_from_1457|r3": {
+      "min": "2026-11-28T16:05:26Z",
+      "max": "2026-11-28T16:05:26Z",
+      "n": 2
+    },
+    "carried_pre_1457|r1": {
+      "min": "2026-11-28T13:22:03Z",
+      "max": "2026-11-28T14:25:34Z",
+      "n": 24004
+    },
+    "carried_pre_1457|r2": {
+      "min": "2026-11-28T13:23:37Z",
+      "max": "2026-11-28T13:38:01Z",
+      "n": 588
+    },
+    "carried_pre_1457|r3": {
+      "min": "2026-11-28T13:24:36Z",
+      "max": "2026-11-28T13:39:09Z",
+      "n": 588
+    },
+    "fresh_P1|r1": {
+      "min": "2026-11-28T16:35:47Z",
+      "max": "2026-11-28T17:01:37Z",
+      "n": 40830
+    },
+    "fresh_P1|r2": {
+      "min": "2026-11-28T16:35:50Z",
+      "max": "2026-11-28T17:18:15Z",
+      "n": 18624
+    },
+    "fresh_P1|r3": {
+      "min": "2026-11-28T16:33:31Z",
+      "max": "2026-11-28T16:33:32Z",
+      "n": 8
+    },
+    "fresh_P2|r2": {
+      "min": "2026-11-28T17:22:31Z",
+      "max": "2026-11-28T18:08:19Z",
+      "n": 55211
+    },
+    "fresh_P2|r3": {
+      "min": "2026-11-28T18:08:22Z",
+      "max": "2026-11-28T18:23:55Z",
+      "n": 30247
+    },
+    "fresh_P3|r3": {
+      "min": "2026-11-28T18:27:39Z",
+      "max": "2026-11-28T19:08:11Z",
+      "n": 50774
+    }
+  },
+  "stubs": {
+    "n": 263,
+    "by_repeat": {
+      "2": 263
+    },
+    "by_provider": {
+      "openai": 211,
+      "deepseek": 52
+    },
+    "by_repeat_provider": {
+      "2|openai": 211,
+      "2|deepseek": 52
+    }
+  },
+  "live3_25_absent": {
+    "n": 25,
+    "by_provider": {
+      "deepseek": 22,
+      "openai": 3
+    },
+    "held_sum": "0.0540672",
+    "openai_held": "0.0540672",
+    "keys_in_stub_records": 22,
+    "keys_in_priced_records": 3,
+    "keys_in_neither": 0,
+    "by_repeat": {
+      "r2": 25
+    }
+  },
+  "live2_86_unsettled": {
+    "n": 86,
+    "by_provider": {
+      "deepseek": 22,
+      "openai": 64
+    },
+    "held_sum": "2.1266432",
+    "absent_from_live2_jsonl": {
+      "n": 77,
+      "by_provider": {
+        "deepseek": 13,
+        "openai": 64
+      },
+      "held_sum": "1.7285120",
+      "openai_held": "1.1534336",
+      "deepseek_held": "0.5750784",
+      "keys_in_live3": 77,
+      "keys_in_live3_fresh": 77,
+      "by_repeat": {
+        "r1": 13,
+        "r2": 64
+      }
+    },
+    "on_live2_unknown_records": {
+      "n": 9,
+      "by_provider": {
+        "deepseek": 9
+      },
+      "held_sum": "0.3981312",
+      "keys_in_live3": 9,
+      "by_repeat": {
+        "r1": 9
+      }
+    }
+  },
+  "carried_1425_1457_times": {
+    "n": 233,
+    "min": "2026-11-28T14:25:00Z",
+    "max": "2026-11-28T14:25:34Z",
+    "by_minute": {
+      "2026-11-28T14:25": 233
+    }
+  },
+  "csv_diff_by_repeat": {
+    "r1": 19,
+    "r2": 214,
+    "r3": 16
+  },
+  "csv_orphan_by_repeat": {
+    "r2": 51
+  },
+  "structural_bound_B1_refined": {
+    "candidate_jobs": 122811,
+    "bound_usd": "8.5891717",
+    "definition": "carried repeat-1 finals >=14:57:50Z + fresh P2 repeat-2 finals + fresh P3 repeat-3 finals"
+  }
+}

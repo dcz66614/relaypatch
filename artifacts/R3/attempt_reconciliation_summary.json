@@ -1,0 +1,104 @@
+{
+  "recomputed_from_disk": {
+    "jsonl_priced_attempts": 244570,
+    "jsonl_priced_sum_usd": "12.1305367",
+    "fresh_diff_rids": 230,
+    "fresh_diff_ledger_sum_usd": "0.0156712",
+    "fresh_diff_jsonl_sum_usd": "0.0153672",
+    "carried_diff_rids": 19,
+    "carried_diff_ledger_sum_usd": "0.0039920",
+    "carried_diff_jsonl_sum_usd": "0.0035250",
+    "orphan_rids": 51,
+    "orphan_ledger_sum_usd": "0.0029822",
+    "orphan_openai": 42,
+    "orphan_deepseek": 9,
+    "first_attempt_total_usd": "0.0226454",
+    "reconciled_total_usd": "12.1531821",
+    "conflict_flagged_attempts": 249,
+    "conflict_flagged_equals_diff_rids": true,
+    "zero_attempt_stub_records": 263,
+    "stub_records_with_settlement": 51,
+    "two_attempt_records": 3,
+    "unknown_outcome_attempts": 150
+  },
+  "attempt_ledger": {
+    "file": "artifacts/R3/attempt_ledger.csv",
+    "rows": 549,
+    "rows_first_attempt_amount_only": 249,
+    "rows_final_attempt_full": 249,
+    "rows_orphan_single_call_amount_only": 51,
+    "jobs": 300,
+    "jobs_true_re_runs_two_calls": 249,
+    "jobs_single_call_orphans": 51,
+    "first_attempt_request_id_recovered": 0,
+    "first_attempt_time_recovered": 0,
+    "first_attempt_usage_recovered": 0,
+    "sha256": "31da4916e58a34435cd6e0ac3aea20d8bb3d84f57610073736ad322bbb1baf1c"
+  },
+  "unrecoverable_gap_same_price_reruns": {
+    "lower_bound_usd": "0",
+    "lower_bound_basis": "no same-price re-run is detected on disk; every detected re-run differs in price",
+    "fail_closed_upper_bound_usd": "0.4398532",
+    "upper_bound_windows": {
+      "B_fd_crash_17h": {
+        "window": [
+          "2026-11-28T17:22:35Z",
+          "2026-11-28T17:35:15Z"
+        ],
+        "jobs": 13914,
+        "sum_usd": "0.4344490",
+        "openai_jobs": 6635,
+        "openai_sum_usd": "0.4344490",
+        "deepseek_jobs": 7279
+      },
+      "C_outage_18h": {
+        "window": [
+          "2026-11-28T18:27:45Z",
+          "2026-11-28T18:27:50Z"
+        ],
+        "jobs": 72,
+        "sum_usd": "0.0018230",
+        "openai_jobs": 25,
+        "openai_sum_usd": "0.0018230",
+        "deepseek_jobs": 47
+      },
+      "A_live2_resume_14_57": {
+        "window": [
+          "2026-11-28T14:57:50Z",
+          "2026-11-28T14:57:57Z"
+        ],
+        "jobs": 20,
+        "sum_usd": "0.0035812",
+        "openai_jobs": 20,
+        "openai_sum_usd": "0.0035812",
+        "deepseek_jobs": 0
+      }
+    },
+    "upper_bound_basis": "sum of JSONL priced amounts of ALL jobs whose final attempt falls inside the three detected re-run clusters; every undetected same-price re-run must be such a job and its missing first cost equals its final amount",
+    "best_estimate": {
+      "same_price_probability_openai": "0.04966056670602125147579693034",
+      "same_price_probability_basis": "exact-price equality among 121968 independent openai repeat pairs of the same (task, condition): 6057 equal",
+      "stub_rate_estimate": "0.1381526018257297018976003776",
+      "estimated_undetected_openai_reruns": "13.01164686699277894246447705",
+      "estimated_undetected_deepseek_reruns": "56.14535290006988120195667365",
+      "estimated_gap_usd": "0.001291332333959174366120581264",
+      "estimate_note": "deepseek re-runs cost $0 by construction (priced '0'), so they add calls but $0; openai estimate uses mean openai priced amount $0.00009924434217738834482815043893"
+    },
+    "corrected_total_range_usd": [
+      "12.1531821",
+      "12.5930353"
+    ],
+    "best_estimate_total_usd": "12.15447343233395917436612058"
+  },
+  "live2_context": {
+    "live2_conflict_flagged_reruns": 62,
+    "live2_diff_ledger_sum_usd": "0.102056828",
+    "live2_diff_jsonl_sum_usd": "0.063387933",
+    "live2_diff_by_provider": {
+      "deepseek": 43,
+      "openai": 19
+    },
+    "live2_ledger_only_orphans": 0,
+    "note": "live2 file holds the same 14:57 final attempts as live3 carried records; no first-attempt request_id/time survives in either file. The run_live3.py docstring claim of '62 orphaned settlements with no JSONL record' is stale on current disk: 0 live2 ledger-only settlements; the 62 is the count of conflict-flagged live2 re-runs."
+  }
+}

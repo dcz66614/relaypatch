@@ -1,0 +1,176 @@
+COMMAND: cd relaypatch && python3 /tmp/r14_repro1.py && python3 /tmp/r14_repro2.py
+COMMAND: cd relaypatch && python3 -m unittest discover -s tests -k test_r14 -v
+COMMAND: cd relaypatch && python3 -m unittest tests.test_recovery.ExecutionSafetyTests.test_r12_expired_lease_not_reused_when_proc_scan_fails -v
+DATE: 2026-11-30 17:34:05 UTC
+PRODUCT verifiers.py (R13 baseline, UNMODIFIED, = build/lib copy): 36d19af7acf8fc69a94052e9c118c4699a8a64cfccd70adc04ac2c512d21c572  relaypatch/relaypatch/verification/verifiers.py
+TESTS test_recovery.py (R14 tests added + R12 proc-fail test updated to R14-05 contract, fix NOT yet applied): 8869fab060f6e5430d3a62aba31dcda67ff00e70772de8e582ca084cc3159149  relaypatch/tests/test_recovery.py
+NOTE: R13 product, R14 tests, fix NOT yet applied (prefix run). 11 of 13 new tests must FAIL here; the 2 pins (caller-dead live-holder, never-bound reclaim) pass on R13 and pin behaviour the fix must not break. The updated R12 proc-fail test must also FAIL here (R13 best-effort acquire succeeds, so assertRaises RelayError fails).
+
+===== REPRO 1 (GPT R13 verdict section 1.2, verbatim conditions) =====
+candidate_has_passwd_account=False
+holder_pid=17989
+holder_status_readable_before_injection=True
+strict_scan_after_injection=None
+uid_in_use_after_injection=False
+id_usable_after_injection=True
+preconditions:
+  caller_alive=True
+  holder_uid=60000
+  R11_namespace_fields_absent=True
+  lease_expired=True
+strict_scan_unknown=True
+best_effort_uid_in_use=False
+lease_stale=True
+second_acquire_result=(60000, 'forced-test-candidate')
+new_lease_run_id=r13-second-run
+live_holder_still_running=True
+RESULT:
+IDENTITY_REUSED_WHILE_LIVE_UID_HOLDER_EXISTS=True
+EXIT=0
+
+===== REPRO 2 (GPT R13 verdict section 1.3, verbatim conditions) =====
+caller_alive=True
+sandbox_pid_dead=True
+r11_lease_has_namespaces=False
+strict_scan_contains_live_uid_holder=True
+tree_alive=None
+lease_stale=True
+EXIT=0
+
+===== NEW R14 TESTS, PRE-FIX =====
+test_r14_acquire_gid_single_status_eacces_refuses_60000 (test_recovery.ExecutionSafetyTests.test_r14_acquire_gid_single_status_eacces_refuses_60000) ... FAIL
+test_r14_acquire_gid_single_status_eio_refuses_60000 (test_recovery.ExecutionSafetyTests.test_r14_acquire_gid_single_status_eio_refuses_60000) ... FAIL
+test_r14_acquire_gid_single_status_eperm_refuses_60000 (test_recovery.ExecutionSafetyTests.test_r14_acquire_gid_single_status_eperm_refuses_60000) ... FAIL
+test_r14_acquire_proc_listdir_failure_refuses_allocation (test_recovery.ExecutionSafetyTests.test_r14_acquire_proc_listdir_failure_refuses_allocation) ... FAIL
+test_r14_acquire_uid_single_status_eacces_refuses_60000 (test_recovery.ExecutionSafetyTests.test_r14_acquire_uid_single_status_eacces_refuses_60000) ... FAIL
+test_r14_acquire_uid_single_status_eio_refuses_60000 (test_recovery.ExecutionSafetyTests.test_r14_acquire_uid_single_status_eio_refuses_60000) ... FAIL
+test_r14_acquire_uid_single_status_eperm_refuses_60000 (test_recovery.ExecutionSafetyTests.test_r14_acquire_uid_single_status_eperm_refuses_60000) ... FAIL
+test_r14_bound_dead_tree_live_while_foreign_holder_alive (test_recovery.ExecutionSafetyTests.test_r14_bound_dead_tree_live_while_foreign_holder_alive) ... FAIL
+test_r14_never_bound_lease_live_while_foreign_holder_alive (test_recovery.ExecutionSafetyTests.test_r14_never_bound_lease_live_while_foreign_holder_alive) ... FAIL
+test_r14_r11_lease_caller_alive_expired_live_holder_not_stale (test_recovery.ExecutionSafetyTests.test_r14_r11_lease_caller_alive_expired_live_holder_not_stale) ... FAIL
+test_r14_r11_lease_caller_alive_expired_no_holder_stays_live (test_recovery.ExecutionSafetyTests.test_r14_r11_lease_caller_alive_expired_no_holder_stays_live) ... FAIL
+test_r14_r11_lease_caller_alive_never_bound_expired_goes_stale (test_recovery.ExecutionSafetyTests.test_r14_r11_lease_caller_alive_never_bound_expired_goes_stale) ... ok
+test_r14_r11_lease_caller_dead_expired_live_holder_not_stale (test_recovery.ExecutionSafetyTests.test_r14_r11_lease_caller_dead_expired_live_holder_not_stale) ... ok
+
+======================================================================
+FAIL: test_r14_acquire_gid_single_status_eacces_refuses_60000 (test_recovery.ExecutionSafetyTests.test_r14_acquire_gid_single_status_eacces_refuses_60000)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6642, in test_r14_acquire_gid_single_status_eacces_refuses_60000
+    self._r14_acquire_unreadable_holder_case("gid", errno.EACCES)
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6598, in _r14_acquire_unreadable_holder_case
+    self.assertIsNone(
+AssertionError: {0} is not None : allocation scan with one status read failing (errno 13) returned a set instead of unknown
+
+======================================================================
+FAIL: test_r14_acquire_gid_single_status_eio_refuses_60000 (test_recovery.ExecutionSafetyTests.test_r14_acquire_gid_single_status_eio_refuses_60000)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6648, in test_r14_acquire_gid_single_status_eio_refuses_60000
+    self._r14_acquire_unreadable_holder_case("gid", errno.EIO)
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6598, in _r14_acquire_unreadable_holder_case
+    self.assertIsNone(
+AssertionError: {0} is not None : allocation scan with one status read failing (errno 5) returned a set instead of unknown
+
+======================================================================
+FAIL: test_r14_acquire_gid_single_status_eperm_refuses_60000 (test_recovery.ExecutionSafetyTests.test_r14_acquire_gid_single_status_eperm_refuses_60000)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6645, in test_r14_acquire_gid_single_status_eperm_refuses_60000
+    self._r14_acquire_unreadable_holder_case("gid", errno.EPERM)
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6598, in _r14_acquire_unreadable_holder_case
+    self.assertIsNone(
+AssertionError: {0} is not None : allocation scan with one status read failing (errno 1) returned a set instead of unknown
+
+======================================================================
+FAIL: test_r14_acquire_proc_listdir_failure_refuses_allocation (test_recovery.ExecutionSafetyTests.test_r14_acquire_proc_listdir_failure_refuses_allocation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6797, in test_r14_acquire_proc_listdir_failure_refuses_allocation
+    self.assertIsNone(
+AssertionError: set() is not None : allocation scan with unlistable /proc returned a set instead of unknown
+
+======================================================================
+FAIL: test_r14_acquire_uid_single_status_eacces_refuses_60000 (test_recovery.ExecutionSafetyTests.test_r14_acquire_uid_single_status_eacces_refuses_60000)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6633, in test_r14_acquire_uid_single_status_eacces_refuses_60000
+    self._r14_acquire_unreadable_holder_case("uid", errno.EACCES)
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6598, in _r14_acquire_unreadable_holder_case
+    self.assertIsNone(
+AssertionError: {0} is not None : allocation scan with one status read failing (errno 13) returned a set instead of unknown
+
+======================================================================
+FAIL: test_r14_acquire_uid_single_status_eio_refuses_60000 (test_recovery.ExecutionSafetyTests.test_r14_acquire_uid_single_status_eio_refuses_60000)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6639, in test_r14_acquire_uid_single_status_eio_refuses_60000
+    self._r14_acquire_unreadable_holder_case("uid", errno.EIO)
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6598, in _r14_acquire_unreadable_holder_case
+    self.assertIsNone(
+AssertionError: {0} is not None : allocation scan with one status read failing (errno 5) returned a set instead of unknown
+
+======================================================================
+FAIL: test_r14_acquire_uid_single_status_eperm_refuses_60000 (test_recovery.ExecutionSafetyTests.test_r14_acquire_uid_single_status_eperm_refuses_60000)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6636, in test_r14_acquire_uid_single_status_eperm_refuses_60000
+    self._r14_acquire_unreadable_holder_case("uid", errno.EPERM)
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6598, in _r14_acquire_unreadable_holder_case
+    self.assertIsNone(
+AssertionError: {0} is not None : allocation scan with one status read failing (errno 1) returned a set instead of unknown
+
+======================================================================
+FAIL: test_r14_bound_dead_tree_live_while_foreign_holder_alive (test_recovery.ExecutionSafetyTests.test_r14_bound_dead_tree_live_while_foreign_holder_alive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6737, in test_r14_bound_dead_tree_live_while_foreign_holder_alive
+    self.assertFalse(
+AssertionError: True is not false : dead-tree lease went STALE while a live foreign process holds uid 60000
+
+======================================================================
+FAIL: test_r14_never_bound_lease_live_while_foreign_holder_alive (test_recovery.ExecutionSafetyTests.test_r14_never_bound_lease_live_while_foreign_holder_alive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6673, in test_r14_never_bound_lease_live_while_foreign_holder_alive
+    self.assertFalse(
+AssertionError: True is not false : never-bound lease went STALE past expiry+grace while a live process holds uid 60000
+
+======================================================================
+FAIL: test_r14_r11_lease_caller_alive_expired_live_holder_not_stale (test_recovery.ExecutionSafetyTests.test_r14_r11_lease_caller_alive_expired_live_holder_not_stale)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6383, in test_r14_r11_lease_caller_alive_expired_live_holder_not_stale
+    self.assertFalse(
+AssertionError: True is not false : R11 lease went STALE with a live caller, dead bootstrap, expired lease and a live uid 60000 holder
+
+======================================================================
+FAIL: test_r14_r11_lease_caller_alive_expired_no_holder_stays_live (test_recovery.ExecutionSafetyTests.test_r14_r11_lease_caller_alive_expired_no_holder_stays_live)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6481, in test_r14_r11_lease_caller_alive_expired_no_holder_stays_live
+    self.assertFalse(
+AssertionError: True is not false : bound R11 lease went STALE on expiry+grace alone while its caller is still alive
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.376s
+
+FAILED (failures=11)
+EXIT=1
+
+===== UPDATED R12 PROC-FAIL TEST, PRE-FIX =====
+test_r12_expired_lease_not_reused_when_proc_scan_fails (tests.test_recovery.ExecutionSafetyTests.test_r12_expired_lease_not_reused_when_proc_scan_fails) ... FAIL
+
+======================================================================
+FAIL: test_r12_expired_lease_not_reused_when_proc_scan_fails (tests.test_recovery.ExecutionSafetyTests.test_r12_expired_lease_not_reused_when_proc_scan_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 5546, in test_r12_expired_lease_not_reused_when_proc_scan_fails
+    with self.assertRaises(verifiers_module.RelayError):
+AssertionError: RelayError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 4.894s
+
+FAILED (failures=1)
+EXIT=1

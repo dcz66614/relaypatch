@@ -1,0 +1,502 @@
+s..................................................{"status": "REFUSED", "provider": "openai", "reason": "probe refused: provider key (RELAYPATCH_PROBE_API_KEY is not set); explicit authorization (RELAYPATCH_PROBE_AUTHORIZED is not '1'); probe budget above zero (RELAYPATCH_PROBE_BUDGET_USD is '0')", "gates": {"key_present": false, "budget_usd": 0.0, "authorized": false, "missing": ["provider key (RELAYPATCH_PROBE_API_KEY is not set)", "explicit authorization (RELAYPATCH_PROBE_AUTHORIZED is not '1')", "probe budget above zero (RELAYPATCH_PROBE_BUDGET_USD is '0')"]}, "steps": ["text_completion", "timeout", "authentication_error", "usage_saved", "structured_result_failure"]}
+{
+  "status": "PASS",
+  "scope": "local artifacts, state pointers, envelope/event hashes and cost records",
+  "audit": {
+    "artifacts": 3,
+    "states": 1,
+    "receipts": 3,
+    "handoffs": 3,
+    "events": 15,
+    "task_budgets": 1,
+    "root_budgets": 0
+  }
+}
+{
+  "demo": "offline exact-field handoff",
+  "implemented_path": "portable_json",
+  "model_calls_performed": 0,
+  "task_contract_passed": true,
+  "task_contract_scope": "exact selected JSON fields; not general semantic correctness",
+  "state_after_duplicate_ack": "OFFERED",
+  "rejections": [
+    {
+      "scenario": "stale_delta",
+      "reason": "stale delta base; fetch current state"
+    },
+    {
+      "scenario": "stale_receiver_epoch",
+      "reason": "receiver epoch is absent or stale; materialize again"
+    }
+  ],
+  "full_state_recovery": true,
+  "epoch_refresh_required_new_materialization": true,
+  "byte_counts": {
+    "full_current_artifact": 13563,
+    "selected_fields": 41,
+    "offer_envelope": 405,
+    "materialization_receipt": 387,
+    "first_handoff_control_trace": 1629
+  },
+  "local_duration_seconds": "0.013938638",
+  "billing_and_model_tokens": null,
+  "provider_savings": null,
+  "native_check": {
+    "mode": "kv_cache",
+    "compatible": false,
+    "implemented": false,
+    "usable": false,
+    "missing_or_invalid": [
+      "adapter_revision",
+      "chat_template_digest",
+      "kv_dtype",
+      "kv_format",
+      "positions_digest",
+      "prefix_digest",
+      "rope_digest",
+      "special_tokens_digest",
+      "task",
+      "tenant",
+      "tokenizer_digest",
+      "tokenizer_revision",
+      "weights_digest",
+      "weights_revision"
+    ],
+    "mismatches": [],
+    "reason": "endpoint support or exact identity checks failed"
+  },
+  "cost_ledger": {
+    "entries": [
+      {
+        "basis": "local_measured",
+        "component": "offline_runtime",
+        "entry_id": "local-runtime",
+        "unit": "seconds",
+        "value": "0.013938638"
+      },
+      {
+        "basis": "unmeasured",
+        "component": "cache_reads",
+        "entry_id": "unmeasured-cache_reads",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "cache_writes",
+        "entry_id": "unmeasured-cache_writes",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "gpu",
+        "entry_id": "unmeasured-gpu",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "judge",
+        "entry_id": "unmeasured-judge",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "network",
+        "entry_id": "unmeasured-network",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "receiver_model",
+        "entry_id": "unmeasured-receiver_model",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "repair_fallback",
+        "entry_id": "unmeasured-repair_fallback",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "retrieval",
+        "entry_id": "unmeasured-retrieval",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "sender_model",
+        "entry_id": "unmeasured-sender_model",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "local_measured",
+        "component": "materialized_payload",
+        "entry_id": "wire-selection",
+        "unit": "bytes",
+        "value": "41"
+      }
+    ],
+    "by_unit": {
+      "USD": {
+        "estimate_known_subtotal": null,
+        "local_measured_known_subtotal": null,
+        "provider_actual_known_subtotal": null,
+        "unmeasured_components": [
+          "cache_reads",
+          "cache_writes",
+          "gpu",
+          "judge",
+          "network",
+          "receiver_model",
+          "repair_fallback",
+          "retrieval",
+          "sender_model"
+        ],
+        "complete_total": null
+      },
+      "bytes": {
+        "estimate_known_subtotal": null,
+        "local_measured_known_subtotal": "41",
+        "provider_actual_known_subtotal": null,
+        "unmeasured_components": [],
+        "complete_total": null
+      },
+      "seconds": {
+        "estimate_known_subtotal": null,
+        "local_measured_known_subtotal": "0.013938638",
+        "provider_actual_known_subtotal": null,
+        "unmeasured_components": [],
+        "complete_total": null
+      }
+    },
+    "note": "known subtotals are not a complete invoice; estimates and local measurements stay separate"
+  },
+  "audit": {
+    "artifacts": 3,
+    "states": 1,
+    "receipts": 2,
+    "handoffs": 2,
+    "events": 9,
+    "task_budgets": 1,
+    "root_budgets": 0
+  },
+  "task_execution_budget": {
+    "intent_limit": 16,
+    "used": 2
+  },
+  "events": [
+    {
+      "data": {
+        "envelope_digest": "sha256:70afa64af0d0d76d63b47007643041e5acbfb97ac604b2403e2b5509f1f15b35"
+      },
+      "kind": "offer",
+      "previous": null,
+      "sequence": 1,
+      "digest": "sha256:912c3d50f3810ee79ce4fbbf63a9874a0c6fb199ceabe6f56a8f5c48f2249341"
+    },
+    {
+      "data": {
+        "message_id": "delivery-1"
+      },
+      "kind": "ack",
+      "previous": "sha256:912c3d50f3810ee79ce4fbbf63a9874a0c6fb199ceabe6f56a8f5c48f2249341",
+      "sequence": 2,
+      "digest": "sha256:cace43e95bc80dc50c1e7cb11b912c7dfe0d7294bf1da5e91c7c47992280d251"
+    },
+    {
+      "data": {},
+      "kind": "accept",
+      "previous": "sha256:cace43e95bc80dc50c1e7cb11b912c7dfe0d7294bf1da5e91c7c47992280d251",
+      "sequence": 3,
+      "digest": "sha256:109a2454c6a19600287f31f7b78973543a27f6165e7ab1fc8f8e40081caaad5b"
+    },
+    {
+      "data": {
+        "receipt_digest": "sha256:a58590e488560eb8e70e7f3a9a6a0a32b82e9b66359fccecdc8530f711cf14e2",
+        "ticket": "sha256:d017695539c036b6754e6da8863fb1a78bfd0fbe2e1c2537c82b723090e0c5c5"
+      },
+      "kind": "task_ready",
+      "previous": "sha256:109a2454c6a19600287f31f7b78973543a27f6165e7ab1fc8f8e40081caaad5b",
+      "sequence": 4,
+      "digest": "sha256:000130819f8ba4a2c59e00cd2cc19fbb4d866c79f59d84e50ff6ccb0c490aae4"
+    },
+    {
+      "data": {
+        "handoff_id": "handoff-1",
+        "passed": true,
+        "request_id": "request-1",
+        "result_digest": "sha256:8e05eeb82eb9bfe231aee7414957f29fcb2864e90128e6d1fc7891c0254965db",
+        "scope": "exact selected JSON fields; not general semantic correctness",
+        "state": "COMPLETED",
+        "ticket": "sha256:d017695539c036b6754e6da8863fb1a78bfd0fbe2e1c2537c82b723090e0c5c5",
+        "validator": "exact_projection/v1"
+      },
+      "kind": "complete",
+      "previous": "sha256:000130819f8ba4a2c59e00cd2cc19fbb4d866c79f59d84e50ff6ccb0c490aae4",
+      "sequence": 5,
+      "digest": "sha256:adc0f577b7db53f19993b2d2de521e968d9fbadf6d04a3c98a1c186d5c9c8aa9"
+    }
+  ],
+  "measurement_note": "Bytes are canonical JSON representation sizes, not an on-wire network capture. This run measures local control/data mechanisms only; it does not establish LLM quality, token savings or GPU speedup."
+}
+{
+  "status": "PASS",
+  "scope": "offline demo invariants",
+  "audit": {
+    "artifacts": 3,
+    "states": 1,
+    "receipts": 2,
+    "handoffs": 2,
+    "events": 9,
+    "task_budgets": 1,
+    "root_budgets": 0
+  }
+}
+{
+  "demo": "offline full handoff",
+  "implemented_path": "portable_json",
+  "status": "OFFLINE_VERIFIED",
+  "model_calls_performed": 0,
+  "model_answers": null,
+  "task_contract_passed": true,
+  "task_contract_scope": "exact selected JSON fields; not general semantic correctness",
+  "steps": [
+    {
+      "name": "submit",
+      "state_version": 1,
+      "full_artifact_bytes": 13563
+    },
+    {
+      "name": "duplicate_ack",
+      "acks_sent": 100,
+      "ack_events": 1,
+      "state_after_duplicate_ack": "OFFERED",
+      "task_budget_used": 0
+    },
+    {
+      "name": "deliver_and_complete",
+      "delivery": "exact_projection",
+      "layer": "submitted",
+      "receipt_meaning": "available_not_understood",
+      "state": "COMPLETED",
+      "passed": true
+    },
+    {
+      "name": "session_restart",
+      "receipt_reused_after_restart": false,
+      "new_receipt_digest_differs": true,
+      "state_after_restart_complete": "COMPLETED"
+    },
+    {
+      "name": "bounded_repair",
+      "repairs_used": 1,
+      "state": "COMPLETED",
+      "passed": true
+    },
+    {
+      "name": "cost_ledger",
+      "held_reservations": {},
+      "empty_provider_usage_quantity_origin": "missing",
+      "empty_provider_usage_amount": null
+    }
+  ],
+  "rejections": [
+    {
+      "scenario": "stale_delta",
+      "reason": "stale delta base; fetch current state"
+    },
+    {
+      "scenario": "stale_receiver_epoch",
+      "reason": "receiver epoch is absent or stale; materialize again"
+    },
+    {
+      "scenario": "missing_required_evidence",
+      "reason": "receiver epoch is absent or stale; materialize again"
+    },
+    {
+      "scenario": "required_field_missing",
+      "reason": "required exact field missing"
+    }
+  ],
+  "billing_and_model_tokens": null,
+  "provider_savings": null,
+  "gpu": "unmeasured",
+  "commercial_billing": "unmeasured",
+  "packaged_data": {
+    "location": "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch",
+    "contracts": [
+      "artifact_ref.json",
+      "capability.json",
+      "delta.json",
+      "envelope.json",
+      "receipt.json",
+      "task_contract.json",
+      "test_vectors.json"
+    ],
+    "examples": [
+      "full_offline_demo.json",
+      "offline_demo.json",
+      "report.html"
+    ]
+  },
+  "local_duration_seconds": "0.045400080",
+  "cost_ledger": {
+    "entries": [
+      {
+        "basis": "local_measured",
+        "component": "offline_runtime",
+        "entry_id": "local-runtime",
+        "unit": "seconds",
+        "value": "0.04540008"
+      },
+      {
+        "basis": "unmeasured",
+        "component": "cache_reads",
+        "entry_id": "unmeasured-cache_reads",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "cache_writes",
+        "entry_id": "unmeasured-cache_writes",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "gpu",
+        "entry_id": "unmeasured-gpu",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "judge",
+        "entry_id": "unmeasured-judge",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "network",
+        "entry_id": "unmeasured-network",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "receiver_model",
+        "entry_id": "unmeasured-receiver_model",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "repair_fallback",
+        "entry_id": "unmeasured-repair_fallback",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "retrieval",
+        "entry_id": "unmeasured-retrieval",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "sender_model",
+        "entry_id": "unmeasured-sender_model",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "local_measured",
+        "component": "materialized_payload",
+        "entry_id": "wire-selection",
+        "unit": "bytes",
+        "value": "41"
+      }
+    ],
+    "by_unit": {
+      "USD": {
+        "estimate_known_subtotal": null,
+        "local_measured_known_subtotal": null,
+        "provider_actual_known_subtotal": null,
+        "unmeasured_components": [
+          "cache_reads",
+          "cache_writes",
+          "gpu",
+          "judge",
+          "network",
+          "receiver_model",
+          "repair_fallback",
+          "retrieval",
+          "sender_model"
+        ],
+        "complete_total": null
+      },
+      "bytes": {
+        "estimate_known_subtotal": null,
+        "local_measured_known_subtotal": "41",
+        "provider_actual_known_subtotal": null,
+        "unmeasured_components": [],
+        "complete_total": null
+      },
+      "seconds": {
+        "estimate_known_subtotal": null,
+        "local_measured_known_subtotal": "0.04540008",
+        "provider_actual_known_subtotal": null,
+        "unmeasured_components": [],
+        "complete_total": null
+      }
+    },
+    "note": "known subtotals are not a complete invoice; estimates and local measurements stay separate"
+  },
+  "audit": {
+    "artifacts": 3,
+    "states": 1,
+    "receipts": 3,
+    "handoffs": 3,
+    "events": 15,
+    "task_budgets": 1,
+    "root_budgets": 0
+  }
+}......................................................................................................................................../home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py:3881: ResourceWarning: unclosed file <_io.TextIOWrapper name=3 encoding='utf-8'>
+  lease_dir, driver_dir) = self._caller_death_scenario("9")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py:3881: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='utf-8'>
+  lease_dir, driver_dir) = self._caller_death_scenario("9")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py:3919: ResourceWarning: unclosed file <_io.TextIOWrapper name=3 encoding='utf-8'>
+  lease_dir, driver_dir) = self._caller_death_scenario("none")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py:3919: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='utf-8'>
+  lease_dir, driver_dir) = self._caller_death_scenario("none")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+................................................/usr/lib/python3.12/unittest/case.py:589: ResourceWarning: unclosed file <_io.TextIOWrapper name=3 encoding='utf-8'>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/unittest/case.py:589: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='utf-8'>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...........................s..................................................................................................
+----------------------------------------------------------------------
+Ran 362 tests in 218.051s
+
+OK (skipped=2)
+
+{"status": "ERROR", "reason": "demo-full requires a new database path"}
+{"status": "ERROR", "reason": "verification database does not exist"}
+FIXUP2-CONTENTION-RC=0

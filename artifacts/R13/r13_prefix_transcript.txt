@@ -1,0 +1,117 @@
+COMMAND: cd relaypatch && python3 -m unittest discover -s tests -k test_r13 -v
+DATE: 2026-11-30 01:24:52 UTC
+PRODUCT verifiers.py (R12 baseline, restored from relaypatch/build/lib copy): 2969122b21dec9746f9631c3fb00165c618d1b725d93fb4492eefd89cd02118c  relaypatch/verification/verifiers.py
+TESTS test_recovery.py (R13 tests, final): 94b6d9b72a7ac3d5f317eb4300d0f7b97bb89e57f1843722a6e0b08228297809  tests/test_recovery.py
+NOTE: R12 product, R13 tests, fix NOT yet applied (prefix run). All 10 tests must FAIL here.
+
+test_r13_namespace_readlink_eacces_fails_closed (test_recovery.ExecutionSafetyTests.test_r13_namespace_readlink_eacces_fails_closed) ... FAIL
+test_r13_namespace_readlink_eio_fails_closed (test_recovery.ExecutionSafetyTests.test_r13_namespace_readlink_eio_fails_closed) ... FAIL
+test_r13_namespace_readlink_eperm_fails_closed (test_recovery.ExecutionSafetyTests.test_r13_namespace_readlink_eperm_fails_closed) ... FAIL
+test_r13_no_namespace_dead_bootstrap_is_unknown_not_dead (test_recovery.ExecutionSafetyTests.test_r13_no_namespace_dead_bootstrap_is_unknown_not_dead) ... FAIL
+test_r13_r11_lease_with_live_uid_holder_blocks_second_acquire (test_recovery.ExecutionSafetyTests.test_r13_r11_lease_with_live_uid_holder_blocks_second_acquire) ... FAIL
+test_r13_strict_gid_scan_single_entry_eacces_returns_unknown (test_recovery.ExecutionSafetyTests.test_r13_strict_gid_scan_single_entry_eacces_returns_unknown) ... FAIL
+test_r13_strict_gid_scan_single_entry_eperm_returns_unknown (test_recovery.ExecutionSafetyTests.test_r13_strict_gid_scan_single_entry_eperm_returns_unknown) ... FAIL
+test_r13_strict_uid_scan_single_entry_eacces_returns_unknown (test_recovery.ExecutionSafetyTests.test_r13_strict_uid_scan_single_entry_eacces_returns_unknown) ... FAIL
+test_r13_strict_uid_scan_single_entry_eio_returns_unknown (test_recovery.ExecutionSafetyTests.test_r13_strict_uid_scan_single_entry_eio_returns_unknown) ... FAIL
+test_r13_strict_uid_scan_single_entry_eperm_returns_unknown (test_recovery.ExecutionSafetyTests.test_r13_strict_uid_scan_single_entry_eperm_returns_unknown) ... FAIL
+
+======================================================================
+FAIL: test_r13_namespace_readlink_eacces_fails_closed (test_recovery.ExecutionSafetyTests.test_r13_namespace_readlink_eacces_fails_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6072, in test_r13_namespace_readlink_eacces_fails_closed
+    self._r13_namespace_readlink_case(errno.EACCES)
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6053, in _r13_namespace_readlink_case
+    self.assertIsNone(
+AssertionError: False is not None : namespace scan with readlink errno 13 returned a verdict instead of unknown
+
+======================================================================
+FAIL: test_r13_namespace_readlink_eio_fails_closed (test_recovery.ExecutionSafetyTests.test_r13_namespace_readlink_eio_fails_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6082, in test_r13_namespace_readlink_eio_fails_closed
+    self._r13_namespace_readlink_case(errno.EIO)
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6053, in _r13_namespace_readlink_case
+    self.assertIsNone(
+AssertionError: False is not None : namespace scan with readlink errno 5 returned a verdict instead of unknown
+
+======================================================================
+FAIL: test_r13_namespace_readlink_eperm_fails_closed (test_recovery.ExecutionSafetyTests.test_r13_namespace_readlink_eperm_fails_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6075, in test_r13_namespace_readlink_eperm_fails_closed
+    self._r13_namespace_readlink_case(errno.EPERM)
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6053, in _r13_namespace_readlink_case
+    self.assertIsNone(
+AssertionError: False is not None : namespace scan with readlink errno 1 returned a verdict instead of unknown
+
+======================================================================
+FAIL: test_r13_no_namespace_dead_bootstrap_is_unknown_not_dead (test_recovery.ExecutionSafetyTests.test_r13_no_namespace_dead_bootstrap_is_unknown_not_dead)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 5728, in test_r13_no_namespace_dead_bootstrap_is_unknown_not_dead
+    self.assertIsNone(
+AssertionError: False is not None : no-namespace + dead bootstrap returned dead, not unknown
+
+======================================================================
+FAIL: test_r13_r11_lease_with_live_uid_holder_blocks_second_acquire (test_recovery.ExecutionSafetyTests.test_r13_r11_lease_with_live_uid_holder_blocks_second_acquire)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 5877, in test_r13_r11_lease_with_live_uid_holder_blocks_second_acquire
+    self.assertIsNone(
+AssertionError: False is not None : R11 lease + dead bootstrap returned dead, not unknown
+
+======================================================================
+FAIL: test_r13_strict_gid_scan_single_entry_eacces_returns_unknown (test_recovery.ExecutionSafetyTests.test_r13_strict_gid_scan_single_entry_eacces_returns_unknown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6251, in test_r13_strict_gid_scan_single_entry_eacces_returns_unknown
+    self._r13_strict_scan_case("Gid", errno.EACCES)
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6157, in _r13_strict_scan_case
+    self.assertFalse(
+AssertionError: True is not false : expired R11 lease went stale while 60000 is held by a live process
+
+======================================================================
+FAIL: test_r13_strict_gid_scan_single_entry_eperm_returns_unknown (test_recovery.ExecutionSafetyTests.test_r13_strict_gid_scan_single_entry_eperm_returns_unknown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6255, in test_r13_strict_gid_scan_single_entry_eperm_returns_unknown
+    self._r13_strict_scan_case("Gid", errno.EPERM)
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6157, in _r13_strict_scan_case
+    self.assertFalse(
+AssertionError: True is not false : expired R11 lease went stale while 60000 is held by a live process
+
+======================================================================
+FAIL: test_r13_strict_uid_scan_single_entry_eacces_returns_unknown (test_recovery.ExecutionSafetyTests.test_r13_strict_uid_scan_single_entry_eacces_returns_unknown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6191, in test_r13_strict_uid_scan_single_entry_eacces_returns_unknown
+    self._r13_strict_scan_case("Uid", errno.EACCES)
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6157, in _r13_strict_scan_case
+    self.assertFalse(
+AssertionError: True is not false : expired R11 lease went stale while 60000 is held by a live process
+
+======================================================================
+FAIL: test_r13_strict_uid_scan_single_entry_eio_returns_unknown (test_recovery.ExecutionSafetyTests.test_r13_strict_uid_scan_single_entry_eio_returns_unknown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6199, in test_r13_strict_uid_scan_single_entry_eio_returns_unknown
+    self._r13_strict_scan_case("Uid", errno.EIO)
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6157, in _r13_strict_scan_case
+    self.assertFalse(
+AssertionError: True is not false : expired R11 lease went stale while 60000 is held by a live process
+
+======================================================================
+FAIL: test_r13_strict_uid_scan_single_entry_eperm_returns_unknown (test_recovery.ExecutionSafetyTests.test_r13_strict_uid_scan_single_entry_eperm_returns_unknown)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6195, in test_r13_strict_uid_scan_single_entry_eperm_returns_unknown
+    self._r13_strict_scan_case("Uid", errno.EPERM)
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6157, in _r13_strict_scan_case
+    self.assertFalse(
+AssertionError: True is not false : expired R11 lease went stale while 60000 is held by a live process
+
+----------------------------------------------------------------------
+Ran 10 tests in 32.475s
+
+FAILED (failures=10)

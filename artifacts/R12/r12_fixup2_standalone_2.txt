@@ -1,0 +1,39 @@
+/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py:3881: ResourceWarning: unclosed file <_io.TextIOWrapper name=3 encoding='utf-8'>
+  lease_dir, driver_dir) = self._caller_death_scenario("9")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py:3881: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='utf-8'>
+  lease_dir, driver_dir) = self._caller_death_scenario("9")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+./home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py:3919: ResourceWarning: unclosed file <_io.TextIOWrapper name=3 encoding='utf-8'>
+  lease_dir, driver_dir) = self._caller_death_scenario("none")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py:3919: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='utf-8'>
+  lease_dir, driver_dir) = self._caller_death_scenario("none")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...............................................F/usr/lib/python3.12/unittest/case.py:589: ResourceWarning: unclosed file <_io.TextIOWrapper name=3 encoding='utf-8'>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/unittest/case.py:589: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='utf-8'>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+...........................s......
+======================================================================
+FAIL: test_r12_kill_asap_loop_no_orphans (tests.test_recovery.ExecutionSafetyTests.test_r12_kill_asap_loop_no_orphans)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 6037, in test_r12_kill_asap_loop_no_orphans
+    self.assertEqual(orphans, [],
+AssertionError: Lists differ: [(14, 'tree processes left: [10974]')] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+(14, 'tree processes left: [10974]')
+
+- [(14, 'tree processes left: [10974]')]
++ [] : orphans in kill-asap loop: [(14, 'tree processes left: [10974]')]
+
+----------------------------------------------------------------------
+Ran 83 tests in 160.935s
+
+FAILED (failures=1, skipped=1)
+FIXUP2-STANDALONE2-RC=1

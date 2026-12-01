@@ -1,0 +1,233 @@
+[
+ {
+  "op": "create",
+  "disk": "artifacts/R2/gpt_r6_verdict.md",
+  "drive_id": "16dwTKQbalAvvWgFLk7Im0t9ADCqg22DM",
+  "disk_sha256": "e65f1e636f819ec7bd53c3f4a7bde613f1456a5420d9c0bbe304424df23e6da7",
+  "disk_md5": "1ad03e6fdfabd0962834d7d7c0ccd327",
+  "drive_md5": "1ad03e6fdfabd0962834d7d7c0ccd327",
+  "size": 10970,
+  "check": "MATCH"
+ },
+ {
+  "op": "update",
+  "disk": "relaypatch/relaypatch/verification/verifiers.py",
+  "drive_id": "1RTm8NrRnZFzKwzbDgc7WJjS9IziQP1J6",
+  "disk_sha256": "4643abb10994a25a7fe1b3b5b09ca6942ba274d270fd0ec6db41b8d21eb585b2",
+  "disk_md5": "b9d1a35b02e4351204cec6b4764c751b",
+  "drive_md5": "b9d1a35b02e4351204cec6b4764c751b",
+  "size": 62877,
+  "check": "MATCH"
+ },
+ {
+  "op": "update",
+  "disk": "relaypatch/tests/test_recovery.py",
+  "drive_id": "1xtg_z_V2p5dQbC-QYGV-DY3pMXoyyvRG",
+  "disk_sha256": "002b6e3600ece20c41ce167dbf6e6b081e4195b69196702171ded5eadd052097",
+  "disk_md5": "65188f2ba2c84371294175401de461bc",
+  "drive_md5": "65188f2ba2c84371294175401de461bc",
+  "size": 69263,
+  "check": "MATCH"
+ },
+ {
+  "op": "update",
+  "disk": "relaypatch/tests/test_report.py",
+  "drive_id": "15dxMy-CaRvEQjnnTlOjV0BiXjsQzw35c",
+  "disk_sha256": "9477bbf97e155f041ce4347bb4f5e83a13c4564fedbfe4d043e053e01dfc8bdd",
+  "disk_md5": "2408b6f441b6c5a18dea372f9a357911",
+  "drive_md5": "2408b6f441b6c5a18dea372f9a357911",
+  "size": 26220,
+  "check": "MATCH"
+ },
+ {
+  "op": "update",
+  "disk": "artifacts/W13/validate_report.py",
+  "drive_id": "1TjXLczxQw15AGWDffNZkoNTIQ30cdxWL",
+  "disk_sha256": "e18740615e7250bede0ed950ac812f4b9a5f568ca0922588d74e2ae662c97186",
+  "disk_md5": "ebc2dd69cea048e59f6867eec3216e9a",
+  "drive_md5": "ebc2dd69cea048e59f6867eec3216e9a",
+  "size": 25471,
+  "check": "MATCH"
+ },
+ {
+  "op": "update",
+  "disk": "artifacts/W14/release_decision.md",
+  "drive_id": "1vkvmRPpJon7zhD3danjIfQMje54dmdN0",
+  "disk_sha256": "7fdb8af7be6c1becaab4f433d17d38051eb90e0242edb18fd1c2c5fb0ee7e261",
+  "disk_md5": "ba9bc300b31d85c2294aae23a344212d",
+  "drive_md5": "ba9bc300b31d85c2294aae23a344212d",
+  "size": 22231,
+  "check": "MATCH"
+ },
+ {
+  "op": "update",
+  "disk": "relaypatch/validation/package-check.json",
+  "drive_id": "1ajFpHUfj87E1RfeKrpx0mYODpY5P_Z_S",
+  "disk_sha256": "036fb773d939ed9e70fe1d86f1f01038790a76985f8bdd31e1d4062b1f0c9bdb",
+  "disk_md5": "af1077b2d5b6b5e3e4f485d7db2095a4",
+  "drive_md5": "af1077b2d5b6b5e3e4f485d7db2095a4",
+  "size": 1388,
+  "check": "MATCH"
+ },
+ {
+  "op": "update",
+  "disk": "artifacts/W13/report_validation.json",
+  "drive_id": "1Jdw9z5DuX_XdFH-j8o4JvTN7MmUmMnre",
+  "disk_sha256": "4364dcc935c5ffc77175f4f0100d9d7489d129ecc0fed6cf2113085499fe8364",
+  "disk_md5": "a7c2ffd01c21e45ec37b78fe156ef12b",
+  "drive_md5": "a7c2ffd01c21e45ec37b78fe156ef12b",
+  "size": 3053,
+  "check": "MATCH"
+ },
+ {
+  "op": "create",
+  "disk": "artifacts/R7/p1_r6_01_fix.md",
+  "drive_id": "19YmoESNw1WHWd4xcF6tk7pXSe1sOPaya",
+  "disk_sha256": "63d3ea02922dc0acf16ba3c56eb47984127b34f842492bf6c401ab01054b4eb9",
+  "disk_md5": "d8120be2a5f06d19ad53dcbcbaca59c8",
+  "drive_md5": "d8120be2a5f06d19ad53dcbcbaca59c8",
+  "size": 18534,
+  "check": "MATCH"
+ },
+ {
+  "op": "create",
+  "disk": "artifacts/R7/p2_r6_02_fix.md",
+  "drive_id": "1Pnf4EOxrj_WDdfhZ49hgfGrW4iodnker",
+  "disk_sha256": "6838211e375bb0952eee7756da3bf2041d4a71a2a1e0fb952fc5b06bc2120006",
+  "disk_md5": "582862c5d5181efe01d4f2eafeecd11b",
+  "drive_md5": "582862c5d5181efe01d4f2eafeecd11b",
+  "size": 36529,
+  "check": "MATCH"
+ },
+ {
+  "op": "create",
+  "disk": "artifacts/R7/verifiers_wording_patch.md",
+  "drive_id": "1Y0VBh_8ET2KO62o4qgiXpz9dq4cjGECg",
+  "disk_sha256": "f5281afd916b8b27b1e56a66941917f2cf26dc62f293bd1a084c1e6370b107db",
+  "disk_md5": "c585258f4e0a99d6f73b68e4da337256",
+  "drive_md5": "c585258f4e0a99d6f73b68e4da337256",
+  "size": 19378,
+  "check": "MATCH"
+ },
+ {
+  "op": "create",
+  "disk": "artifacts/R7/release_acceptance.md",
+  "drive_id": "153iCEPJaJKpwrF9b7SJ65O61frZepYEy",
+  "disk_sha256": "447cbaaec28867ceafadae5a321d21d9c54ca527c2342f3d28ed2f426e7cf8ec",
+  "disk_md5": "b62c4e67485008f3538c84511738a97c",
+  "drive_md5": "b62c4e67485008f3538c84511738a97c",
+  "size": 21487,
+  "check": "MATCH"
+ },
+ {
+  "op": "create",
+  "disk": "artifacts/R7/release_candidate/relaypatch-0.0.1-py3-none-any.whl",
+  "drive_id": "1JnDLcU33TGhSCGorzTFBJEKvjVeyBbPU",
+  "disk_sha256": "2887c2531709b750370e068ee303e520922e23ba66a28683f515e2e721dad209",
+  "disk_md5": "70645bf243ce8e9ae6434c7df8e61f2b",
+  "drive_md5": "70645bf243ce8e9ae6434c7df8e61f2b",
+  "size": 127932,
+  "check": "MATCH"
+ },
+ {
+  "op": "create",
+  "disk": "artifacts/R7/release_candidate/install_matrix.json",
+  "drive_id": "12hDgFP4WN-BYy6yVUJ6w-ksSaKue1Rte",
+  "disk_sha256": "862d54cf647450bff330ee5fffdfee9d5f61e828065ceae03f10bf8956cbe50b",
+  "disk_md5": "32f0a08cf7ae527791a8d15b5a52b9e0",
+  "drive_md5": "32f0a08cf7ae527791a8d15b5a52b9e0",
+  "size": 2710,
+  "check": "MATCH"
+ },
+ {
+  "op": "create",
+  "disk": "artifacts/R7/release_candidate/negative_cases.json",
+  "drive_id": "1eUXKNlGUxWwFWLSZLK10l3scDd5aZYCt",
+  "disk_sha256": "e16172717a9e8d39687ff44e7860776409329e614df8cd38320cbe1af5da2fa1",
+  "disk_md5": "6eeae156950362026e5d30e5267866ed",
+  "drive_md5": "6eeae156950362026e5d30e5267866ed",
+  "size": 1267,
+  "check": "MATCH"
+ },
+ {
+  "op": "create",
+  "disk": "artifacts/R7/release_candidate/config_check.json",
+  "drive_id": "1o3A13NwcyGI1t5U7T4192jxzDFY7S_kq",
+  "disk_sha256": "3ed9fe4cc1e380c6c165ef46a2ada083e3512343d81df75b96d8c4002cc916d3",
+  "disk_md5": "54f47a4c36e9187d38a844c648c53095",
+  "drive_md5": "54f47a4c36e9187d38a844c648c53095",
+  "size": 305,
+  "check": "MATCH"
+ },
+ {
+  "op": "create",
+  "disk": "artifacts/R7/release_candidate/savings_sweep.json",
+  "drive_id": "1FkDtcnnOdTA9DNoFFkjpmP9Tf1fbJKag",
+  "disk_sha256": "5a000668d8b2d8abfe240d4c428fc095c432329622888cc88ccdbdcf236fb143",
+  "disk_md5": "c78c3aceb1c0a34b7b27d370471647db",
+  "drive_md5": "c78c3aceb1c0a34b7b27d370471647db",
+  "size": 2152,
+  "check": "MATCH"
+ },
+ {
+  "op": "create",
+  "disk": "artifacts/R7/release_candidate/manifest.json",
+  "drive_id": "1ix5B1ygC9BG_Qgd2B8VTqIiGtV3m8pJp",
+  "disk_sha256": "fcb479c1e2224a3bc00fb6db9ed3a436a9dcbc39309d6cd5b8d0a704773b81ca",
+  "disk_md5": "83d3c42f75f7d98d6e1735eeb3a3d09f",
+  "drive_md5": "83d3c42f75f7d98d6e1735eeb3a3d09f",
+  "size": 2375,
+  "check": "MATCH"
+ },
+ {
+  "op": "update",
+  "disk": "tasks/progress.json",
+  "drive_id": "1CjK5tU6r1RxrHoh7obkVkjbgMvpJtV5w",
+  "disk_sha256": "3334f3d9297b9724ec117183854746d617193ccc14e76f1dee6568b683c1c34e",
+  "disk_md5": "29c79d581b1f4d5e2246e647c4ba83f3",
+  "drive_md5": "29c79d581b1f4d5e2246e647c4ba83f3",
+  "size": 44228,
+  "check": "MATCH"
+ },
+ {
+  "op": "update",
+  "disk": "tasks/NEXT_ACTION.md",
+  "drive_id": "1Sj2FiukF5LoxffkK1lVlMFRdOojrtrQQ",
+  "disk_sha256": "bfad4da5bda4d55b55128449e287d4bafe097f2d2f2733afed5a28baa18833cf",
+  "disk_md5": "b4b1872e6b42ec4bbb86827c5385ac48",
+  "drive_md5": "b4b1872e6b42ec4bbb86827c5385ac48",
+  "size": 49002,
+  "check": "MATCH"
+ },
+ {
+  "op": "create",
+  "disk": "artifacts/R7/drive_sha_check.md",
+  "drive_id": "1zXk_nE9yl2Gxetrq7t4w4K5zmCeEObgA",
+  "disk_sha256": "0dcb0391fa0dcfe6f1742e787a9bc7016ebdd3f455b220030d501955472f5da5",
+  "disk_md5": "d7b766a68ac797fbc47f3c48b3eb27eb",
+  "drive_md5": "d7b766a68ac797fbc47f3c48b3eb27eb",
+  "size": 36435,
+  "check": "MATCH"
+ },
+ {
+  "op": "update",
+  "disk": "artifacts/R5/r5_evidence_index.md",
+  "drive_id": "1aEg9-jI1Vtel5-SZ_pDKcKtkPGmcqWq7",
+  "disk_sha256": "05da5100d23ba6bf7f145aaac37c1f29f0699e7ae6460defe3e70856e2fa64df",
+  "disk_md5": "242a1481f134111d9ed0f57878b1405d",
+  "drive_md5": "242a1481f134111d9ed0f57878b1405d",
+  "size": 37387,
+  "check": "MATCH"
+ },
+ {
+  "op": "update",
+  "disk": "artifacts/R1/review_package.md",
+  "drive_id": "1NSXkUo4DWJjwS20kFKCQBkF6CPOk4i2C",
+  "disk_sha256": "28ceb170b718fbae7bde908f76624d56df86c39bd8d4b791c4ba31c52149df8c",
+  "disk_md5": "aca336d50579235339ebe0f6954446a0",
+  "drive_md5": "aca336d50579235339ebe0f6954446a0",
+  "size": 74787,
+  "check": "MATCH",
+  "note": "main-agent post-hoc: added R7 section (R7-01..R7-04); title/status updated to R7"
+ }
+]

@@ -1,0 +1,16 @@
+PASS headline_matches_frozen_aggregates — 6 conditions
+PASS totals_match — priced $12.1305367 reconciled $12.1531821
+PASS verdict_matches — PASS
+PASS comparisons_match — 3 primary comparisons
+PASS html_contains_headline_figures — 6 rows
+PASS html_contains_verdict_and_cost — PASS
+PASS html_no_script_tag
+PASS html_no_external_resource
+PASS html_no_secrets — hits: []
+PASS report_json_no_secrets — hits: []
+PASS unknown_not_zero
+PASS trace_replays_offline — deepseek|P07_missing_base|B1_native_handoff|1: bytes=41 replay_ok=True; openai|P07_missing_base|B1_native_handoff|1: bytes=41 replay_ok=True; deepseek|P07_missing_base|B5_relaypatch|1: bytes=2206 replay_ok=True; openai|P07_missing_base|B5_relaypatch|1: bytes=2206 replay_ok=True
+PASS trace_prompt_hash_matches_frozen — sha256:15f8712106715bcb7baf4c5d583caa36bbc02f60f8bb6876c0158fbfbf40dace
+PASS trace_records_match_jsonl — 36 P07 records in the JSONL; 4 detail runs in the trace
+PASS figures_carry_units_and_samples
+ALL CHECKS PASSED

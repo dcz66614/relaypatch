@@ -1,0 +1,32 @@
+# RelayPatch R5 — GPT 最终独立终审裁决原文存档
+
+- 送审：2026-11-29 07:24 GMT，同一对话 https://chatgpt.com/c/6b0b42b4-9818-83ed-8aee-06b66836716c，第 5/5 轮，最后一轮
+- 模型：GPT-6.2，思考档位视觉确认 "6 Extra High"；附件 review_package.md（55,481 B，显示为 review_package(4).md）；消息一次粘贴，22 条 Drive 链接发送前逐个点开核对全部可加载、无 404
+- GPT 工作 6 分 56 秒，回复标记 "Response complete"
+- 结论：FINAL_VERDICT: FAIL；PUBLIC_RELEASE: NOT_APPROVED；P0_CONFIRMED: 0；本对话五轮终审到此结束
+- 以下为浏览器任务取回的裁决全文（逐字，未改动）：
+
+---
+
+Title: RelayPatch R5 最终独立终审. 审查轮次：第 5/5 轮，最后一轮。先明确一个必须贯穿本次裁决的区别：RelayPatch live3 正式实验：继续为 INCONCLUSIVE，R5 的离线返工不能改变这个实验结论。实验性交接诊断库：可以单独申请产品发行，不必因为正式实验 INCONCLUSIVE 而永久禁止发行，但必须满足独立的工程、安全和发行验收条件。因此，本轮审查的是：R5 是否已经满足后一条路线的发行条件，而不是重新裁决 live3 是否取得实验 PASS。我会分别核对费用、安全、报告、wheel、证据同步和公开发行边界，不把测试通过数量直接等同于发行安全。
+
+一、六项问题的最终裁决
+1. 费用：G3 分拆接受 — ACCEPTED WITH LIMITATIONS. 我维持 R4 的判断，不推翻 G3 分拆。OpenAI 64 笔 $1.1534336 计入 live3 lineage；DeepSeek 21 笔 $0.9289728 归属 live2；合计 85 笔 $2.0824064，分拆接受。理由成立：OpenAI 的模型、官方 API 和任务执行条件一致；DeepSeek 使用的是 live2 官方 API 路径，而 live3 使用 WorkBuddy 反代，冻结预注册明确拒绝继承该 DeepSeek 路径。R5 三组费用数字接受：可恢复费用下界 $12.1531821；条件情景上界 $14.7016561；依赖 A1/A2 的结构性上界 $22.8509746；G1 无时间窗假设参考口径下的总额 $26.3923396；探索性最佳点估计 ~$12.1545。注意：这些不是已证实的真实总费用区间。尤其 $8.5891717 仍依赖 A1/A2，不能称无条件严格上界。另外，R5 对 live2 自身 43 笔 DeepSeek 同价重跑的评估是有价值的：最佳估计约 $0.0007；条件性时间窗上界 $0.063661417；live2 自身未知首轮 86 笔，预留 $2.1266432。P1-R1-03 仍然 OPEN。真实费用及发票金额仍然 UNKNOWN。不过，在不宣称节省费用的诊断库发行路线下，这个研究成本缺口本身不必然阻止软件发行。依据：R5 canonical 费用核算。
+
+2. W11：不接受整体关闭 — OPEN — RELEASE BLOCKER. R5 的三项工程工作确实完成了：网络命名空间 内核隔离 ACCEPTED；文件访问限制 full tier mount cover PARTIAL；CPU/内存/进程数/文件描述符 实测限制生效 ACCEPTED WITH LIMITATIONS；进程树终止 killpg + netns sweep ACCEPTED WITH LIMITATIONS。但有一个决定性问题。非 root degraded tier 仍然执行不可信代码，却没有文件隔离。R5 的实际探针已经证明：非 root 用户的 unshare -U -r -m -n 失败；程序自动回退到 unshare -U -n；/etc/ssh 中的 world-readable canary 在 degraded tier 仍然可以读取；代码继续执行，网络虽然隔离，文件访问却没有隔离。这不是推测，而是 R5 自己测出的结果。此外，root full tier 也只遮盖指定目录：/home、/root、/etc/ssh、/etc/shadow、/etc/gshadow；/tmp 未覆盖，其他敏感路径也不保证不可访问。没有 seccomp、cgroups，资源限制主要是逐进程 RLIMIT，而不是完整的整组资源隔离。我的要求：当 filesystem.mode == none 时，不得执行模型提供的不可信补丁；除非另有等效文件隔离。对 full tier 增加更完整的宿主敏感文件访问边界。增加非 root 情况下读取 canary、用户凭据和其他敏感文件的负例测试，确保不隔离就拒绝执行。对进程树测试补充跨子 network namespace 的逃逸场景，验证 netns sweep 的实际覆盖边界。因此：P1-R2-03_NETWORK_ESCAPE: CLOSED；W11_NETWORK_ISOLATION: CLOSED；W11_FULL_EXECUTION_SAFETY: OPEN。我接受 R5 使用的准确术语：restricted execution environment with kernel network isolation，但不能把它等同于已经完成全部执行安全合同。依据：R5 W11 完整实测记录。
+
+3. P2-R4-01：三项指定修复接受，但发现新问题 — TARGETED FIXES ACCEPTED / NEW P2 OPEN. 三项修复逐项接受：strict_reading_note：263 条 harness-error 按 S0 计入分母作失败，S2a 才是排除后重算。release_decision.md：已经采用 R5 费用数字。核心负例：10/10，401 和 429 分别计数。18/18 验证器通过，全量测试 276 通过、1 跳过，均接受。冻结的 live3_run.json 旧 note 可以保留。它是历史冻结记录，不应该为了报告一致性而篡改原始实验记录。但是，我实际下载了 R5 的 report.json、report.html 和新 wheel，发现一个新的问题。P2-R5-01：当前报告的 executive summary 仍然有错误的费用组成。report.json 的 verdict.reason，以及 report.html 顶部摘要，仍然写着：first-attempt costs of re-attempted jobs 0.0226454。这不正确。$0.0226454 实际上是：0.0196632 + 0.0029822 = 0.0226454，前者才是重跑首轮费用，后者是 51 笔单次调用孤儿结算。R5 已经在报告的详细费用 limitation 中正确拆分，但顶部摘要仍然保留旧说法。我进一步检查了实际 wheel 内的 report.py：第 558 行仍然直接复制 verdict["reason"]；第 906 行将这个 reason 渲染到 HTML；新增的 18 项验证没有检查这个字段的费用组成。因此，当前 wheel 内的 report.html 也包含这一错误表述。这不是要求改写冻结实验记录，而是要求修复新生成的报告。修复方法：在报告构建器中提供修正后的 reason，或明确标记原始 frozen reason 为历史记录；增加验证器，禁止错误的费用组成重新进入报告。依据：R5 P2 修复记录、当前 report.json。
+
+4. 新 wheel：接受候选身份，不接受最终发行资格 — CANDIDATE ARTIFACT VERIFIED. 我实际从 Google Drive 下载了新 wheel，而不是只依据 R5 提供的数字。R5 新发行候选 124,292 B，SHA-256 6e1f579a63f7d2fbdb743b595b051e6e966b9c6b2f3e2e12200a36049923d1a7，SHA-256 独立匹配。实际解包：41 个文件。verifiers.py：与 R5 冻结 SHA 一致。report.py：与 R5 冻结 SHA 一致。打包的 report.html：与当前磁盘报告逐字节一致。新 wheel 与旧 wheel 分离，没有覆盖旧 wheel。离线验收情况：干净 venv 安装 PASS；Console entrypoint PASS；demo / demo-full PASS；verify PASS；README API hook PASS；7 contracts + 3 examples PASS；核心负例 10/10；示例配置 PASS；节省主张扫描 0 意外命中；Secrets 扫描 0 真命中；双供应商 live probe NOT RUN。因此，12 项离线检查通过是可信的。但 W14 原定第 13 步是已安装 wheel 的双供应商真实端到端验证。R5 没有执行。我的判断：可以称它为 R5 provisional release candidate。不能声称 W14 新候选 13/13 全部验收。不能直接批准公开发行。如果想免除新 wheel 的 live probe，需要证明其适配器模块与此前已通过 live probe 的版本逐字节一致，并提供能关联到此前实际探针的证据。R5 目前没有提供这条完整的替代证据链。所以 W14_STEP_13 仍然是发行验收待办。依据：R5 release acceptance、新 wheel。
+
+5. 证据同步：接受 — ACCEPTED. R5 的 112/112 MATCH 有完整核对表支持。我实际独立重新计算了以下文件的 SHA-256：新 wheel MATCH；report.json MATCH；report.html MATCH；report_validation.json MATCH；manifest.json MATCH；install_matrix.json MATCH；negative_cases.json MATCH。上述哈希均与 R5 索引一致。我没有重新下载全部 112 个文件逐字节复算，因此不会声称亲自完成了 112 项独立重算。但 R5 的全量 SHA 核对表、目录记录和我抽查的关键文件足以支持本轮审查。P1-R2-01：CLOSED。依据：R5 证据总清单、112/112 SHA 核对表。
+
+6. 发行主张：接受收缩路线 — CLAIM ACCEPTED. 我明确裁决：正式实验 INCONCLUSIVE，不自动禁止另行发行实验性交接诊断库。02_EXECUTION_PLAN.md W14 允许在成本改善不成立、但控制和可观测价值成立时，以实验性交接诊断库发布。但必须保留以下边界：不宣传省钱。不宣称 B5 普遍优于 B1。不把模板簇 +7.41pp 写成正式实验结论。不宣称 B2 live cache effect 已测得。不宣称 W09 原冻结供应商合同已满足。明确标注 observed holdout 和材料齐全子集 B5 低于 B1 约 3.01pp。live3 正式 verdict 始终为 INCONCLUSIVE。W09 路径 (b) 继续接受：OpenAI + DeepSeek 是实际选择的组合，但没有正式范围变更批准文件，Anthropic/Gemini 缺口仍然存在。这是一条合理的缩小产品范围路线，不是原合同全部完成。
+
+二、最终阻断清单：P1-R1-01 原始证据可取得性 CLOSED，不阻止发行；P1-R2-01 Drive 证据同步 CLOSED，不阻止；P1-R2-03 网络逃逸 CLOSED，不阻止；P1-R5-01 非 root degraded tier 无文件隔离 OPEN，阻止公开发行；P2-R5-01 report.json/HTML 顶部费用组成错误 OPEN，阻止公开发行；P1-R5-02 新 wheel 双供应商 live probe 未执行 OPEN，阻止（尚未完成 W14）；P1-R1-03 正式实验完整费用核算 OPEN，不单独阻止缩小后的诊断库发行，但正式实验不能 PASS；P1-R1-04 正式实验资格 INCONCLUSIVE，不自动阻止独立的实验性产品发行；W09 原冻结供应商合同缺口 PATH B ACCEPTED，仅允许明确缩小支持范围。没有确认新的 P0。
+
+三、最终状态记录：REVIEW_ROUND: R5/5；LAST_REVIEW_ROUND: TRUE；G3_SPLIT: ACCEPTED；G3_OPENAI_64: LIVE3_LINEAGE；G3_DEEPSEEK_21: LIVE2；LIVE3_RECOVERABLE_LOWER_BOUND: $12.1531821；LIVE3_CONDITIONAL_SCENARIO_UPPER: $14.7016561；LIVE3_STRUCTURAL_UPPER: $22.8509746；LIVE3_ASSUMPTION_FREE_REFERENCE: $26.3923396；P1-R2-01: CLOSED；P1-R2-03_NETWORK_ESCAPE: CLOSED；W11_FULL_EXECUTION_SAFETY: OPEN；P2-R4-01_TARGETED_FIXES: ACCEPTED；P2-R5-01_REPORT_REASON: OPEN；R5_WHEEL_SHA256: VERIFIED；R5_WHEEL_SIZE: 124292；OFFLINE_ACCEPTANCE: 12/12；LIVE_PROBE: NOT_RUN；NEGATIVE_CASES: 10/10；SECRETS_SCAN: 0_REAL_HITS；DRIVE_EVIDENCE: 112/112 MATCH (DOCUMENTED)；W12_FORMAL_VERDICT: INCONCLUSIVE；W09_SCOPE: PATH_B；EXPLORATORY_DIAGNOSTIC_CLAIM: ACCEPTED；PUBLIC_RELEASE: NOT_APPROVED；P0_CONFIRMED: 0。
+
+四、最后裁决：R5 是五轮中工程完成度最高的一轮。费用分拆正确，证据同步可信，报告的三项指定修复基本完成，新 wheel 也确实存在并通过了 12 项离线验收。但我不能忽略两个实质问题：非 root 环境下，系统明知没有文件隔离，仍然运行不可信补丁代码。这没有满足 R4 已明确提出的文件访问安全要求。新 wheel 内的 HTML 报告仍然把单次孤儿调用错误归类为重跑首轮费用。此外，双供应商 live probe 尚未完成，W14 不能宣布全部验收通过。最终决定：不批准 GitHub 公开发行。这不意味着 RelayPatch 项目失败，也不意味着正式实验永远不能形成 PASS。它意味着本轮提交的 R5 版本还没有达到可以公开发布的工程与证据标准。本对话的五轮终审到此结束。
+
+FINAL_VERDICT: FAIL

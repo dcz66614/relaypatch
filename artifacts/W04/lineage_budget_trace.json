@@ -1,0 +1,65 @@
+{
+  "schema_version": "relaypatch.handoff/0.1",
+  "generated_by": "artifacts/W04/make_lineage_trace.py",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "model_calls_performed": 0,
+  "note": "All counts are measured from this run. No token or cost conversion is derived from them.",
+  "steps": [
+    {
+      "name": "hundred_identical_acks",
+      "distinct_event_digests": 1,
+      "events_for_handoff": 3,
+      "task_budget_used": 0
+    },
+    {
+      "name": "root_budget_shared_across_subtasks",
+      "root_used_after_two_readys": 2,
+      "third_ready_outcome": "root execution intent budget exceeded; no new execution ticket",
+      "task_c_budget_used_after_refusal": 0,
+      "task_c_state_after_refusal": "ACCEPTED"
+    },
+    {
+      "name": "root_repair_budget",
+      "first_repair_repairs_used": 1,
+      "second_repair_outcome": "root repair budget exceeded"
+    },
+    {
+      "name": "no_progress_blocking",
+      "attempt_outcomes": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "streaks": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "block_records": 1,
+      "independent_root_blocked": false
+    },
+    {
+      "name": "idempotency_key",
+      "same_payload_same_result": true,
+      "work_runs": 1,
+      "different_payload_outcome": "idempotency key reused with a different payload"
+    },
+    {
+      "name": "restart_persistence",
+      "root_used_before_restart": 2,
+      "root_used_after_restart": 2,
+      "audit_root_budgets": 2,
+      "audit_events": 9
+    }
+  ],
+  "control_counts": {
+    "root_budgets": 2,
+    "handoff_roots": 3,
+    "idempotency": 1,
+    "no_progress": 2,
+    "blocks": 1
+  }
+}

@@ -1,0 +1,210 @@
+test_r12_caller_pid_absent_refuses_preexec (test_recovery.ExecutionSafetyTests.test_r12_caller_pid_absent_refuses_preexec) ... FAIL
+test_r12_caller_pid_correct_allows_preexec (test_recovery.ExecutionSafetyTests.test_r12_caller_pid_correct_allows_preexec) ... ok
+test_r12_caller_pid_fault_refuses_run (test_recovery.ExecutionSafetyTests.test_r12_caller_pid_fault_refuses_run) ... FAIL
+test_r12_caller_pid_wrong_refuses_preexec (test_recovery.ExecutionSafetyTests.test_r12_caller_pid_wrong_refuses_preexec) ... FAIL
+test_r12_concurrent_runs_never_publish_caller_pid_env (test_recovery.ExecutionSafetyTests.test_r12_concurrent_runs_never_publish_caller_pid_env) ... FAIL
+test_r12_expired_lease_live_while_tree_alive (test_recovery.ExecutionSafetyTests.test_r12_expired_lease_live_while_tree_alive) ... FAIL
+test_r12_expired_lease_not_reused_when_proc_scan_fails (test_recovery.ExecutionSafetyTests.test_r12_expired_lease_not_reused_when_proc_scan_fails) ... FAIL
+test_r12_kill_asap_loop_no_orphans (test_recovery.ExecutionSafetyTests.test_r12_kill_asap_loop_no_orphans) ... ok
+test_r12_kill_caller_before_bootstrap_fork (test_recovery.ExecutionSafetyTests.test_r12_kill_caller_before_bootstrap_fork) ... /usr/lib/python3.12/unittest/case.py:589: ResourceWarning: unclosed file <_io.TextIOWrapper name=3 encoding='utf-8'>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/usr/lib/python3.12/unittest/case.py:589: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='utf-8'>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_r12_kill_caller_before_launcher_pdeathsig (test_recovery.ExecutionSafetyTests.test_r12_kill_caller_before_launcher_pdeathsig) ... FAIL
+test_r12_kill_caller_before_launcher_pdeathsig_without_pdeathsig_leaves_orphan (test_recovery.ExecutionSafetyTests.test_r12_kill_caller_before_launcher_pdeathsig_without_pdeathsig_leaves_orphan) ... FAIL
+test_r12_kill_caller_during_unshare_creation (test_recovery.ExecutionSafetyTests.test_r12_kill_caller_during_unshare_creation) ... FAIL
+test_r12_kill_caller_during_unshare_creation_without_pdeathsig_leaves_orphan (test_recovery.ExecutionSafetyTests.test_r12_kill_caller_during_unshare_creation_without_pdeathsig_leaves_orphan) ... FAIL
+test_r12_launcher_timeout_bounds_orphan (test_recovery.ExecutionSafetyTests.test_r12_launcher_timeout_bounds_orphan) ... FAIL
+test_r12_lease_binds_sandbox_tree_namespaces (test_recovery.ExecutionSafetyTests.test_r12_lease_binds_sandbox_tree_namespaces) ... FAIL
+test_r12_lease_live_when_bootstrap_dead_but_tree_alive (test_recovery.ExecutionSafetyTests.test_r12_lease_live_when_bootstrap_dead_but_tree_alive) ... FAIL
+test_r12_lease_live_when_proc_scan_fails (test_recovery.ExecutionSafetyTests.test_r12_lease_live_when_proc_scan_fails) ... FAIL
+test_r12_pipe_creation_failure_refuses_bootstrap (test_recovery.ExecutionSafetyTests.test_r12_pipe_creation_failure_refuses_bootstrap) ... FAIL
+test_r12_pipe_creation_failure_refuses_run (test_recovery.ExecutionSafetyTests.test_r12_pipe_creation_failure_refuses_run) ... FAIL
+test_r12_pipe_invalid_fd_refuses_launcher (test_recovery.ExecutionSafetyTests.test_r12_pipe_invalid_fd_refuses_launcher) ... FAIL
+test_r12_pipe_invalid_fd_refuses_run (test_recovery.ExecutionSafetyTests.test_r12_pipe_invalid_fd_refuses_run) ... FAIL
+test_r12_pipe_missing_refuses_launcher (test_recovery.ExecutionSafetyTests.test_r12_pipe_missing_refuses_launcher) ... FAIL
+test_r12_pipe_read_error_refuses_launcher (test_recovery.ExecutionSafetyTests.test_r12_pipe_read_error_refuses_launcher) ... FAIL
+test_r12_pipe_read_error_refuses_run (test_recovery.ExecutionSafetyTests.test_r12_pipe_read_error_refuses_run) ... FAIL
+test_r12_pipe_valid_pipe_runs (test_recovery.ExecutionSafetyTests.test_r12_pipe_valid_pipe_runs) ... ok
+
+======================================================================
+FAIL: test_r12_caller_pid_absent_refuses_preexec (test_recovery.ExecutionSafetyTests.test_r12_caller_pid_absent_refuses_preexec)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 4428, in test_r12_caller_pid_absent_refuses_preexec
+    self.assertEqual(code, 127,
+AssertionError: 0 != 127 : preexec exited 0, stderr ''
+
+======================================================================
+FAIL: test_r12_caller_pid_fault_refuses_run (test_recovery.ExecutionSafetyTests.test_r12_caller_pid_fault_refuses_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 4458, in test_r12_caller_pid_fault_refuses_run
+    with self.assertRaises(RelayError) as ctx:
+AssertionError: RelayError not raised
+
+======================================================================
+FAIL: test_r12_caller_pid_wrong_refuses_preexec (test_recovery.ExecutionSafetyTests.test_r12_caller_pid_wrong_refuses_preexec)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 4438, in test_r12_caller_pid_wrong_refuses_preexec
+    self.assertEqual(code, 127,
+AssertionError: 0 != 127 : preexec exited 0, stderr ''
+
+======================================================================
+FAIL: test_r12_concurrent_runs_never_publish_caller_pid_env (test_recovery.ExecutionSafetyTests.test_r12_concurrent_runs_never_publish_caller_pid_env)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 4507, in test_r12_concurrent_runs_never_publish_caller_pid_env
+    self.assertEqual(errors, [], "concurrent runs failed: %r"
+AssertionError: Lists differ: [(5, {'exit_code': 137, 'stdout': '', 'std[2482 chars] 0})] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+(5, {'exit_code': 137, 'stdout': '', 'stderr': '', 'timed_out': False, 'network': 'blocked_for_python', 'network_note': 'kernel network isolation (user+net namespace via unshare: no interfaces, loopback down) plus Python-level socket blocking (defense in depth)', 'output_truncated': False, 'sandbox_tier': 'full', 'sandbox_outer_uid': 60003, 'sandbox_outer_gid': 60003, 'filesystem': {'mode': 'mount_cover', 'covered': ['/etc/cron.d', '/etc/crontab', '/etc/environment', '/etc/group-', '/etc/gshadow', '/etc/gshadow-', '/etc/passwd-', '/etc/shadow', '/etc/shadow-', '/etc/ssh', '/etc/ssl/private', '/etc/sudoers', '/etc/sudoers.d', '/home', '/media', '/mnt', '/opt', '/root', '/srv', '/var']}, 'resource_limits': {'cpu_seconds': 120, 'address_space_bytes': 2147483648, 'max_processes': 256, 'max_open_files': 256}, 'stragglers_killed': 0})
+
+Diff is 4988 characters long. Set self.maxDiff to None to see it. : concurrent runs failed: [(5, {'exit_code': 137, 'stdout': '', 'stderr': '', 'timed_out': False, 'network': 'blocked_for_python', 'network_note': 'kernel network isolation (user+net namespace via unshare: no interfaces, loopback down) plus Python-level socket blocking (defense in depth)', 'output_truncated': False, 'sandbox_tier': 'full', 'sandbox_outer_uid': 60003, 'sandbox_outer_gid': 60003, 'filesystem': {'mode': 'mount_cover', 'covered': ['/etc/cron.d', '/etc/crontab', '/etc/environment', '/etc/group-', '/etc/gshadow', '/etc/gshadow-', '/etc/passwd-', '/etc/shadow', '/etc/shadow-', '/etc/ssh', '/etc/ssl/private', '/etc/sudoers', '/etc/sudoers.d', '/home', '/media', '/mnt', '/opt', '/root', '/srv', '/var']}, 'resource_limits': {'cpu_seconds': 120, 'address_space_bytes': 2147483648, 'max_processes': 256, 'max_open_files': 256}, 'stragglers_killed': 0}), (6, {'exit_code': 137, 'stdout': '6\n', 'stderr': '', 'timed_out': False, 'network': 'blocked_for_python', 'network_note': 'kernel network isolation (user+net namespace via unshare: no interfaces, loopback down) plus Python-level socket blocking (defense in depth)', 'output_truncated': False, 'sandbox_tier': 'full', 'sandbox_outer_uid': 60002, 'sandbox_outer_gid': 60001, 'filesystem': {'mode': 'mount_cover', 'covered': ['/etc/cron.d', '/etc/crontab', '/etc/environment', '/etc/group-', '/etc/gshadow', '/etc/gshadow-', '/etc/passwd-', '/etc/shadow', '/etc/shadow-', '/etc/ssh', '/etc/ssl/private', '/etc/sudoers', '/etc/sudoers.d', '/home', '/media', '/mnt', '/opt', '/root', '/srv', '/var']}, 'resource_limits': {'cpu_seconds': 120, 'address_space_bytes': 2147483648, 'max_processes': 256, 'max_open_files': 256}, 'stragglers_killed': 2}), (3, {'exit_code': 137, 'stdout': '', 'stderr': '', 'timed_out': False, 'network': 'blocked_for_python', 'network_note': 'kernel network isolation (user+net namespace via unshare: no interfaces, loopback down) plus Python-level socket blocking (defense in depth)', 'output_truncated': False, 'sandbox_tier': 'full', 'sandbox_outer_uid': 60000, 'sandbox_outer_gid': 60002, 'filesystem': {'mode': 'mount_cover', 'covered': ['/etc/cron.d', '/etc/crontab', '/etc/environment', '/etc/group-', '/etc/gshadow', '/etc/gshadow-', '/etc/passwd-', '/etc/shadow', '/etc/shadow-', '/etc/ssh', '/etc/ssl/private', '/etc/sudoers', '/etc/sudoers.d', '/home', '/media', '/mnt', '/opt', '/root', '/srv', '/var']}, 'resource_limits': {'cpu_seconds': 120, 'address_space_bytes': 2147483648, 'max_processes': 256, 'max_open_files': 256}, 'stragglers_killed': 0})]
+
+======================================================================
+FAIL: test_r12_expired_lease_live_while_tree_alive (test_recovery.ExecutionSafetyTests.test_r12_expired_lease_live_while_tree_alive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 4734, in test_r12_expired_lease_live_while_tree_alive
+    self.assertFalse(
+AssertionError: True is not false : expired lease went stale while the tree lives
+
+======================================================================
+FAIL: test_r12_expired_lease_not_reused_when_proc_scan_fails (test_recovery.ExecutionSafetyTests.test_r12_expired_lease_not_reused_when_proc_scan_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 4842, in test_r12_expired_lease_not_reused_when_proc_scan_fails
+    self.assertNotEqual(
+AssertionError: 60000 == 60000 : second acquire reused a live tree's identity on a failed /proc scan
+
+======================================================================
+FAIL: test_r12_kill_caller_before_launcher_pdeathsig (test_recovery.ExecutionSafetyTests.test_r12_kill_caller_before_launcher_pdeathsig)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 5100, in test_r12_kill_caller_before_launcher_pdeathsig
+    self.assertTrue(
+AssertionError: False is not true : launcher never reached the pause
+
+======================================================================
+FAIL: test_r12_kill_caller_before_launcher_pdeathsig_without_pdeathsig_leaves_orphan (test_recovery.ExecutionSafetyTests.test_r12_kill_caller_before_launcher_pdeathsig_without_pdeathsig_leaves_orphan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 5165, in test_r12_kill_caller_before_launcher_pdeathsig_without_pdeathsig_leaves_orphan
+    self.assertTrue(
+AssertionError: False is not true : launcher never reached the pause
+
+======================================================================
+FAIL: test_r12_kill_caller_during_unshare_creation (test_recovery.ExecutionSafetyTests.test_r12_kill_caller_during_unshare_creation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 4981, in test_r12_kill_caller_during_unshare_creation
+    self.assertTrue(
+AssertionError: False is not true : bootstrap never reached the unshare pause
+
+======================================================================
+FAIL: test_r12_kill_caller_during_unshare_creation_without_pdeathsig_leaves_orphan (test_recovery.ExecutionSafetyTests.test_r12_kill_caller_during_unshare_creation_without_pdeathsig_leaves_orphan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 5041, in test_r12_kill_caller_during_unshare_creation_without_pdeathsig_leaves_orphan
+    self.assertTrue(
+AssertionError: False is not true : bootstrap never reached the unshare pause
+
+======================================================================
+FAIL: test_r12_launcher_timeout_bounds_orphan (test_recovery.ExecutionSafetyTests.test_r12_launcher_timeout_bounds_orphan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 4886, in test_r12_launcher_timeout_bounds_orphan
+    self.assertTrue(
+AssertionError: False is not true : orphan command still runs as uid 60000 [20465] after caller death (launcher timeout did not bound it)
+
+======================================================================
+FAIL: test_r12_lease_binds_sandbox_tree_namespaces (test_recovery.ExecutionSafetyTests.test_r12_lease_binds_sandbox_tree_namespaces)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 4545, in test_r12_lease_binds_sandbox_tree_namespaces
+    self.assertTrue(
+AssertionError: False is not true : lease never bound a pidns: None
+
+======================================================================
+FAIL: test_r12_lease_live_when_bootstrap_dead_but_tree_alive (test_recovery.ExecutionSafetyTests.test_r12_lease_live_when_bootstrap_dead_but_tree_alive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 4615, in test_r12_lease_live_when_bootstrap_dead_but_tree_alive
+    self.assertFalse(
+AssertionError: True is not false : lease went stale while the sandbox tree lives
+
+======================================================================
+FAIL: test_r12_lease_live_when_proc_scan_fails (test_recovery.ExecutionSafetyTests.test_r12_lease_live_when_proc_scan_fails)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 4686, in test_r12_lease_live_when_proc_scan_fails
+    self.assertFalse(
+AssertionError: True is not false : lease went stale on a failed /proc scan
+
+======================================================================
+FAIL: test_r12_pipe_creation_failure_refuses_bootstrap (test_recovery.ExecutionSafetyTests.test_r12_pipe_creation_failure_refuses_bootstrap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 4286, in test_r12_pipe_creation_failure_refuses_bootstrap
+    self.assertEqual(proc.returncode, 125,
+AssertionError: 0 != 125 : 
+
+======================================================================
+FAIL: test_r12_pipe_creation_failure_refuses_run (test_recovery.ExecutionSafetyTests.test_r12_pipe_creation_failure_refuses_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 4265, in test_r12_pipe_creation_failure_refuses_run
+    with self.assertRaises(RelayError) as ctx:
+AssertionError: RelayError not raised
+
+======================================================================
+FAIL: test_r12_pipe_invalid_fd_refuses_launcher (test_recovery.ExecutionSafetyTests.test_r12_pipe_invalid_fd_refuses_launcher)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 4322, in test_r12_pipe_invalid_fd_refuses_launcher
+    self.assertEqual(proc.returncode, 125,
+AssertionError: 0 != 125 : 
+
+======================================================================
+FAIL: test_r12_pipe_invalid_fd_refuses_run (test_recovery.ExecutionSafetyTests.test_r12_pipe_invalid_fd_refuses_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 4302, in test_r12_pipe_invalid_fd_refuses_run
+    with self.assertRaises(RelayError) as ctx:
+AssertionError: RelayError not raised
+
+======================================================================
+FAIL: test_r12_pipe_missing_refuses_launcher (test_recovery.ExecutionSafetyTests.test_r12_pipe_missing_refuses_launcher)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 4408, in test_r12_pipe_missing_refuses_launcher
+    self.assertEqual(proc.returncode, 125,
+AssertionError: 0 != 125 : 
+
+======================================================================
+FAIL: test_r12_pipe_read_error_refuses_launcher (test_recovery.ExecutionSafetyTests.test_r12_pipe_read_error_refuses_launcher)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 4360, in test_r12_pipe_read_error_refuses_launcher
+    self.assertEqual(proc.returncode, 125,
+AssertionError: 0 != 125 : 
+
+======================================================================
+FAIL: test_r12_pipe_read_error_refuses_run (test_recovery.ExecutionSafetyTests.test_r12_pipe_read_error_refuses_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 4337, in test_r12_pipe_read_error_refuses_run
+    with self.assertRaises(RelayError) as ctx:
+AssertionError: RelayError not raised
+
+----------------------------------------------------------------------
+Ran 25 tests in 295.044s
+
+FAILED (failures=21)

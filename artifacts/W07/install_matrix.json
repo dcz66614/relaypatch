@@ -1,0 +1,116 @@
+{
+  "schema_version": "relaypatch.handoff/0.1",
+  "generated_by": "artifacts/W07/make_install_matrix.py",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "model_calls_performed": 0,
+  "note": "Windows entries are NOT_RUN, not guessed as compatible.",
+  "linux": {
+    "wheel_build": {
+      "command": "/usr/bin/python3 -m pip wheel . --no-deps --no-build-isolation -w dist",
+      "exit_code": 0,
+      "parsed_status": null,
+      "stdout_tail": "Processing /home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: relaypatch\n  Building wheel for relaypatch (pyproject.toml): started\n  Building wheel for relaypatch (pyproject.toml): finished with status 'done'\n  Created wheel for relaypatch: filename=relaypatch-0.0.1-py3-none-any.whl size=62563 sha256=fc596fac4c76b0a39b1132a931742e70366804227bb54884bc8fb7e04bc26442\n  Stored in directory: /tmp/pip-ephem-wheel-cache-akfvxeu3/wheels/f3/1d/03/48ec7ef3dc944eb6ac40dd5f15298d1557a008fa8f35afdc27\nSuccessfully built relaypatch\n",
+      "stderr_tail": ""
+    },
+    "wheel": [
+      {
+        "name": "relaypatch-0.0.1-py3-none-any.whl",
+        "size_bytes": 62563
+      }
+    ],
+    "venv_create": {
+      "command": "/usr/bin/python3 -m venv /tmp/relaypatch-install-lfu7lqto/venv",
+      "exit_code": 0,
+      "parsed_status": null,
+      "stdout_tail": "",
+      "stderr_tail": ""
+    },
+    "wheel_install": {
+      "command": "/tmp/relaypatch-install-lfu7lqto/venv/bin/python -m pip install --no-index /home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/dist/relaypatch-0.0.1-py3-none-any.whl",
+      "exit_code": 0,
+      "parsed_status": null,
+      "stdout_tail": "Processing ./relaypatch/dist/relaypatch-0.0.1-py3-none-any.whl\nInstalling collected packages: relaypatch\nSuccessfully installed relaypatch-0.0.1\n",
+      "stderr_tail": ""
+    },
+    "commands": {
+      "help": {
+        "command": "/tmp/relaypatch-install-lfu7lqto/venv/bin/relaypatch --help",
+        "exit_code": 0,
+        "parsed_status": null,
+        "stdout_tail": "usage: relaypatch [-h] {demo,demo-full,verify} ...\n\nOffline verified handoff mechanisms; no model calls.\n\npositional arguments:\n  {demo,demo-full,verify}\n    demo                run the local exact-field handoff demo\n    demo-full           run the full offline handoff: submit, deliver,\n                        duplicate ACKs, delta conflict, session restart,\n                        repair, acceptance\n    verify              verify a database, or run the bundled mechanism check\n\noptions:\n  -h, --help            show this help message and exit\n",
+        "stderr_tail": ""
+      },
+      "demo": {
+        "command": "/tmp/relaypatch-install-lfu7lqto/venv/bin/relaypatch demo",
+        "exit_code": 0,
+        "parsed_status": null,
+        "stdout_tail": "3,\n      \"digest\": \"sha256:57073c973081180ee7bd158248b1ebc10fe829f118a92cce5d636eb204cd6e41\"\n    },\n    {\n      \"data\": {\n        \"receipt_digest\": \"sha256:c2b55008dd509b1dd36d1bbfc2098992cc1626a1c596f9ab945d113c6b2510c6\",\n        \"ticket\": \"sha256:8aaf0ba4f4b1df50b8169b28c5b12a3c31528be093f77844be4afbe5c9bc0760\"\n      },\n      \"kind\": \"task_ready\",\n      \"previous\": \"sha256:57073c973081180ee7bd158248b1ebc10fe829f118a92cce5d636eb204cd6e41\",\n      \"sequence\": 4,\n      \"digest\": \"sha256:2a74190456cf58bd151d00e4181fe72206d0713710950572c9c8f4bd1cc2bbce\"\n    },\n    {\n      \"data\": {\n        \"handoff_id\": \"handoff-1\",\n        \"passed\": true,\n        \"request_id\": \"request-1\",\n        \"result_digest\": \"sha256:8e05eeb82eb9bfe231aee7414957f29fcb2864e90128e6d1fc7891c0254965db\",\n        \"scope\": \"exact selected JSON fields; not general semantic correctness\",\n        \"state\": \"COMPLETED\",\n        \"ticket\": \"sha256:8aaf0ba4f4b1df50b8169b28c5b12a3c31528be093f77844be4afbe5c9bc0760\",\n        \"validator\": \"exact_projection/v1\"\n      },\n      \"kind\": \"complete\",\n      \"previous\": \"sha256:2a74190456cf58bd151d00e4181fe72206d0713710950572c9c8f4bd1cc2bbce\",\n      \"sequence\": 5,\n      \"digest\": \"sha256:98e2f03200e0e42e5c28e941cb774b978cc4dc48f29486ae13a8821e53d09dc6\"\n    }\n  ],\n  \"measurement_note\": \"Bytes are canonical JSON representation sizes, not an on-wire network capture. This run measures local control/data mechanisms only; it does not establish LLM quality, token savings or GPU speedup.\"\n}\n",
+        "stderr_tail": ""
+      },
+      "verify": {
+        "command": "/tmp/relaypatch-install-lfu7lqto/venv/bin/relaypatch verify",
+        "exit_code": 0,
+        "parsed_status": "PASS",
+        "stdout_tail": "{\n  \"status\": \"PASS\",\n  \"scope\": \"offline demo invariants\",\n  \"audit\": {\n    \"artifacts\": 3,\n    \"states\": 1,\n    \"receipts\": 2,\n    \"handoffs\": 2,\n    \"events\": 9,\n    \"task_budgets\": 1,\n    \"root_budgets\": 0\n  }\n}\n",
+        "stderr_tail": ""
+      },
+      "demo_full": {
+        "command": "/tmp/relaypatch-install-lfu7lqto/venv/bin/relaypatch demo-full --db /tmp/relaypatch-install-lfu7lqto/full.sqlite3",
+        "exit_code": 0,
+        "parsed_status": "OFFLINE_VERIFIED",
+        "stdout_tail": "\n        \"entry_id\": \"unmeasured-sender_model\",\n        \"unit\": \"USD\",\n        \"value\": null\n      },\n      {\n        \"basis\": \"local_measured\",\n        \"component\": \"materialized_payload\",\n        \"entry_id\": \"wire-selection\",\n        \"unit\": \"bytes\",\n        \"value\": \"41\"\n      }\n    ],\n    \"by_unit\": {\n      \"USD\": {\n        \"estimate_known_subtotal\": null,\n        \"local_measured_known_subtotal\": null,\n        \"provider_actual_known_subtotal\": null,\n        \"unmeasured_components\": [\n          \"cache_reads\",\n          \"cache_writes\",\n          \"gpu\",\n          \"judge\",\n          \"network\",\n          \"receiver_model\",\n          \"repair_fallback\",\n          \"retrieval\",\n          \"sender_model\"\n        ],\n        \"complete_total\": null\n      },\n      \"bytes\": {\n        \"estimate_known_subtotal\": null,\n        \"local_measured_known_subtotal\": \"41\",\n        \"provider_actual_known_subtotal\": null,\n        \"unmeasured_components\": [],\n        \"complete_total\": null\n      },\n      \"seconds\": {\n        \"estimate_known_subtotal\": null,\n        \"local_measured_known_subtotal\": \"0.04399899\",\n        \"provider_actual_known_subtotal\": null,\n        \"unmeasured_components\": [],\n        \"complete_total\": null\n      }\n    },\n    \"note\": \"known subtotals are not a complete invoice; estimates and local measurements stay separate\"\n  },\n  \"audit\": {\n    \"artifacts\": 3,\n    \"states\": 1,\n    \"receipts\": 3,\n    \"handoffs\": 3,\n    \"events\": 15,\n    \"task_budgets\": 1,\n    \"root_budgets\": 0\n  }\n}\n",
+        "stderr_tail": ""
+      },
+      "verify_db": {
+        "command": "/tmp/relaypatch-install-lfu7lqto/venv/bin/relaypatch verify --db /tmp/relaypatch-install-lfu7lqto/full.sqlite3",
+        "exit_code": 0,
+        "parsed_status": "PASS",
+        "stdout_tail": "{\n  \"status\": \"PASS\",\n  \"scope\": \"local artifacts, state pointers, envelope/event hashes and cost records\",\n  \"audit\": {\n    \"artifacts\": 3,\n    \"states\": 1,\n    \"receipts\": 3,\n    \"handoffs\": 3,\n    \"events\": 15,\n    \"task_budgets\": 1,\n    \"root_budgets\": 0\n  }\n}\n",
+        "stderr_tail": ""
+      },
+      "module_demo_full": {
+        "command": "/tmp/relaypatch-install-lfu7lqto/venv/bin/python -m relaypatch demo-full",
+        "exit_code": 0,
+        "parsed_status": "OFFLINE_VERIFIED",
+        "stdout_tail": "\n        \"entry_id\": \"unmeasured-sender_model\",\n        \"unit\": \"USD\",\n        \"value\": null\n      },\n      {\n        \"basis\": \"local_measured\",\n        \"component\": \"materialized_payload\",\n        \"entry_id\": \"wire-selection\",\n        \"unit\": \"bytes\",\n        \"value\": \"41\"\n      }\n    ],\n    \"by_unit\": {\n      \"USD\": {\n        \"estimate_known_subtotal\": null,\n        \"local_measured_known_subtotal\": null,\n        \"provider_actual_known_subtotal\": null,\n        \"unmeasured_components\": [\n          \"cache_reads\",\n          \"cache_writes\",\n          \"gpu\",\n          \"judge\",\n          \"network\",\n          \"receiver_model\",\n          \"repair_fallback\",\n          \"retrieval\",\n          \"sender_model\"\n        ],\n        \"complete_total\": null\n      },\n      \"bytes\": {\n        \"estimate_known_subtotal\": null,\n        \"local_measured_known_subtotal\": \"41\",\n        \"provider_actual_known_subtotal\": null,\n        \"unmeasured_components\": [],\n        \"complete_total\": null\n      },\n      \"seconds\": {\n        \"estimate_known_subtotal\": null,\n        \"local_measured_known_subtotal\": \"0.05601338\",\n        \"provider_actual_known_subtotal\": null,\n        \"unmeasured_components\": [],\n        \"complete_total\": null\n      }\n    },\n    \"note\": \"known subtotals are not a complete invoice; estimates and local measurements stay separate\"\n  },\n  \"audit\": {\n    \"artifacts\": 3,\n    \"states\": 1,\n    \"receipts\": 3,\n    \"handoffs\": 3,\n    \"events\": 15,\n    \"task_budgets\": 1,\n    \"root_budgets\": 0\n  }\n}\n",
+        "stderr_tail": ""
+      }
+    },
+    "packaged_data": {
+      "contracts": [
+        "artifact_ref.json",
+        "capability.json",
+        "delta.json",
+        "envelope.json",
+        "receipt.json",
+        "task_contract.json",
+        "test_vectors.json"
+      ],
+      "examples": [
+        "full_offline_demo.json",
+        "offline_demo.json"
+      ],
+      "location": "/tmp/relaypatch-install-lfu7lqto/venv/share/relaypatch"
+    },
+    "package_import": {
+      "command": "/tmp/relaypatch-install-lfu7lqto/venv/bin/python -c import relaypatch; print(relaypatch.__file__)",
+      "exit_code": 0,
+      "parsed_status": null,
+      "stdout_tail": "/tmp/relaypatch-install-lfu7lqto/venv/lib/python3.12/site-packages/relaypatch/__init__.py\n",
+      "stderr_tail": ""
+    }
+  },
+  "windows": {
+    "status": "NOT_RUN",
+    "reason": "No Windows machine is available in this environment.",
+    "commands_would_be": [
+      "py -m venv %TEMP%\\relaypatch-venv",
+      "%TEMP%\\relaypatch-venv\\Scripts\\pip install --no-index dist\\relaypatch-*.whl",
+      "%TEMP%\\relaypatch-venv\\Scripts\\relaypatch --help",
+      "%TEMP%\\relaypatch-venv\\Scripts\\relaypatch demo",
+      "%TEMP%\\relaypatch-venv\\Scripts\\relaypatch verify",
+      "%TEMP%\\relaypatch-venv\\Scripts\\relaypatch demo-full"
+    ]
+  }
+}

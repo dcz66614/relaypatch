@@ -1,0 +1,33 @@
+/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py:3419: ResourceWarning: unclosed file <_io.TextIOWrapper name=3 encoding='utf-8'>
+  lease_dir, driver_dir) = self._caller_death_scenario("9")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py:3419: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='utf-8'>
+  lease_dir, driver_dir) = self._caller_death_scenario("9")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+F/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py:3457: ResourceWarning: unclosed file <_io.TextIOWrapper name=3 encoding='utf-8'>
+  lease_dir, driver_dir) = self._caller_death_scenario("none")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py:3457: ResourceWarning: unclosed file <_io.TextIOWrapper name=5 encoding='utf-8'>
+  lease_dir, driver_dir) = self._caller_death_scenario("none")
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+F
+======================================================================
+FAIL: test_caller_death_kills_sandbox_tree_and_frees_lease (tests.test_recovery.ExecutionSafetyTests.test_caller_death_kills_sandbox_tree_and_frees_lease)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 3421, in test_caller_death_kills_sandbox_tree_and_frees_lease
+    self.assertTrue(
+AssertionError: False is not true : sandbox bootstrap 19763 still alive after caller death
+
+======================================================================
+FAIL: test_caller_death_without_pdeathsig_leaves_orphan (tests.test_recovery.ExecutionSafetyTests.test_caller_death_without_pdeathsig_leaves_orphan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch/tests/test_recovery.py", line 3467, in test_caller_death_without_pdeathsig_leaves_orphan
+    self.assertFalse(verifiers_module._lease_is_stale(
+AssertionError: True is not false : lease went stale while the orphan sandbox lives
+
+----------------------------------------------------------------------
+Ran 2 tests in 17.843s
+
+FAILED (failures=2)

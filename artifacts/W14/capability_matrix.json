@@ -1,0 +1,192 @@
+{
+ "schema_version": "relaypatch.handoff/0.1",
+ "generated_by": "artifacts/W14/make_capability_matrix.py",
+ "checked_on": "2026-11-28",
+ "python": "3.12.3",
+ "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+ "model_calls_performed": 0,
+ "note": "Declared capabilities come from each provider's official docs (source URL per provider). The probed column is filled only for openai and deepseek, from the release-candidate live probe (see probe_evidence) and the prior W09 and live3 evidence (see prior_probe_evidence); anthropic and gemini stay empty — no live adapter exists for them and nothing is claimed as measured. Tools and session are unprobed for every provider. Native flags are false until proven. The release-candidate probe spent $0.0001198 (list-price estimate, invoice unknown) over 2 live calls + 2 authentication-failure probes.",
+ "providers": [
+  {
+   "provider": "anthropic",
+   "sdk": "anthropic",
+   "sdk_version": "2.12.0",
+   "checked_on": "2026-11-28",
+   "source": "https://pypi.org/project/anthropic/",
+   "declared": {
+    "text": true,
+    "tools": true,
+    "usage": true,
+    "timeout": null,
+    "model_id": true,
+    "session": null
+   },
+   "probed": {
+    "text": null,
+    "tools": null,
+    "usage": null,
+    "timeout": null,
+    "model_id": null,
+    "session": null
+   },
+   "native": {
+    "accepts_token_ids": false,
+    "accepts_embeddings": false,
+    "imports_kv": false
+   },
+   "probe_evidence": null
+  },
+  {
+   "provider": "deepseek",
+   "sdk": "openai",
+   "sdk_version": "3.57.0",
+   "checked_on": "2026-11-28",
+   "source": "https://api-docs.deepseek.com/api/create-chat-completion",
+   "declared": {
+    "text": true,
+    "tools": true,
+    "usage": true,
+    "timeout": true,
+    "model_id": true,
+    "session": null
+   },
+   "probed": {
+    "text": true,
+    "tools": null,
+    "usage": true,
+    "timeout": true,
+    "model_id": true,
+    "session": null
+   },
+   "native": {
+    "accepts_token_ids": false,
+    "accepts_embeddings": false,
+    "imports_kv": false
+   },
+   "probe_evidence": "sha256:cb32ed5fa68329f11a81053d96bc114d12cf1949412dc54b82c4e3b824004ee4",
+   "prior_probe_evidence": {
+    "w09_joint_probe": "sha256:98ba215fe90f8280ef456fd4ce98dccb79b9c786ee18c9b719c021a14ce68e57",
+    "w09_6luna_reprobe": "sha256:95fba7b3d62ec557baaaf63d124d77f1033aab50725dea973e8122effc7e0da0",
+    "live3_full_run": "sha256:2c47f9b3ae4937cac25ff5290c355d86798423ae7009026e10b93ee8bf5409aa"
+   }
+  },
+  {
+   "provider": "gemini",
+   "sdk": "google-genai",
+   "sdk_version": "3.6.1",
+   "checked_on": "2026-11-28",
+   "source": "https://pypi.org/project/google-genai/",
+   "declared": {
+    "text": true,
+    "tools": true,
+    "usage": true,
+    "timeout": true,
+    "model_id": true,
+    "session": null
+   },
+   "probed": {
+    "text": null,
+    "tools": null,
+    "usage": null,
+    "timeout": null,
+    "model_id": null,
+    "session": null
+   },
+   "native": {
+    "accepts_token_ids": false,
+    "accepts_embeddings": false,
+    "imports_kv": false
+   },
+   "probe_evidence": null
+  },
+  {
+   "provider": "openai",
+   "sdk": "openai",
+   "sdk_version": "3.57.0",
+   "checked_on": "2026-11-28",
+   "source": "https://pypi.org/project/openai/",
+   "declared": {
+    "text": true,
+    "tools": true,
+    "usage": true,
+    "timeout": true,
+    "model_id": true,
+    "session": null
+   },
+   "probed": {
+    "text": true,
+    "tools": null,
+    "usage": true,
+    "timeout": true,
+    "model_id": true,
+    "session": null
+   },
+   "native": {
+    "accepts_token_ids": false,
+    "accepts_embeddings": false,
+    "imports_kv": false
+   },
+   "probe_evidence": "sha256:cb32ed5fa68329f11a81053d96bc114d12cf1949412dc54b82c4e3b824004ee4",
+   "prior_probe_evidence": {
+    "w09_joint_probe": "sha256:98ba215fe90f8280ef456fd4ce98dccb79b9c786ee18c9b719c021a14ce68e57",
+    "w09_6luna_reprobe": "sha256:95fba7b3d62ec557baaaf63d124d77f1033aab50725dea973e8122effc7e0da0",
+    "live3_full_run": "sha256:2c47f9b3ae4937cac25ff5290c355d86798423ae7009026e10b93ee8bf5409aa"
+   }
+  }
+ ],
+ "release_candidate": {
+  "wheel": {
+   "file": "dist/relaypatch-0.0.1-py3-none-any.whl",
+   "sha256": "a0c54013acdacfb751514810aa3f9ce5f278269e0ec502b60362f0366b46a825",
+   "bytes": 103662
+  },
+  "install_checks_all_passed": true,
+  "install_matrix": "artifacts/W14/release_candidate/install_matrix.json",
+  "models_tested": [
+   {
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "sdk": "openai 3.57.0",
+    "path": "direct API",
+    "live_calls": 1
+   },
+   {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "sdk": "openai 3.57.0",
+    "path": "official API",
+    "live_calls": 1
+   }
+  ],
+  "python": "3.12.3",
+  "platform": "Linux x86_64",
+  "offline_mechanism": {
+   "demo": "ran, exit 0, 0 model calls",
+   "demo_full": "ran, exit 0, reported OFFLINE_VERIFIED, 0 model calls",
+   "verify": "ran, exit 0",
+   "tests": "260 tests (259 pass + 1 skipped), both interpreters",
+   "negative_cases": "10/10 pass (see negative_cases.json)"
+  },
+  "report": "artifacts/W13/report.json + relaypatch/examples/report.html (15/15 validation checks passed)",
+  "in_scope": [
+   "portable JSON/text handoff (the product)",
+   "exact field projection, deltas, receipts, control, bounded repair",
+   "Decimal cost ledger with unknown-never-zero accounting"
+  ],
+  "out_of_scope_for_this_release": [
+   "raw token IDs, same-model KV, heterogeneous latent (Unsupported)",
+   "MCP server, A2A binding, LangGraph adapter (planned R2, W15-W17)",
+   "native GPU backend",
+   "tools and session capabilities (declared, unprobed)",
+   "any cost-saving claim (the live3 experiment found higher quality at higher cost: B5 total cost ratio 2.07, CPAO ratio 1.55)",
+   "any live supplier-cache effect claim for B2 (B2_LIVE_CACHE_EFFECT: NOT_ESTABLISHED; only offline byte accounting was measured)"
+  ]
+ },
+ "experiment_conditions": {
+  "B2_native_cache": {
+   "B2_LIVE_CACHE_EFFECT": "NOT_ESTABLISHED",
+   "B2_OFFLINE_BYTE_ACCOUNTING": "MEASURED",
+   "basis": "B1/B2 model payloads byte-identical on all 6,805 tasks (0 mismatches); supplier cached_tokens identical per cell (OpenAI arm all 0; DeepSeek arm cold/hot 31,104 / 62,208 on both arms); B2 differs only in offline byte accounting (1,013,384 cache-hit bytes on hot runs). No live supplier-cache on/off effect was measured."
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "candidate": "R5",
+ "wheel": {
+  "file": "artifacts/R5/release_candidate/relaypatch-0.0.1-py3-none-any.whl",
+  "sha256": "6e1f579a63f7d2fbdb743b595b051e6e966b9c6b2f3e2e12200a36049923d1a7",
+  "bytes": 124292
+ },
+ "previous_wheel_not_a_candidate": {
+  "file": "relaypatch/dist/relaypatch-0.0.1-py3-none-any.whl",
+  "also_at": "artifacts/W14/release_candidate/relaypatch-0.0.1-py3-none-any.whl",
+  "sha256": "a0c54013acdacfb751514810aa3f9ce5f278269e0ec502b60362f0366b46a825",
+  "bytes": 103662,
+  "status": "NOT_A_CANDIDATE (contains report.html with wrong PASS verdict)"
+ },
+ "freeze": {
+  "verifiers.py": "77535d501931530b287c82542548d91748d9a678085fef0907d026cdcc491a48",
+  "report.py": "ef7624f40e943460682d14d44afb33915f68518e5ecc8e576a987552b266b5e4",
+  "report.json": "6b81a94a5c0110b5cc5b17a01ad9850f23da149b38d0f0829a57f454a0b1d18f",
+  "report.html": "95897106b79b0d31148b0610d28b9ca6cad9c867b7ea7deba32c004e59bb896b",
+  "live3.md": "563a37a63e3ab14d672751f229d5c6e6f96ea61e63167a19252b0cff9db90da3",
+  "release_decision.md": "237a13247087fdf65c36150c0ed508cb7c25cac1f3237d01eab9afb4b0b823e9",
+  "MANIFEST.sha256": "d03676156393ae2829108402209f328672046ca079a685bd9b3da087c6a58645"
+ },
+ "acceptance": "artifacts/R5/release_candidate/install_matrix.json",
+ "acceptance_result": "ALL RC CHECKS PASSED (12 offline steps; live probe not run)",
+ "negative_cases": "10/10",
+ "secrets_scan": "0 real hits (see artifacts/R5/release_acceptance.md)"
+}

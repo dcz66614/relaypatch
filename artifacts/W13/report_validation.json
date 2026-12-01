@@ -1,0 +1,108 @@
+{
+ "schema_version": "relaypatch.report.validation/0.1",
+ "report": "artifacts/W13/report.json",
+ "html": "relaypatch/examples/report.html",
+ "all_checks_passed": true,
+ "checks": [
+  {
+   "check": "headline_matches_frozen_aggregates",
+   "passed": true,
+   "detail": "6 conditions"
+  },
+  {
+   "check": "totals_match",
+   "passed": true,
+   "detail": "priced $12.1305367 reconciled $12.1531821"
+  },
+  {
+   "check": "verdict_matches",
+   "passed": true,
+   "detail": "INCONCLUSIVE"
+  },
+  {
+   "check": "comparisons_match",
+   "passed": true,
+   "detail": "3 primary comparisons"
+  },
+  {
+   "check": "html_contains_headline_figures",
+   "passed": true,
+   "detail": "6 rows"
+  },
+  {
+   "check": "html_contains_verdict_and_cost",
+   "passed": true,
+   "detail": "INCONCLUSIVE"
+  },
+  {
+   "check": "html_no_script_tag",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "html_no_external_resource",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "html_no_secrets",
+   "passed": true,
+   "detail": "hits: []"
+  },
+  {
+   "check": "report_json_no_secrets",
+   "passed": true,
+   "detail": "hits: []"
+  },
+  {
+   "check": "unknown_not_zero",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "trace_replays_offline",
+   "passed": true,
+   "detail": "deepseek|P07_missing_base|B1_native_handoff|1: bytes=41 replay_ok=True; openai|P07_missing_base|B1_native_handoff|1: bytes=41 replay_ok=True; deepseek|P07_missing_base|B5_relaypatch|1: bytes=2206 replay_ok=True; openai|P07_missing_base|B5_relaypatch|1: bytes=2206 replay_ok=True"
+  },
+  {
+   "check": "trace_prompt_hash_matches_frozen",
+   "passed": true,
+   "detail": "sha256:15f8712106715bcb7baf4c5d583caa36bbc02f60f8bb6876c0158fbfbf40dace"
+  },
+  {
+   "check": "trace_records_match_jsonl",
+   "passed": true,
+   "detail": "36 P07 records in the JSONL; 4 detail runs in the trace"
+  },
+  {
+   "check": "figures_carry_units_and_samples",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "strict_reading_note_consistent",
+   "passed": true,
+   "detail": "S0 counted-as-failure; S2a excluded-recompute; old phrase absent; cpao wording kept"
+  },
+  {
+   "check": "upper_bounds_consistent_across_files",
+   "passed": true,
+   "detail": "R5 bounds $14.7016561 / $22.8509746 / $26.3923396 in report, live3.md, release_decision.md"
+  },
+  {
+   "check": "negative_examples_and_w11_status",
+   "passed": true,
+   "detail": "core negative cases 10/10; W11 CLOSED (R15, limited restricted-execution-environment scope; R7 NOT CLOSED is pre-R15 history: sub-netns descendants survive the sweep alone, the PID namespace kills them when the run's PID 1 exits); outdated 'all three implemented' wording absent from current sections"
+  },
+  {
+   "check": "verdict_reason_fee_composition_correct",
+   "passed": true,
+   "detail": "reason: 249 re-run first attempts $0.0196632 + 51 single-call orphans $0.0029822 = $0.0226454; old phrase absent from report.json / report.html; frozen live3_run.json reason untouched"
+  },
+  {
+   "check": "w11_status_consistent_with_evidence",
+   "passed": true,
+   "detail": "P1-R6-01 path (a) consistent; W11 CLOSED (R15, limited restricted-execution-environment scope); outcome: PID namespace kills all descendants on PID 1 exit; verified normal + timeout"
+  }
+ ]
+}

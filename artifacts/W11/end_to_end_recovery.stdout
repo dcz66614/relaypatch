@@ -1,0 +1,109 @@
+{
+  "schema_version": "relaypatch.handoff/0.1",
+  "generated_by": "artifacts/W11/make_end_to_end_recovery.py",
+  "checked_on": "2026-11-25",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "model_calls_performed": 0,
+  "elapsed_seconds": 0.12,
+  "note": "Scenarios 1, 2 and 5 run the real stack; scenarios 3 and 4 inject the error at the attempt boundary because no live provider is involved in this offline run. A verification pass proves only the contract's stated postcondition.",
+  "scenarios": {
+    "structured_repair": {
+      "evidence": "real_stack",
+      "recovery": {
+        "status": "pass",
+        "reason": null,
+        "attempts": 2,
+        "targeted_repairs": 1,
+        "full_fallbacks": 0,
+        "transport_retries": 0,
+        "spent_usd": "0",
+        "unknown_costs": 0,
+        "trace": [
+          {
+            "step": 1,
+            "kind": "attempt",
+            "detail": {
+              "outcome": "missing_evidence",
+              "elapsed_seconds": 0.000321
+            },
+            "elapsed_seconds": 0.000334
+          },
+          {
+            "step": 2,
+            "kind": "targeted_repair",
+            "detail": {
+              "repair": 1,
+              "missing": [
+                "sha256:8e05eeb82eb9bfe231aee7414957f29fcb2864e90128e6d1fc7891c0254965db"
+              ],
+              "repaired": {
+                "repaired": [
+                  "sha256:8e05eeb82eb9bfe231aee7414957f29fcb2864e90128e6d1fc7891c0254965db"
+                ],
+                "repair": 1
+              }
+            },
+            "elapsed_seconds": 0.000936
+          },
+          {
+            "step": 3,
+            "kind": "attempt",
+            "detail": {
+              "outcome": "pass",
+              "elapsed_seconds": 0.000412
+            },
+            "elapsed_seconds": 0.001357
+          }
+        ],
+        "model_calls_performed": 0
+      },
+      "task_state_after_complete": "COMPLETED",
+      "final_verification_passed": true,
+      "root_repairs_used": 1
+    },
+    "code_patch": {
+      "evidence": "real_stack",
+      "passed": true,
+      "changed_files": [
+        "src/app.py"
+      ],
+      "exit_code": 0,
+      "network": "blocked_for_python",
+      "worktree": "/tmp/relaypatch-verify-2h6ji3by"
+    },
+    "blocking_401": {
+      "evidence": "injected_error",
+      "status": "blocked",
+      "reason": "authentication_error",
+      "attempts": 1,
+      "repairs_called": []
+    },
+    "transport_429": {
+      "evidence": "injected_error",
+      "status": "pass",
+      "transport_retries": 1,
+      "waited_seconds": [
+        0.0
+      ]
+    },
+    "no_progress_window": {
+      "evidence": "real_stack",
+      "outcomes": [
+        false,
+        false,
+        true
+      ],
+      "block_records_after_third": 1
+    }
+  },
+  "audit": {
+    "artifacts": 2,
+    "states": 1,
+    "receipts": 1,
+    "handoffs": 1,
+    "events": 4,
+    "task_budgets": 1,
+    "root_budgets": 1
+  }
+}

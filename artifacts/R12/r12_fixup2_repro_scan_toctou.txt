@@ -1,0 +1,3 @@
+iterations: 196648, scans finding the real residual: 196648
+RelayError hits: {'stat': 0, 'list': 0, 'other': 0}
+NOT reproduced in 196648 iterations

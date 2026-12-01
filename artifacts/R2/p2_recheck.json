@@ -1,0 +1,238 @@
+{
+ "live2_final": {
+  "records": 90866,
+  "unique_keys": 90866,
+  "duplicate_keys": 0,
+  "missing_keys": 154114,
+  "passed": 63991,
+  "per_provider": {
+   "deepseek": 41990,
+   "openai": 48876
+  },
+  "per_provider_passed": {
+   "deepseek": 28880,
+   "openai": 35111
+  },
+  "per_condition": {
+   "B1_native_handoff": 15146,
+   "B5_relaypatch": 15144,
+   "naive_full_history": 15145,
+   "B0_single_agent": 15144,
+   "B2_native_cache": 15145,
+   "B3_rule_reference": 15142
+  },
+  "per_condition_passed": {
+   "B1_native_handoff": 8840,
+   "B5_relaypatch": 11845,
+   "naive_full_history": 11920,
+   "B0_single_agent": 11955,
+   "B2_native_cache": 8836,
+   "B3_rule_reference": 10595
+  },
+  "task_condition_unmeasured_scored_definition": 0,
+  "task_condition_unmeasured_completed_definition": 0,
+  "task_condition_provider_unmeasured": 12,
+  "task_unmeasured": 0,
+  "task_condition_total": 40830,
+  "task_condition_provider_total": 81660
+ },
+ "live3": {
+  "records": 244980,
+  "passed": 165571,
+  "cross_status_x_task_passed": {
+   "completed|False": 78984,
+   "completed|True": 165571,
+   "failed|False": 425
+  },
+  "failed_reason_prefix": {
+   "other": 15,
+   "harness_error": 263,
+   "transport_error": 147
+  },
+  "other_failed_rows": [
+   {
+    "key": "deepseek|S071_duplicate_rows|naive_full_history|1",
+    "reason": "structured_parse_error: structured result is not valid JSON: Expecting ',' delimiter: line 1 column 93 (char 92)",
+    "score": null,
+    "attempt_outcomes": [
+     "success"
+    ],
+    "attempt_error_codes": [
+     null
+    ]
+   },
+   {
+    "key": "deepseek|S648_empty_table|B1_native_handoff|1",
+    "reason": "structured_parse_error: structured result is not valid JSON: Expecting value: line 1 column 1 (char 0)",
+    "score": null,
+    "attempt_outcomes": [
+     "success"
+    ],
+    "attempt_error_codes": [
+     null
+    ]
+   },
+   {
+    "key": "deepseek|S816_empty_table|B0_single_agent|1",
+    "reason": "structured_parse_error: structured result is not valid JSON: Expecting value: line 1 column 1 (char 0)",
+    "score": null,
+    "attempt_outcomes": [
+     "success"
+    ],
+    "attempt_error_codes": [
+     null
+    ]
+   },
+   {
+    "key": "deepseek|S1308_empty_table|B0_single_agent|1",
+    "reason": "structured_parse_error: structured result is not valid JSON: Expecting value: line 1 column 1 (char 0)",
+    "score": null,
+    "attempt_outcomes": [
+     "success"
+    ],
+    "attempt_error_codes": [
+     null
+    ]
+   },
+   {
+    "key": "deepseek|S2530_tax_gross|B2_native_cache|1",
+    "reason": "structured_parse_error: structured result is not valid JSON: Extra data: line 2 column 1 (char 70)",
+    "score": null,
+    "attempt_outcomes": [
+     "success"
+    ],
+    "attempt_error_codes": [
+     null
+    ]
+   },
+   {
+    "key": "deepseek|S515_duplicate_rows|B3_rule_reference|2",
+    "reason": "structured_parse_error: structured result is not valid JSON: Expecting ',' delimiter: line 1 column 38 (char 37)",
+    "score": null,
+    "attempt_outcomes": [
+     "success"
+    ],
+    "attempt_error_codes": [
+     null
+    ]
+   },
+   {
+    "key": "deepseek|S1199_duplicate_rows|B3_rule_reference|2",
+    "reason": "structured_parse_error: structured result is not valid JSON: Expecting ',' delimiter: line 1 column 38 (char 37)",
+    "score": null,
+    "attempt_outcomes": [
+     "success"
+    ],
+    "attempt_error_codes": [
+     null
+    ]
+   },
+   {
+    "key": "deepseek|S1228_unit_convert|B2_native_cache|2",
+    "reason": "structured_parse_error: structured result is not valid JSON: Extra data: line 3 column 1 (char 44)",
+    "score": null,
+    "attempt_outcomes": [
+     "success"
+    ],
+    "attempt_error_codes": [
+     null
+    ]
+   },
+   {
+    "key": "deepseek|S1895_duplicate_rows|B3_rule_reference|2",
+    "reason": "structured_parse_error: structured result is not valid JSON: Extra data: line 3 column 1 (char 90)",
+    "score": null,
+    "attempt_outcomes": [
+     "success"
+    ],
+    "attempt_error_codes": [
+     null
+    ]
+   },
+   {
+    "key": "deepseek|P1271_missing_base|B3_rule_reference|3",
+    "reason": "structured_parse_error: structured result is not valid JSON: Extra data: line 1 column 69 (char 68)",
+    "score": null,
+    "attempt_outcomes": [
+     "success"
+    ],
+    "attempt_error_codes": [
+     null
+    ]
+   },
+   {
+    "key": "deepseek|S102_error_location|B3_rule_reference|3",
+    "reason": "structured_parse_error: structured result is not valid JSON: Extra data: line 1 column 114 (char 113)",
+    "score": null,
+    "attempt_outcomes": [
+     "success"
+    ],
+    "attempt_error_codes": [
+     null
+    ]
+   },
+   {
+    "key": "deepseek|S423_version_delta|B0_single_agent|3",
+    "reason": "structured_parse_error: structured result is not valid JSON: Expecting ',' delimiter: line 1 column 55 (char 54)",
+    "score": null,
+    "attempt_outcomes": [
+     "success"
+    ],
+    "attempt_error_codes": [
+     null
+    ]
+   },
+   {
+    "key": "deepseek|S1152_empty_table|B0_single_agent|3",
+    "reason": "structured_parse_error: structured result is not valid JSON: Expecting value: line 1 column 1 (char 0)",
+    "score": null,
+    "attempt_outcomes": [
+     "success"
+    ],
+    "attempt_error_codes": [
+     null
+    ]
+   },
+   {
+    "key": "deepseek|S1427_duplicate_rows|B3_rule_reference|3",
+    "reason": "structured_parse_error: structured result is not valid JSON: Expecting ',' delimiter: line 1 column 38 (char 37)",
+    "score": null,
+    "attempt_outcomes": [
+     "success"
+    ],
+    "attempt_error_codes": [
+     null
+    ]
+   },
+   {
+    "key": "deepseek|S1811_duplicate_rows|B3_rule_reference|3",
+    "reason": "structured_parse_error: structured result is not valid JSON: Extra data: line 1 column 89 (char 88)",
+    "score": null,
+    "attempt_outcomes": [
+     "success"
+    ],
+    "attempt_error_codes": [
+     null
+    ]
+   }
+  ],
+  "n_harness_keys": 263,
+  "n_transport_keys": 147,
+  "per_condition": {
+   "B5_relaypatch": 40830,
+   "B1_native_handoff": 40830,
+   "B2_native_cache": 40830,
+   "naive_full_history": 40830,
+   "B3_rule_reference": 40830,
+   "B0_single_agent": 40830
+  },
+  "per_condition_passed": {
+   "B5_relaypatch": 30447,
+   "B1_native_handoff": 22762,
+   "B2_native_cache": 22754,
+   "naive_full_history": 31010,
+   "B3_rule_reference": 27396,
+   "B0_single_agent": 31202
+  }
+ }
+}

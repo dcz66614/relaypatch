@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "scope": "offline demo invariants",
+  "audit": {
+    "artifacts": 3,
+    "states": 1,
+    "receipts": 2,
+    "handoffs": 2,
+    "events": 9,
+    "task_budgets": 1,
+    "root_budgets": 0
+  }
+}

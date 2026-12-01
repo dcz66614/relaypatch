@@ -1,0 +1,10 @@
+test_audit_rejects_completion_inconsistent_with_hashed_event (__main__.IndependentReview.test_audit_rejects_completion_inconsistent_with_hashed_event) ... ok
+test_budget_is_atomic_across_actual_concurrent_connections (__main__.IndependentReview.test_budget_is_atomic_across_actual_concurrent_connections) ... ok
+test_cli_verifier_rejects_corrupt_completion (__main__.IndependentReview.test_cli_verifier_rejects_corrupt_completion) ... ok
+test_complete_replay_does_not_trust_corrupt_completion (__main__.IndependentReview.test_complete_replay_does_not_trust_corrupt_completion) ... ok
+test_full_context_recovery_for_valid_large_artifact (__main__.IndependentReview.test_full_context_recovery_for_valid_large_artifact) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.046s
+
+OK

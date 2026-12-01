@@ -1,0 +1,257 @@
+[
+ {
+  "op": "update",
+  "disk_rel": "relaypatch/relaypatch/verification/verifiers.py",
+  "drive_id": "1RTm8NrRnZFzKwzbDgc7WJjS9IziQP1J6",
+  "drive_md5": "d1b0a910c01f9e5c43833b3ce26cecfb",
+  "drive_size": "56251",
+  "link": "https://drive.google.com/file/d/1RTm8NrRnZFzKwzbDgc7WJjS9IziQP1J6/view?usp=drivesdk"
+ },
+ {
+  "op": "update",
+  "disk_rel": "relaypatch/tests/test_recovery.py",
+  "drive_id": "1xtg_z_V2p5dQbC-QYGV-DY3pMXoyyvRG",
+  "drive_name": "test_recovery.py",
+  "drive_md5": "5f9d7d358c3d0d403b1dcc7f09fe2fdd",
+  "drive_size": "64463",
+  "link": "https://drive.google.com/file/d/1xtg_z_V2p5dQbC-QYGV-DY3pMXoyyvRG/view?usp=drivesdk",
+  "modified": "2026-11-29T09:23:18.342Z"
+ },
+ {
+  "op": "update",
+  "disk_rel": "relaypatch/relaypatch/report.py",
+  "drive_id": "14iNc7GYPwyrOuqWyEU3gi0sGtosqNNMc",
+  "drive_name": "report.py",
+  "drive_md5": "f517b5718b8ee4e55879a850c91aff98",
+  "drive_size": "56763",
+  "link": "https://drive.google.com/file/d/14iNc7GYPwyrOuqWyEU3gi0sGtosqNNMc/view?usp=drivesdk",
+  "modified": "2026-11-29T09:23:21.856Z"
+ },
+ {
+  "op": "update",
+  "disk_rel": "artifacts/W13/report.json",
+  "drive_id": "1dIxg_uinR05X46Ui3O9HweiGVWo7Xd3W",
+  "drive_name": "report.json",
+  "drive_md5": "4e9c31d7d3eeed1e2d085f7f0e6c2248",
+  "drive_size": "36310",
+  "link": "https://drive.google.com/file/d/1dIxg_uinR05X46Ui3O9HweiGVWo7Xd3W/view?usp=drivesdk",
+  "modified": "2026-11-29T09:23:25.703Z"
+ },
+ {
+  "op": "update",
+  "disk_rel": "relaypatch/examples/report.html",
+  "drive_id": "1bmdVyFuXn4p8dZGHHX_QpJeGce5cO_LG",
+  "drive_name": "report.html",
+  "drive_md5": "e755951fe0489b300ec0dd044ae70141",
+  "drive_size": "29271",
+  "link": "https://drive.google.com/file/d/1bmdVyFuXn4p8dZGHHX_QpJeGce5cO_LG/view?usp=drivesdk",
+  "modified": "2026-11-29T09:23:29.303Z"
+ },
+ {
+  "op": "update",
+  "disk_rel": "artifacts/W13/validate_report.py",
+  "drive_id": "1TjXLczxQw15AGWDffNZkoNTIQ30cdxWL",
+  "drive_name": "validate_report.py",
+  "drive_md5": "efd8aa8b0f8c93cfc50290b5e6a167b4",
+  "drive_size": "16801",
+  "link": "https://drive.google.com/file/d/1TjXLczxQw15AGWDffNZkoNTIQ30cdxWL/view?usp=drivesdk",
+  "modified": "2026-11-29T09:23:33.110Z"
+ },
+ {
+  "op": "update",
+  "disk_rel": "relaypatch/tests/test_report.py",
+  "drive_id": "15dxMy-CaRvEQjnnTlOjV0BiXjsQzw35c",
+  "drive_name": "test_report.py",
+  "drive_md5": "0acf6ef15b634b4f9543bd001c1f5d3c",
+  "drive_size": "17628",
+  "link": "https://drive.google.com/file/d/15dxMy-CaRvEQjnnTlOjV0BiXjsQzw35c/view?usp=drivesdk",
+  "modified": "2026-11-29T09:23:37.253Z"
+ },
+ {
+  "op": "update",
+  "disk_rel": "artifacts/W13/report_validation.json",
+  "drive_id": "1Jdw9z5DuX_XdFH-j8o4JvTN7MmUmMnre",
+  "drive_name": "report_validation.json",
+  "drive_md5": "81f0dbafaebb91ae0eb4c94a1283631f",
+  "drive_size": "2789",
+  "link": "https://drive.google.com/file/d/1Jdw9z5DuX_XdFH-j8o4JvTN7MmUmMnre/view?usp=drivesdk",
+  "modified": "2026-11-29T09:23:40.785Z"
+ },
+ {
+  "op": "update",
+  "disk_rel": "relaypatch/validation/package-check.json",
+  "drive_id": "1ajFpHUfj87E1RfeKrpx0mYODpY5P_Z_S",
+  "drive_name": "package-check.json",
+  "drive_md5": "a1fc3d472c9697fd7abea130f2e59c9a",
+  "drive_size": "1365",
+  "link": "https://drive.google.com/file/d/1ajFpHUfj87E1RfeKrpx0mYODpY5P_Z_S/view?usp=drivesdk",
+  "modified": "2026-11-29T09:23:44.771Z"
+ },
+ {
+  "op": "update",
+  "disk_rel": "artifacts/W12/live3.md",
+  "drive_id": "1EtWl5dz1GWXPWL0J53ZsVuPr6rn5-xqQ",
+  "drive_name": "live3.md",
+  "drive_md5": "b09486f57b5f514cffd99e3a00176f67",
+  "drive_size": "36528",
+  "link": "https://docs.google.com/document/d/1EtWl5dz1GWXPWL0J53ZsVuPr6rn5-xqQ/edit?usp=drivesdk&ouid=115687930973447602779&rtpof=true&sd=true",
+  "modified": "2026-11-29T09:23:48.736Z"
+ },
+ {
+  "op": "update",
+  "disk_rel": "artifacts/R4/cost_interval.md",
+  "drive_id": "10qBik-Zf9gdj3OXt9V_ImrxkHsMZGCwm",
+  "drive_name": "cost_interval.md",
+  "drive_md5": "2e2f519790a4694523a39f420ce1c651",
+  "drive_size": "47212",
+  "link": "https://docs.google.com/document/d/10qBik-Zf9gdj3OXt9V_ImrxkHsMZGCwm/edit?usp=drivesdk&ouid=115687930973447602779&rtpof=true&sd=true",
+  "modified": "2026-11-29T09:23:52.849Z"
+ },
+ {
+  "op": "update",
+  "disk_rel": "artifacts/R1/review_package.md",
+  "drive_id": "1NSXkUo4DWJjwS20kFKCQBkF6CPOk4i2C",
+  "drive_name": "review_package.md",
+  "drive_md5": "8d5bfd0a0d8d47bc5251505f9fef5dc0",
+  "drive_size": "66935",
+  "link": "https://docs.google.com/document/d/1NSXkUo4DWJjwS20kFKCQBkF6CPOk4i2C/edit?usp=drivesdk&ouid=115687930973447602779&rtpof=true&sd=true",
+  "modified": "2026-11-29T09:23:57.597Z"
+ },
+ {
+  "op": "update",
+  "disk_rel": "tasks/progress.json",
+  "drive_id": "1CjK5tU6r1RxrHoh7obkVkjbgMvpJtV5w",
+  "drive_name": "progress.json",
+  "drive_md5": "4bff91144096055463942c856b2e14e7",
+  "drive_size": "42800",
+  "link": "https://drive.google.com/file/d/1CjK5tU6r1RxrHoh7obkVkjbgMvpJtV5w/view?usp=drivesdk",
+  "modified": "2026-11-29T09:24:01.942Z"
+ },
+ {
+  "op": "update",
+  "disk_rel": "tasks/NEXT_ACTION.md",
+  "drive_id": "1Sj2FiukF5LoxffkK1lVlMFRdOojrtrQQ",
+  "drive_name": "NEXT_ACTION.md",
+  "drive_md5": "27af3696b42f14a56674c3df5076f658",
+  "drive_size": "45025",
+  "link": "https://docs.google.com/document/d/1Sj2FiukF5LoxffkK1lVlMFRdOojrtrQQ/edit?usp=drivesdk&ouid=115687930973447602779&rtpof=true&sd=true",
+  "modified": "2026-11-29T09:24:05.885Z"
+ },
+ {
+  "op": "upload",
+  "disk_rel": "artifacts/R6/w11_degraded_fix.md",
+  "drive_id": "1FuIyfeu_cRuxbYa_jqSKMEc4dEVOfcqe",
+  "drive_name": "w11_degraded_fix.md",
+  "drive_md5": "2fd4afefbe208628846c38e28c983264",
+  "drive_size": "17516",
+  "link": "https://docs.google.com/document/d/1FuIyfeu_cRuxbYa_jqSKMEc4dEVOfcqe/edit?usp=drivesdk&ouid=115687930973447602779&rtpof=true&sd=true",
+  "modified": "2026-11-29T09:24:07.608Z"
+ },
+ {
+  "op": "upload",
+  "disk_rel": "artifacts/R6/p2_r5_01_fix.md",
+  "drive_id": "1fDOHJQ-YFilQQD3T29HzTlV-Rzm_yvAi",
+  "drive_name": "p2_r5_01_fix.md",
+  "drive_md5": "7f3f73e842cf37fce4d4a88ef43d7555",
+  "drive_size": "17907",
+  "link": "https://docs.google.com/document/d/1fDOHJQ-YFilQQD3T29HzTlV-Rzm_yvAi/edit?usp=drivesdk&ouid=115687930973447602779&rtpof=true&sd=true",
+  "modified": "2026-11-29T09:24:09.202Z"
+ },
+ {
+  "op": "upload",
+  "disk_rel": "artifacts/R6/live_probe_exemption.md",
+  "drive_id": "1SS-0xXIo0yadUzODjtkP5MPK5wrFu5s7",
+  "drive_name": "live_probe_exemption.md",
+  "drive_md5": "352266c512eb60ec14f7dd26e18b294a",
+  "drive_size": "12817",
+  "link": "https://docs.google.com/document/d/1SS-0xXIo0yadUzODjtkP5MPK5wrFu5s7/edit?usp=drivesdk&ouid=115687930973447602779&rtpof=true&sd=true",
+  "modified": "2026-11-29T09:24:11.087Z"
+ },
+ {
+  "op": "upload",
+  "disk_rel": "artifacts/R6/release_acceptance.md",
+  "drive_id": "12nsXPg1xjT28ysGSTI1d2bvr3CLy1UxP",
+  "drive_name": "release_acceptance.md",
+  "drive_md5": "5d3a4f366cc6635eddb41fd35fe45af6",
+  "drive_size": "16670",
+  "link": "https://docs.google.com/document/d/12nsXPg1xjT28ysGSTI1d2bvr3CLy1UxP/edit?usp=drivesdk&ouid=115687930973447602779&rtpof=true&sd=true",
+  "modified": "2026-11-29T09:24:12.870Z"
+ },
+ {
+  "op": "upload",
+  "disk_rel": "artifacts/R6/release_candidate/relaypatch-0.0.1-py3-none-any.whl",
+  "drive_id": "19gPt5Rxr4Y2FEAOh6ZUNSJ2J-g-Gy8AK",
+  "drive_name": "relaypatch-0.0.1-py3-none-any.whl",
+  "drive_md5": "8942eae2d10f7cd6f947e2b02c18d2a2",
+  "drive_size": "125927",
+  "link": "https://drive.google.com/file/d/19gPt5Rxr4Y2FEAOh6ZUNSJ2J-g-Gy8AK/view?usp=drivesdk",
+  "modified": "2026-11-29T09:24:14.813Z"
+ },
+ {
+  "op": "upload",
+  "disk_rel": "artifacts/R6/release_candidate/install_matrix.json",
+  "drive_id": "1CcWxJQrVUBIO83yuySUtrgsuh5ZQiLpq",
+  "drive_name": "install_matrix.json",
+  "drive_md5": "e81bb2ae48576bea8b78a53c59ac511b",
+  "drive_size": "2687",
+  "link": "https://drive.google.com/file/d/1CcWxJQrVUBIO83yuySUtrgsuh5ZQiLpq/view?usp=drivesdk",
+  "modified": "2026-11-29T09:24:16.708Z"
+ },
+ {
+  "op": "upload",
+  "disk_rel": "artifacts/R6/release_candidate/negative_cases.json",
+  "drive_id": "1e4XwW1xnoxzPMigxSgGdAVx4CIsih_gu",
+  "drive_name": "negative_cases.json",
+  "drive_md5": "6eeae156950362026e5d30e5267866ed",
+  "drive_size": "1267",
+  "link": "https://drive.google.com/file/d/1e4XwW1xnoxzPMigxSgGdAVx4CIsih_gu/view?usp=drivesdk",
+  "modified": "2026-11-29T09:24:18.489Z"
+ },
+ {
+  "op": "upload",
+  "disk_rel": "artifacts/R6/release_candidate/config_check.json",
+  "drive_id": "1aSGxI-LVi_C5mjOjm3DQk6gX3wCFjiy-",
+  "drive_name": "config_check.json",
+  "drive_md5": "54f47a4c36e9187d38a844c648c53095",
+  "drive_size": "305",
+  "link": "https://drive.google.com/file/d/1aSGxI-LVi_C5mjOjm3DQk6gX3wCFjiy-/view?usp=drivesdk",
+  "modified": "2026-11-29T09:24:20.467Z"
+ },
+ {
+  "op": "upload",
+  "disk_rel": "artifacts/R6/release_candidate/savings_sweep.json",
+  "drive_id": "1hVcqqbK_o2TR20tteOxAhY6WW1WxB_Wb",
+  "drive_name": "savings_sweep.json",
+  "drive_md5": "c78c3aceb1c0a34b7b27d370471647db",
+  "drive_size": "2152",
+  "link": "https://drive.google.com/file/d/1hVcqqbK_o2TR20tteOxAhY6WW1WxB_Wb/view?usp=drivesdk",
+  "modified": "2026-11-29T09:24:22.241Z"
+ },
+ {
+  "op": "upload",
+  "disk_rel": "artifacts/R6/release_candidate/manifest.json",
+  "drive_id": "1idgFS0BWlM745KOqnCjkSQz3Z2JbLkWP",
+  "drive_name": "manifest.json",
+  "drive_md5": "40c77a3343198360b4ecd34cbcbad6f9",
+  "drive_size": "2332",
+  "link": "https://drive.google.com/file/d/1idgFS0BWlM745KOqnCjkSQz3Z2JbLkWP/view?usp=drivesdk",
+  "modified": "2026-11-29T09:24:24.282Z"
+ },
+ {
+  "op": "update",
+  "disk_rel": "artifacts/R5/r5_evidence_index.md",
+  "drive_id": "1aEg9-jI1Vtel5-SZ_pDKcKtkPGmcqWq7",
+  "drive_md5": "94e38effebdfae4612a86f11bc35c152",
+  "drive_size": "29375",
+  "link": "https://docs.google.com/document/d/1aEg9-jI1Vtel5-SZ_pDKcKtkPGmcqWq7/edit?usp=drivesdk&ouid=115687930973447602779&rtpof=true&sd=true",
+  "note": "\u00a77 \u65b0\u589e\u7248\uff1b\u8865\u94fe\u540e\u91cd\u4f20\u7248 drive_md5 47ac03286911c35d5265b819e74463f1, size 29334"
+ },
+ {
+  "op": "upload",
+  "disk_rel": "artifacts/R6/drive_sha_check.md",
+  "drive_id": "1PiUFMX8aplU9llayMSd67ken7uM3CwLL",
+  "drive_md5": "38806429d8cf23bb9ccceb9b7a0152df",
+  "drive_size": "34438",
+  "link": "https://docs.google.com/document/d/1PiUFMX8aplU9llayMSd67ken7uM3CwLL/edit?usp=drivesdk&ouid=115687930973447602779&rtpof=true&sd=true"
+ }
+]

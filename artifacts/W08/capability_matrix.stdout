@@ -1,0 +1,127 @@
+{
+  "schema_version": "relaypatch.handoff/0.1",
+  "generated_by": "artifacts/W08/make_capability_matrix.py",
+  "checked_on": "2026-11-23",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "model_calls_performed": 0,
+  "note": "Declared capabilities come from each provider's official docs (source URL per provider). The probed column is filled only for openai and deepseek, from the live probe of 2026-11-25 (artifacts/W09/live_request_evidence.json); anthropic and gemini stay empty — no live adapter exists for them and nothing is claimed as measured. Native flags default to false until proven.",
+  "providers": [
+    {
+      "provider": "anthropic",
+      "sdk": "anthropic",
+      "sdk_version": "2.12.0",
+      "checked_on": "2026-11-23",
+      "source": "https://pypi.org/project/anthropic/",
+      "declared": {
+        "text": true,
+        "tools": true,
+        "usage": true,
+        "timeout": null,
+        "model_id": true,
+        "session": null
+      },
+      "probed": {
+        "text": null,
+        "tools": null,
+        "usage": null,
+        "timeout": null,
+        "model_id": null,
+        "session": null
+      },
+      "native": {
+        "accepts_token_ids": false,
+        "accepts_embeddings": false,
+        "imports_kv": false
+      },
+      "probe_evidence": null
+    },
+    {
+      "provider": "deepseek",
+      "sdk": "openai",
+      "sdk_version": "3.57.0",
+      "checked_on": "2026-11-23",
+      "source": "https://api-docs.deepseek.com/api/create-chat-completion",
+      "declared": {
+        "text": true,
+        "tools": true,
+        "usage": true,
+        "timeout": true,
+        "model_id": true,
+        "session": null
+      },
+      "probed": {
+        "text": true,
+        "tools": null,
+        "usage": true,
+        "timeout": true,
+        "model_id": true,
+        "session": null
+      },
+      "native": {
+        "accepts_token_ids": false,
+        "accepts_embeddings": false,
+        "imports_kv": false
+      },
+      "probe_evidence": "sha256:98ba215fe90f8280ef456fd4ce98dccb79b9c786ee18c9b719c021a14ce68e57"
+    },
+    {
+      "provider": "gemini",
+      "sdk": "google-genai",
+      "sdk_version": "3.6.1",
+      "checked_on": "2026-11-23",
+      "source": "https://pypi.org/project/google-genai/",
+      "declared": {
+        "text": true,
+        "tools": true,
+        "usage": true,
+        "timeout": true,
+        "model_id": true,
+        "session": null
+      },
+      "probed": {
+        "text": null,
+        "tools": null,
+        "usage": null,
+        "timeout": null,
+        "model_id": null,
+        "session": null
+      },
+      "native": {
+        "accepts_token_ids": false,
+        "accepts_embeddings": false,
+        "imports_kv": false
+      },
+      "probe_evidence": null
+    },
+    {
+      "provider": "openai",
+      "sdk": "openai",
+      "sdk_version": "3.57.0",
+      "checked_on": "2026-11-23",
+      "source": "https://pypi.org/project/openai/",
+      "declared": {
+        "text": true,
+        "tools": true,
+        "usage": true,
+        "timeout": true,
+        "model_id": true,
+        "session": null
+      },
+      "probed": {
+        "text": true,
+        "tools": null,
+        "usage": true,
+        "timeout": true,
+        "model_id": true,
+        "session": null
+      },
+      "native": {
+        "accepts_token_ids": false,
+        "accepts_embeddings": false,
+        "imports_kv": false
+      },
+      "probe_evidence": "sha256:98ba215fe90f8280ef456fd4ce98dccb79b9c786ee18c9b719c021a14ce68e57"
+    }
+  ]
+}

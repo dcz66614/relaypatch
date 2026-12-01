@@ -1,0 +1,14 @@
+{
+ "file": "tasks/config.example.json",
+ "checks": {
+  "schema_version": true,
+  "live_budget_zero": true,
+  "max_single_zero": true,
+  "gpu_zero": true,
+  "publish_external_false": true,
+  "send_messages_external_false": true,
+  "telemetry_off": true,
+  "budgets_decimal": true
+ },
+ "all_passed": true
+}

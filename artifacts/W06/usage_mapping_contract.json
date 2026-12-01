@@ -1,0 +1,115 @@
+{
+  "schema_version": "relaypatch.handoff/0.1",
+  "generated_by": "artifacts/W06/make_usage_contract.py",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "model_calls_performed": 0,
+  "note": "All amounts are Decimal strings computed in this run. Unknown stays unknown, never zero; a list-price computation is an estimate, never an invoice.",
+  "price_table": {
+    "provider": "acme",
+    "model": "model-2026-01",
+    "currency": "USD",
+    "effective_from": "2026-01-01",
+    "source": "https://example.com/pricing",
+    "unit": "token",
+    "rates": {
+      "input": "0.000001",
+      "cached_input": "0.0000005",
+      "output": "0.000002",
+      "reasoning": "0.000002"
+    }
+  },
+  "vendor_scope_mapping": [
+    {
+      "vendor": "vendor-a",
+      "input_tokens": "already includes cached_tokens",
+      "formula": "uncached = total_input - cached",
+      "reasoning_tokens": "already included in output_tokens",
+      "formula_output": "billable_output = output_total"
+    },
+    {
+      "vendor": "vendor-b",
+      "input_tokens": "excludes cached_tokens",
+      "formula": "uncached = total_input",
+      "reasoning_tokens": "reported separately from output_tokens",
+      "formula_output": "billable_output = output_total + reasoning_tokens"
+    }
+  ],
+  "steps": [
+    {
+      "name": "vendor_scope_conversion",
+      "vendor_a_uncached_input": 600,
+      "vendor_a_billable_output": 100,
+      "vendor_b_uncached_input": 1000,
+      "vendor_b_billable_output": 150,
+      "vendor_a_amount": "0.001",
+      "vendor_b_amount": "0.0015"
+    },
+    {
+      "name": "unknown_and_estimate_boundaries",
+      "missing_quantity_origin": "missing",
+      "missing_amount": null,
+      "missing_money_origin": "missing",
+      "char_estimate": {
+        "tokens": 100,
+        "quantity_origin": "missing",
+        "method": "chars_div_4_estimate"
+      },
+      "list_price_as_invoice": "amount is not an invoice amount"
+    },
+    {
+      "name": "reservation_lifecycle",
+      "timeout_settlement": {
+        "reservation_id": "res-1",
+        "status": "unknown_outcome",
+        "held": "10",
+        "reason": "outcome unknown; reservation stays held"
+      },
+      "held_after_timeout": {
+        "res-1": {
+          "held": "10",
+          "outcome": "unknown"
+        }
+      },
+      "settlement": {
+        "reservation_id": "res-1",
+        "status": "settled",
+        "actual": "6",
+        "released": "4"
+      },
+      "held_after_settlement": {
+        "res-1": {
+          "held": "0",
+          "outcome": "settled"
+        }
+      },
+      "complete_total": null,
+      "estimate_subtotal": "10"
+    },
+    {
+      "name": "gpu_accounting",
+      "hosted": {
+        "amount": null,
+        "reason": "included in provider quote; no separate GPU charge"
+      },
+      "self_hosted": {
+        "gpu_seconds": {
+          "value": "120",
+          "unit": "second",
+          "quantity_origin": "measured"
+        },
+        "rental_seconds": {
+          "value": "300",
+          "unit": "second",
+          "quantity_origin": "measured"
+        },
+        "rate_allocation": {
+          "value": "0.06",
+          "unit": "USD",
+          "quantity_origin": "measured",
+          "money_origin": "contract_rate"
+        }
+      }
+    }
+  ]
+}

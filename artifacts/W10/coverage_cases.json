@@ -1,0 +1,279 @@
+{
+  "schema_version": "relaypatch.handoff/0.1",
+  "generated_by": "artifacts/W10/make_coverage_cases.py",
+  "checked_on": "2026-11-25",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "model_calls_performed": 0,
+  "note": "One measured case per W10 acceptance item. Over-budget and over-long material is reported in unmet, never silently truncated; the opt-in truncation case is marked on the item. Language compression is refused, not performed.",
+  "cases": [
+    {
+      "case": "happy_path",
+      "items": 13,
+      "item_kinds": [
+        "acceptance",
+        "allowed_operation",
+        "artifact_field",
+        "budget",
+        "deadline",
+        "invariant",
+        "objective",
+        "required_fact"
+      ],
+      "unmet": [],
+      "bytes": 481,
+      "budget_bytes": 100000,
+      "retained": {
+        "objective": true,
+        "constraints": true,
+        "units": true,
+        "timestamps": true,
+        "errors": false,
+        "open_questions": false,
+        "acceptance_refs": true
+      },
+      "model_calls_performed": 0
+    },
+    {
+      "case": "negation_currency_timezone",
+      "items": 13,
+      "item_kinds": [
+        "acceptance",
+        "allowed_operation",
+        "artifact_field",
+        "budget",
+        "deadline",
+        "invariant",
+        "objective",
+        "required_fact"
+      ],
+      "unmet": [],
+      "bytes": 481,
+      "budget_bytes": 100000,
+      "retained": {
+        "objective": true,
+        "constraints": true,
+        "units": true,
+        "timestamps": true,
+        "errors": false,
+        "open_questions": false,
+        "acceptance_refs": true
+      },
+      "model_calls_performed": 0
+    },
+    {
+      "case": "code_line_drift",
+      "items": 11,
+      "item_kinds": [
+        "acceptance",
+        "allowed_operation",
+        "artifact_field",
+        "budget",
+        "deadline",
+        "invariant",
+        "objective",
+        "required_fact"
+      ],
+      "unmet": [
+        {
+          "kind": "artifact_fragment",
+          "field": "code",
+          "reason": "fragment_drifted"
+        }
+      ],
+      "bytes": 424,
+      "budget_bytes": 1048576,
+      "retained": {
+        "objective": true,
+        "constraints": true,
+        "units": true,
+        "timestamps": true,
+        "errors": false,
+        "open_questions": false,
+        "acceptance_refs": true
+      },
+      "model_calls_performed": 0
+    },
+    {
+      "case": "deleted_field",
+      "items": 11,
+      "item_kinds": [
+        "acceptance",
+        "allowed_operation",
+        "artifact_field",
+        "budget",
+        "deadline",
+        "invariant",
+        "objective",
+        "required_fact"
+      ],
+      "unmet": [
+        {
+          "kind": "artifact_field",
+          "field": "deleted_field",
+          "reason": "field_missing"
+        }
+      ],
+      "bytes": 358,
+      "budget_bytes": 1048576,
+      "retained": {
+        "objective": true,
+        "constraints": true,
+        "units": true,
+        "timestamps": true,
+        "errors": false,
+        "open_questions": false,
+        "acceptance_refs": true
+      },
+      "model_calls_performed": 0
+    },
+    {
+      "case": "long_quote_unmet",
+      "items": 10,
+      "item_kinds": [
+        "acceptance",
+        "allowed_operation",
+        "budget",
+        "deadline",
+        "invariant",
+        "objective",
+        "required_fact"
+      ],
+      "unmet": [
+        {
+          "kind": "artifact_field",
+          "field": "long_quote",
+          "reason": "fragment_exceeds_budget"
+        }
+      ],
+      "bytes": 329,
+      "budget_bytes": 1048576,
+      "retained": {
+        "objective": true,
+        "constraints": true,
+        "units": true,
+        "timestamps": true,
+        "errors": false,
+        "open_questions": false,
+        "acceptance_refs": true
+      },
+      "model_calls_performed": 0
+    },
+    {
+      "case": "long_quote_truncated_opt_in",
+      "items": 11,
+      "item_kinds": [
+        "acceptance",
+        "allowed_operation",
+        "artifact_field",
+        "budget",
+        "deadline",
+        "invariant",
+        "objective",
+        "required_fact"
+      ],
+      "unmet": [],
+      "bytes": 8556,
+      "budget_bytes": 1048576,
+      "retained": {
+        "objective": true,
+        "constraints": true,
+        "units": true,
+        "timestamps": true,
+        "errors": false,
+        "open_questions": false,
+        "acceptance_refs": true
+      },
+      "model_calls_performed": 0
+    },
+    {
+      "case": "over_budget",
+      "items": 0,
+      "item_kinds": [],
+      "unmet": [
+        {
+          "kind": "objective",
+          "field": "objective",
+          "reason": "over_budget"
+        },
+        {
+          "kind": "invariant",
+          "field": "invariants[0]",
+          "reason": "over_budget"
+        },
+        {
+          "kind": "invariant",
+          "field": "invariants[1]",
+          "reason": "over_budget"
+        },
+        {
+          "kind": "allowed_operation",
+          "field": "allowed_operations[0]",
+          "reason": "over_budget"
+        },
+        {
+          "kind": "allowed_operation",
+          "field": "allowed_operations[1]",
+          "reason": "over_budget"
+        },
+        {
+          "kind": "budget",
+          "field": "budget",
+          "reason": "over_budget"
+        },
+        {
+          "kind": "deadline",
+          "field": "deadline",
+          "reason": "over_budget"
+        },
+        {
+          "kind": "acceptance",
+          "field": "acceptance",
+          "reason": "over_budget"
+        },
+        {
+          "kind": "required_fact",
+          "field": "required_facts[0]",
+          "reason": "over_budget"
+        },
+        {
+          "kind": "required_fact",
+          "field": "required_facts[1]",
+          "reason": "over_budget"
+        },
+        {
+          "kind": "artifact_field",
+          "field": "code",
+          "reason": "over_budget"
+        },
+        {
+          "kind": "artifact_field",
+          "field": "deadline_note",
+          "reason": "over_budget"
+        },
+        {
+          "kind": "artifact_field",
+          "field": "release_notes",
+          "reason": "over_budget"
+        }
+      ],
+      "bytes": 0,
+      "budget_bytes": 0,
+      "retained": {
+        "objective": false,
+        "constraints": false,
+        "units": false,
+        "timestamps": false,
+        "errors": false,
+        "open_questions": false,
+        "acceptance_refs": false
+      },
+      "model_calls_performed": 0
+    },
+    {
+      "case": "summarize_refused",
+      "refused": true,
+      "model_calls_performed": 0
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "scope": "task IDs, required fields, dependency DAG, initial state, defaults and frozen references",
+  "work_package_count": 28,
+  "topological_order": [
+    "W00",
+    "W01",
+    "W02",
+    "W04",
+    "W06",
+    "W03",
+    "W05",
+    "W07",
+    "W08",
+    "W10",
+    "W19",
+    "W22",
+    "W24",
+    "W09",
+    "W20",
+    "W25",
+    "W11",
+    "W21",
+    "W12",
+    "W23",
+    "W13",
+    "W14",
+    "W15",
+    "W16",
+    "W17",
+    "W18",
+    "W26",
+    "W27"
+  ],
+  "initial_ready": [
+    "W02"
+  ],
+  "errors": []
+}

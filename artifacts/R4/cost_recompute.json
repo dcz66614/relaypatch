@@ -1,0 +1,308 @@
+{
+  "jsonl": {
+    "records": 244980,
+    "priced_attempts": 244570,
+    "priced_sum": "12.1305367",
+    "priced_openai_n": 122229,
+    "priced_openai_sum": "12.1305367",
+    "priced_deepseek_n": 122341,
+    "priced_deepseek_sum": "0",
+    "priced_deepseek_nonzero": 0,
+    "max_single_priced_openai": "0.001078",
+    "max_single_priced_all": "0.001078",
+    "carried_priced_n": 48876,
+    "carried_priced_sum": "4.5853060",
+    "fresh_priced_n": 195694,
+    "fresh_priced_sum": "7.5452307",
+    "unknown_cost_runs": 410,
+    "unknown_carried": 0,
+    "unknown_fresh": 410,
+    "unknown_by_provider": {
+      "openai": 261,
+      "deepseek": 149
+    },
+    "unknown_fresh_by_provider": {
+      "openai": 261,
+      "deepseek": 149
+    },
+    "unknown_runs_with_rid": 147,
+    "unknown_rids_total": 147
+  },
+  "attempt_ledger_csv": {
+    "rows": 549,
+    "by_source_sum": {
+      "jsonl_final_attempt": "0.0188922",
+      "ledger_settlement_first_attempt": "0.0196632",
+      "ledger_settlement_single_call": "0.0029822"
+    },
+    "by_source_n": {
+      "ledger_settlement_first_attempt": 249,
+      "jsonl_final_attempt": 249,
+      "ledger_settlement_single_call": 51
+    },
+    "jobs": 300,
+    "two_row_jobs": 249,
+    "one_row_jobs": 51,
+    "total_sum": "0.0415376"
+  },
+  "r3_windows_replicated": {
+    "B": {
+      "window": [
+        "2026-11-28T17:22:35Z",
+        "2026-11-28T17:35:15Z"
+      ],
+      "jobs": 13914,
+      "sum_usd": "0.4344490",
+      "openai_jobs": 6635,
+      "openai_sum_usd": "0.4344490",
+      "deepseek_jobs": 7279
+    },
+    "C": {
+      "window": [
+        "2026-11-28T18:27:45Z",
+        "2026-11-28T18:27:50Z"
+      ],
+      "jobs": 72,
+      "sum_usd": "0.0018230",
+      "openai_jobs": 25,
+      "openai_sum_usd": "0.0018230",
+      "deepseek_jobs": 47
+    },
+    "A": {
+      "window": [
+        "2026-11-28T14:57:50Z",
+        "2026-11-28T14:57:57Z"
+      ],
+      "jobs": 20,
+      "sum_usd": "0.0035812",
+      "openai_jobs": 20,
+      "openai_sum_usd": "0.0035812",
+      "deepseek_jobs": 0
+    },
+    "upper_0.4398532": "0.4398532"
+  },
+  "segments": {
+    "carried_before_1425": {
+      "jobs": 24947,
+      "sum_usd": "1.6843428",
+      "openai_jobs": 24947,
+      "deepseek_jobs": 0
+    },
+    "carried_from_1457": {
+      "jobs": 23696,
+      "sum_usd": "2.8676476",
+      "openai_jobs": 23696,
+      "deepseek_jobs": 0
+    },
+    "carried_1425_to_1457": {
+      "jobs": 233,
+      "sum_usd": "0.0333156",
+      "openai_jobs": 233,
+      "deepseek_jobs": 0
+    },
+    "fresh_P1_to_1721": {
+      "jobs": 59462,
+      "sum_usd": "0.3829751",
+      "openai_jobs": 5850,
+      "deepseek_jobs": 53612
+    },
+    "fresh_P2_1722_1823": {
+      "jobs": 85458,
+      "sum_usd": "4.1417288",
+      "openai_jobs": 42220,
+      "deepseek_jobs": 43238
+    },
+    "fresh_P3_from_1827": {
+      "jobs": 50774,
+      "sum_usd": "3.0205268",
+      "openai_jobs": 25283,
+      "deepseek_jobs": 25491
+    },
+    "fresh_gap_1824_1826": {
+      "jobs": 0,
+      "sum_usd": "0",
+      "openai_jobs": 0,
+      "deepseek_jobs": 0
+    }
+  },
+  "structural_bound_B1": {
+    "candidate_jobs": 159928,
+    "bound_usd": "10.0299032",
+    "definition": "sum of JSONL priced amounts over finals in {carried >=14:57:50Z} U {fresh P2 17:22-18:23} U {fresh P3 >=18:27}"
+  },
+  "trivial_bound_B0": {
+    "candidate_jobs": 244570,
+    "bound_usd": "12.1305367",
+    "definition": "sum of ALL JSONL priced amounts (every priced job rerun once at same price)"
+  },
+  "best_estimate": {
+    "pairs": 121968,
+    "equal_pairs": 6057,
+    "p_same": "0.04966056670602125147579693034",
+    "stub_rate_s": "0.1381526018257297018976003776",
+    "V_openai": "304.0116468669927789424644770",
+    "undetected_openai": "13.01164686699277894246447705",
+    "V_deepseek": "65.14535290006988120195667365",
+    "undetected_deepseek": "56.14535290006988120195667365",
+    "mean_openai_priced": "0.00009924434217738834482815043893",
+    "est_gap_usd": "0.001291332333959174366120581264",
+    "sensitivity_p_0.03": "0.0007800952060838661668499012166",
+    "sensitivity_p_0.08": "0.002080253882890309778266403244"
+  },
+  "live3_ledger": {
+    "rows": 465057,
+    "reserve_sum": "1323.7092352",
+    "settle_sum": "7.5485169",
+    "release_sum": "1315.2055311",
+    "held_total": "0.9551872",
+    "held_nonzero": 53,
+    "settlement_rows": 195745,
+    "reservation_rows": 195917,
+    "reservations_without_settlement": 172
+  },
+  "live2_ledger": {
+    "rows": 272657,
+    "reserve_sum": "2740.0945664",
+    "settle_sum": "18.445265781",
+    "release_sum": "2719.522657419",
+    "held_total": "2.126643200",
+    "held_nonzero": 86,
+    "settlement_rows": 90857,
+    "reservation_rows": 90943,
+    "reservations_without_settlement": 86
+  },
+  "held_coverage_live3": {
+    "unknown_rids": 147,
+    "unknown_rids_in_live3_ledger_held": 147,
+    "held_sum_over_unknown_rids_live3_ledger": "0.9011200",
+    "unknown_rids_in_live2_ledger_held": 0,
+    "held_sum_over_unknown_rids_live2_ledger": "0",
+    "unknown_rids_in_no_ledger": 0,
+    "live3_held_total": "0.9551872"
+  },
+  "live3_unsettled_reservations": {
+    "n": 172,
+    "held_sum": "0.9551872",
+    "in_jsonl_priced": 0,
+    "on_unknown_cost_records": 147,
+    "absent_from_jsonl": 25,
+    "absent_list": [
+      "live3-deepseek-P1012_blocked_401-B3_rule_reference-r2-a1",
+      "live3-deepseek-P1337_epoch_restart-B0_single_agent-r2-a1",
+      "live3-deepseek-P1407_numeric_unit_error-naive_full_history-r2-a1",
+      "live3-deepseek-P2125_oversize_payload-B0_single_agent-r2-a1",
+      "live3-deepseek-P2127_numeric_unit_error-B2_native_cache-r2-a1",
+      "live3-deepseek-P2127_numeric_unit_error-B5_relaypatch-r2-a1",
+      "live3-openai-P2125_oversize_payload-B2_native_cache-r2-a1",
+      "live3-deepseek-P2128_native_unimplemented-B0_single_agent-r2-a1",
+      "live3-deepseek-P2134_wrong_digest-B5_relaypatch-r2-a1",
+      "live3-deepseek-P2134_wrong_digest-B3_rule_reference-r2-a1",
+      "live3-deepseek-P2135_missing_base-B1_native_handoff-r2-a1",
+      "live3-deepseek-P2136_concurrent_cas-B0_single_agent-r2-a1",
+      "live3-deepseek-P2136_concurrent_cas-B1_native_handoff-r2-a1",
+      "live3-deepseek-P2137_epoch_restart-B3_rule_reference-r2-a1",
+      "live3-deepseek-P2141_oversize_payload-B0_single_agent-r2-a1",
+      "live3-deepseek-P2141_oversize_payload-B2_native_cache-r2-a1",
+      "live3-deepseek-P2142_unknown_schema-B5_relaypatch-r2-a1",
+      "live3-deepseek-P2142_unknown_schema-naive_full_history-r2-a1",
+      "live3-deepseek-P2142_unknown_schema-B2_native_cache-r2-a1",
+      "live3-deepseek-P2142_unknown_schema-B0_single_agent-r2-a1"
+    ]
+  },
+  "live2_jsonl": {
+    "records": 90866,
+    "priced_attempts": 90857,
+    "priced_sum": "18.406596886",
+    "unknown_cost_runs": 9
+  },
+  "live2_ledger_only_settlements": {
+    "n": 0,
+    "sum": "0"
+  },
+  "live2_unsettled_reservations": {
+    "n": 86,
+    "held_sum": "2.1266432",
+    "in_live2_jsonl_priced": 0,
+    "on_live2_unknown_cost_records": 9,
+    "absent_from_live2_jsonl": 77,
+    "absent_held_sum": "1.7285120",
+    "absent_rerun_in_live3": 77,
+    "absent_rerun_in_live3_held_sum": "1.7285120",
+    "absent_list": [
+      "live2-deepseek-S2405_date_filter_tz-B3_rule_reference-r1-a1",
+      "live2-deepseek-S2844_empty_table-B0_single_agent-r1-a1",
+      "live2-deepseek-S2861_date_filter_tz-B3_rule_reference-r1-a1",
+      "live2-deepseek-S2885_date_filter_tz-B3_rule_reference-r1-a1",
+      "live2-deepseek-S2897_date_filter_tz-B5_relaypatch-r1-a1",
+      "live2-deepseek-S2904_empty_table-B5_relaypatch-r1-a1",
+      "live2-deepseek-S2904_empty_table-B0_single_agent-r1-a1",
+      "live2-deepseek-S2906_tax_missing-B3_rule_reference-r1-a1",
+      "live2-deepseek-S2909_date_filter_tz-naive_full_history-r1-a1",
+      "live2-deepseek-S2910_error_location-B3_rule_reference-r1-a1",
+      "live2-deepseek-S2913_currency_mismatch-B2_native_cache-r1-a1",
+      "live2-deepseek-S2916_empty_table-B2_native_cache-r1-a1",
+      "live2-deepseek-S2916_empty_table-B5_relaypatch-r1-a1",
+      "live2-openai-P1231_numeric_unit_error-naive_full_history-r2-a1",
+      "live2-openai-P1231_numeric_unit_error-B1_native_handoff-r2-a1",
+      "live2-openai-P1231_numeric_unit_error-B3_rule_reference-r2-a1",
+      "live2-openai-P1232_native_unimplemented-B5_relaypatch-r2-a1",
+      "live2-openai-P1232_native_unimplemented-B2_native_cache-r2-a1",
+      "live2-openai-P1232_native_unimplemented-B0_single_agent-r2-a1",
+      "live2-openai-P1232_native_unimplemented-B1_native_handoff-r2-a1"
+    ],
+    "absent_rerun_list": [
+      "live2-deepseek-S2405_date_filter_tz-B3_rule_reference-r1-a1",
+      "live2-deepseek-S2844_empty_table-B0_single_agent-r1-a1",
+      "live2-deepseek-S2861_date_filter_tz-B3_rule_reference-r1-a1",
+      "live2-deepseek-S2885_date_filter_tz-B3_rule_reference-r1-a1",
+      "live2-deepseek-S2897_date_filter_tz-B5_relaypatch-r1-a1",
+      "live2-deepseek-S2904_empty_table-B5_relaypatch-r1-a1",
+      "live2-deepseek-S2904_empty_table-B0_single_agent-r1-a1",
+      "live2-deepseek-S2906_tax_missing-B3_rule_reference-r1-a1",
+      "live2-deepseek-S2909_date_filter_tz-naive_full_history-r1-a1",
+      "live2-deepseek-S2910_error_location-B3_rule_reference-r1-a1",
+      "live2-deepseek-S2913_currency_mismatch-B2_native_cache-r1-a1",
+      "live2-deepseek-S2916_empty_table-B2_native_cache-r1-a1",
+      "live2-deepseek-S2916_empty_table-B5_relaypatch-r1-a1",
+      "live2-openai-P1231_numeric_unit_error-naive_full_history-r2-a1",
+      "live2-openai-P1231_numeric_unit_error-B1_native_handoff-r2-a1",
+      "live2-openai-P1231_numeric_unit_error-B3_rule_reference-r2-a1",
+      "live2-openai-P1232_native_unimplemented-B5_relaypatch-r2-a1",
+      "live2-openai-P1232_native_unimplemented-B2_native_cache-r2-a1",
+      "live2-openai-P1232_native_unimplemented-B0_single_agent-r2-a1",
+      "live2-openai-P1232_native_unimplemented-B1_native_handoff-r2-a1"
+    ]
+  },
+  "live2_held_for_live3_unknown": {
+    "held_sum_live2_ledger_over_live3_unknown_rids": "0"
+  },
+  "totals": {
+    "jsonl_priced": "12.1305367",
+    "first_attempt_rerun": "0.0196632",
+    "orphan_single": "0.0029822",
+    "first_attempt_total_0.0226454": "0.0226454",
+    "reconciled_12.1531821": "12.1531821",
+    "r3_upper_0.4398532": "0.4398532",
+    "held_0.9551872": "0.9551872",
+    "add_12.1531821+0.4398532": "12.5930353",
+    "add_+held_13.5482225": "13.5482225",
+    "B1_bound": "10.0299032",
+    "add_12.1531821+B1": "22.1830853",
+    "add_12.1531821+B1+held": "23.1382725",
+    "B0_bound": "12.1305367",
+    "add_12.1531821+B0+held": "25.2389060",
+    "best_estimate_total": "12.15447343233395917436612058"
+  },
+  "cross_check_live3_run_json": {
+    "priced": "12.1305367",
+    "reconciled": "12.1531821",
+    "held": "0.9551872",
+    "unknown": 410,
+    "ledger_settle_sum": "7.5485169",
+    "ledger_reserve_sum": "1323.7092352",
+    "ledger_release_sum": "1315.2055311",
+    "verdict": "INCONCLUSIVE",
+    "verdict_held": "0.9551872",
+    "verdict_unknown": 410
+  }
+}

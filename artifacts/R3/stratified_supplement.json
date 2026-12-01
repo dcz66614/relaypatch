@@ -1,0 +1,150 @@
+{
+  "generated_by": "artifacts/R3/recompute_stratified.py (supplement)",
+  "never_pass_0_of_6_by_design_subset": {
+    "B0_single_agent": {
+      "extra_tasks_0_of_6": 506,
+      "complete_tasks_0_of_6": 712,
+      "extra_denominator": 2430,
+      "complete_denominator": 4375
+    },
+    "B1_native_handoff": {
+      "extra_tasks_0_of_6": 1614,
+      "complete_tasks_0_of_6": 707,
+      "extra_denominator": 2430,
+      "complete_denominator": 4375
+    },
+    "B2_native_cache": {
+      "extra_tasks_0_of_6": 1624,
+      "complete_tasks_0_of_6": 707,
+      "extra_denominator": 2430,
+      "complete_denominator": 4375
+    },
+    "B3_rule_reference": {
+      "extra_tasks_0_of_6": 1060,
+      "complete_tasks_0_of_6": 712,
+      "extra_denominator": 2430,
+      "complete_denominator": 4375
+    },
+    "B5_relaypatch": {
+      "extra_tasks_0_of_6": 503,
+      "complete_tasks_0_of_6": 759,
+      "extra_denominator": 2430,
+      "complete_denominator": 4375
+    },
+    "naive_full_history": {
+      "extra_tasks_0_of_6": 508,
+      "complete_tasks_0_of_6": 716,
+      "extra_denominator": 2430,
+      "complete_denominator": 4375
+    }
+  },
+  "r2_complete_but_design_extra_tasks": {
+    "n": 68,
+    "by_template": {
+      "currency_mismatch": 35,
+      "error_location": 33
+    },
+    "task_ids_sample": [
+      "S021_currency_mismatch",
+      "S030_error_location",
+      "S06_error_location",
+      "S105_currency_mismatch",
+      "S1098_error_location",
+      "S1125_currency_mismatch",
+      "S1209_currency_mismatch",
+      "S1233_currency_mismatch",
+      "S1266_error_location",
+      "S126_error_location"
+    ]
+  },
+  "design_complete_tasks_with_b1_missing_signal": [
+    {
+      "task_id": "S1359_version_delta",
+      "b1_missing_signal_runs": 1,
+      "template": "version_delta"
+    }
+  ],
+  "currency_extra_pass_by_true_currency": {
+    "B1_native_handoff": {
+      "CNY": {
+        "passed": 187,
+        "runs": 1914,
+        "pass_rate": 0.09770114942528736
+      },
+      "EUR": {
+        "passed": 165,
+        "runs": 1668,
+        "pass_rate": 0.09892086330935251
+      },
+      "GBP": {
+        "passed": 143,
+        "runs": 1656,
+        "pass_rate": 0.08635265700483091
+      },
+      "JPY": {
+        "passed": 178,
+        "runs": 1776,
+        "pass_rate": 0.10022522522522523
+      },
+      "USD": {
+        "passed": 184,
+        "runs": 1734,
+        "pass_rate": 0.1061130334486736
+      }
+    },
+    "B3_rule_reference": {
+      "CNY": {
+        "passed": 1213,
+        "runs": 1914,
+        "pass_rate": 0.6337513061650992
+      },
+      "EUR": {
+        "passed": 1062,
+        "runs": 1668,
+        "pass_rate": 0.6366906474820144
+      },
+      "GBP": {
+        "passed": 1037,
+        "runs": 1656,
+        "pass_rate": 0.626207729468599
+      },
+      "JPY": {
+        "passed": 1183,
+        "runs": 1776,
+        "pass_rate": 0.6661036036036037
+      },
+      "USD": {
+        "passed": 1362,
+        "runs": 1734,
+        "pass_rate": 0.7854671280276817
+      }
+    }
+  },
+  "b1_pass_on_extra_tasks_by_template": {
+    "tax_gross": 319,
+    "error_location": 196,
+    "similar_ids": 182,
+    "negative_amount": 110,
+    "numeric_unit_error": 6,
+    "tax_missing": 3
+  },
+  "b3_pass_on_extra_tasks_by_template": {
+    "tax_gross": 469,
+    "tax_missing": 217,
+    "similar_ids": 243,
+    "numeric_unit_error": 51,
+    "error_location": 147,
+    "negative_amount": 243
+  },
+  "b1_vs_b2_payload_identity": {
+    "tasks_checked": 228,
+    "frozen_tasks": 28,
+    "random_live2_tasks": 200,
+    "random_seed": 7,
+    "differences": {
+      "payload": 0,
+      "material": 0,
+      "user_evidence": 0
+    }
+  }
+}

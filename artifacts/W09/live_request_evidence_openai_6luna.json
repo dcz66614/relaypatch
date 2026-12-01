@@ -1,0 +1,122 @@
+{
+  "schema_version": "relaypatch.handoff/0.1",
+  "generated_by": "artifacts/W09/run_live_probe_6luna.py",
+  "checked_on": "2026-11-25",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "budget_usd": "1",
+  "estimated_total_cost_usd": "0.0000172",
+  "money_origin": "list_price_estimate",
+  "cost_ledger": {
+    "entries": [
+      {
+        "basis": "estimate",
+        "component": "reservation",
+        "entry_id": "live-probe-6luna:reservation",
+        "unit": "USD",
+        "value": "1"
+      }
+    ],
+    "by_unit": {
+      "USD": {
+        "estimate_known_subtotal": "1",
+        "local_measured_known_subtotal": null,
+        "provider_actual_known_subtotal": null,
+        "unmeasured_components": [],
+        "complete_total": null
+      }
+    },
+    "note": "known subtotals are not a complete invoice; estimates and local measurements stay separate"
+  },
+  "held_reservations": {
+    "live-probe-6luna": {
+      "held": "1",
+      "outcome": "unknown"
+    }
+  },
+  "settlement": {
+    "reservation_id": "live-probe-6luna",
+    "status": "unknown_outcome",
+    "held": "1",
+    "reason": "outcome unknown; reservation stays held"
+  },
+  "note": "The estimate is priced from provider-reported usage at list prices; the invoice amount is unknown until the provider bills it, so the reservation stays held. Configured model gpt-6-luna per Sam's 2026-11-25 instruction; the W09 probe used gpt-4o-mini.",
+  "providers": {
+    "openai": {
+      "status": "PROBED",
+      "provider": "openai",
+      "configured_model": "gpt-6-luna",
+      "budget_usd": 1.0,
+      "estimated_cost_usd": "0.0000172",
+      "money_origin": "list_price_estimate",
+      "steps": {
+        "text_completion": {
+          "text": "PONG",
+          "configured_model": "gpt-6-luna",
+          "returned_model": "gpt-6-luna",
+          "provider_request_id": "chatcmpl-EnvaATvX3MocAEY34kKXdacVeB1Mn",
+          "resolved_revision": "unknown",
+          "revision_visibility": "unknown"
+        },
+        "timeout": {
+          "outcome": "failed_as_expected",
+          "error": "timeout"
+        },
+        "authentication_error": {
+          "outcome": "failed_as_expected",
+          "error": "authentication_error"
+        },
+        "usage_saved": {
+          "raw_usage": {
+            "completion_tokens": 28,
+            "prompt_tokens": 32,
+            "total_tokens": 60,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 17,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": 0,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "normalized_usage": {
+            "raw_usage": {
+              "input_tokens": 32,
+              "output_tokens": 28,
+              "cached_tokens": 0,
+              "reasoning_tokens": 17
+            },
+            "quantity_origin": "provider_reported",
+            "input_total": 32,
+            "cached_tokens": 0,
+            "uncached_input": 32,
+            "output_total": 28,
+            "reasoning_tokens": 17,
+            "billable_output": 28,
+            "cache_included": true,
+            "reasoning_included": true
+          },
+          "estimated_cost_usd": "0.0000172",
+          "money_origin": "list_price_estimate"
+        },
+        "structured_result_failure": {
+          "live_parse": {
+            "word": "PONG"
+          },
+          "live_text": "{\"word\":\"PONG\"}",
+          "malformed_input_rejected": {
+            "outcome": "failed_as_expected",
+            "error": "structured result is not valid JSON: Expecting value: line 1 column 1 (char 0)"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+absent n = 77
+live2 record forms for the 77 keys: {'other_live2_record:completed/None': 1, 'no_live2_record': 76}
+conflict rids n = 62 by repeat: {'r1': 62} by provider: {'openai': 19, 'deepseek': 43}
+absent by repeat: {'r1': 13, 'r2': 64} by provider: {'deepseek': 13, 'openai': 64}

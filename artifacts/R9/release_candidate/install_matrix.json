@@ -1,0 +1,90 @@
+{
+ "experiment": "R9 release-candidate acceptance",
+ "wheel": {
+  "file": "artifacts/R9/release_candidate/relaypatch-0.0.1-py3-none-any.whl",
+  "sha256": "d33cf1b0834678b08f066360bd599d8d4ca14dfa97ce30c8ff94866ead25dee8",
+  "bytes": 139415
+ },
+ "previous_dist_wheel": [
+  {
+   "file": "dist/relaypatch-0.0.1-py3-none-any.whl",
+   "sha256": "a0c54013acdacfb751514810aa3f9ce5f278269e0ec502b60362f0366b46a825",
+   "bytes": 103662
+  }
+ ],
+ "venv": {
+  "python": "Python 3.12.3",
+  "pip_show": "Name: relaypatch\nVersion: 0.0.1\nSummary: Offline verified handoff reference core for heterogeneous agents\nHome-page: \nAuthor: \nAuthor-email: \nLicense: Apache-2.0\nLocation: /tmp/relaypatch-rc-venv-r9/lib/python3.12/site-packages\nRequires: \nRequired-by: \n---\nName: openai\nVersion: 3.57.0\nSummary: The official Python library for the openai API\nHome-page: \nAuthor: \nAuthor-email: OpenAI <support@openai.com>\nLicense: \nLocation: /tmp/relaypatch-rc-venv-r9/lib/python3.12/site-packages\nRequires: anyio, httpx2, jiter, pydantic, sniffio, typing-extensions\nRequired-by: \n"
+ },
+ "workdir": "/tmp/rc-work-r9",
+ "steps": [
+  {
+   "step": "pyproject_ships_report_html",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "step": "rebuild_wheel",
+   "passed": true,
+   "detail": "artifacts/R9/release_candidate/relaypatch-0.0.1-py3-none-any.whl 139415 bytes sha256:d33cf1b0834678b0"
+  },
+  {
+   "step": "clean_venv_install",
+   "passed": true,
+   "detail": "Python 3.12.3; wheel rc=0, openai SDK rc=0"
+  },
+  {
+   "step": "console_entrypoint_help",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "step": "installed_demo",
+   "passed": true,
+   "detail": "rc=0 model_calls=0"
+  },
+  {
+   "step": "installed_demo_full",
+   "passed": true,
+   "detail": "rc=0 status=OFFLINE_VERIFIED"
+  },
+  {
+   "step": "installed_verify",
+   "passed": true,
+   "detail": "rc=0"
+  },
+  {
+   "step": "readme_api_hook_runs",
+   "passed": true,
+   "detail": "rc=0 "
+  },
+  {
+   "step": "packaged_data_ships_contracts_and_report",
+   "passed": true,
+   "detail": "7 contracts, 3 examples"
+  },
+  {
+   "step": "core_negative_cases",
+   "passed": true,
+   "detail": "rc=0"
+  },
+  {
+   "step": "example_config_validates",
+   "passed": true,
+   "detail": "failed: []"
+  },
+  {
+   "step": "no_savings_claims",
+   "passed": true,
+   "detail": "unexpected hits: 0; reviewed honest lines: 9"
+  }
+ ],
+ "live": {
+  "ran": false,
+  "exempted": true,
+  "reason": "live probe exempted per P1-R5-02: adapter modules byte-identical to W14 probe-passed wheel; re-checked R9 vs R8 wheel; see artifacts/R6/live_probe_exemption.md",
+  "evidence": "artifacts/R6/live_probe_exemption.md",
+  "probe_cost_usd_list_estimate": 0.0001198
+ },
+ "all_passed": true
+}

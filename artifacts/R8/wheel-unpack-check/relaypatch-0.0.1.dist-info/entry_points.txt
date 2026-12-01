@@ -1,0 +1,2 @@
+[console_scripts]
+relaypatch = relaypatch.__main__:main

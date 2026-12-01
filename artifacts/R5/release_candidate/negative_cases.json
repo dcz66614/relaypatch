@@ -1,0 +1,56 @@
+{
+ "scope": "core negative cases from the installed wheel (offline)",
+ "cases": [
+  {
+   "case": "validate_request_missing_model",
+   "passed": true,
+   "detail": "adapter request is missing: model"
+  },
+  {
+   "case": "adapter_config_unknown_provider",
+   "passed": true,
+   "detail": "unknown provider"
+  },
+  {
+   "case": "map_error_401_authentication_no_retry",
+   "passed": true,
+   "detail": "authentication_error"
+  },
+  {
+   "case": "map_error_429_rate_limited_retry",
+   "passed": true,
+   "detail": "rate_limited"
+  },
+  {
+   "case": "stale_delta_rejected",
+   "passed": true,
+   "detail": "stale delta base; fetch current state"
+  },
+  {
+   "case": "duplicate_offer_ack_idempotent",
+   "passed": true,
+   "detail": "state=OFFERED"
+  },
+  {
+   "case": "complete_wrong_answer_fails_closed",
+   "passed": true,
+   "detail": "passed=False"
+  },
+  {
+   "case": "stale_receiver_epoch_rejected",
+   "passed": true,
+   "detail": "receiver epoch is absent or stale; materialize again"
+  },
+  {
+   "case": "unknown_revision_stays_unknown",
+   "passed": true,
+   "detail": "unknown"
+  },
+  {
+   "case": "invoke_native_unsupported",
+   "passed": true,
+   "detail": "native token/KV/latent execution is not implemented; use portable JSON"
+  }
+ ],
+ "all_passed": true
+}
