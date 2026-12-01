@@ -1,0 +1,9 @@
+Processing ./.
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: relaypatch
+  Building wheel for relaypatch (pyproject.toml): started
+  Building wheel for relaypatch (pyproject.toml): finished with status 'done'
+  Created wheel for relaypatch: filename=relaypatch-0.0.1-py3-none-any.whl size=20841 sha256=6de67301ce606fe626e84485a55d9fb904e16741cbe78d9c5c4f4c04c69cdc2a
+  Stored in directory: /tmp/pip-ephem-wheel-cache-ebd22777/wheels/dd/4f/cf/410599c0dba73c7c29fea47af416884501c2c44de26647b4b9
+Successfully built relaypatch

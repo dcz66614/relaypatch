@@ -1,0 +1,37 @@
+{
+ "status": "PASS",
+ "platform": {
+  "system": "Linux",
+  "machine": "x86_64",
+  "python": "3.12.3"
+ },
+ "network_required": false,
+ "build_dependencies": {
+  "setuptools": "68.1.2",
+  "wheel": "0.42.0"
+ },
+ "checks": {
+  "pyproject_ships_report_html": "PASS",
+  "rebuild_wheel": "PASS",
+  "clean_venv_install": "PASS",
+  "console_entrypoint_help": "PASS",
+  "installed_demo": "PASS",
+  "installed_demo_full": "PASS",
+  "installed_verify": "PASS",
+  "readme_api_hook_runs": "PASS",
+  "packaged_data_ships_contracts_and_report": "PASS",
+  "core_negative_cases": "PASS",
+  "example_config_validates": "PASS",
+  "no_savings_claims": "PASS"
+ },
+ "limitations": [
+  "Tested on Linux x86_64 with Python 3.12.3 only; Python 3.11 and Windows were not executed.",
+  "No live probe ran in R15 (offline acceptance only); the two-provider live probe is covered by exemption per P1-R5-02 — adapter modules byte-identical to the W14 probe-passed wheel ($0.0001198 list-price estimate). The R15-vs-R14 adapter re-check supporting the exemption was performed by Worker D in this task (adapters 5/5 byte-identical; see artifacts/R15/release_acceptance.md §3.2). No cloud provider, model inference or GPU integration is included or tested.",
+  "Live costs are list-price estimates; no invoice was received."
+ ],
+ "wheel": {
+  "file": "artifacts/R15/release_candidate/relaypatch-0.0.1-py3-none-any.whl",
+  "sha256": "e0fe7905d60b2512320e820d0b08a44949f1bde90ef264f460e110c436eb8194",
+  "bytes": 170474
+ }
+}

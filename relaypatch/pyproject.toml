@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "relaypatch"
+version = "0.0.1"
+description = "Offline verified handoff reference core for heterogeneous agents"
+requires-python = ">=3.11"
+dependencies = []
+license = {text = "Apache-2.0"}
+
+[project.scripts]
+relaypatch = "relaypatch.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["relaypatch*"]
+
+# The versioned record definitions (W01, W03) and the example reports live
+# at the project root, not inside the package. Ship them in the wheel as
+# shared data so a clean install can still obtain the schema and the
+# examples; relaypatch.cli.packaged_data locates them there or at the
+# project root when running from a source checkout. The W13 report page
+# (examples/report.html) ships alongside the example JSON reports.
+[tool.setuptools.data-files]
+"share/relaypatch/contracts" = ["contracts/*.json", "contracts/README.md"]
+"share/relaypatch/examples" = ["examples/*.json", "examples/*.html"]
