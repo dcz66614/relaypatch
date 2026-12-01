@@ -1,0 +1,53 @@
+{
+  "schema_version": "relaypatch.handoff/0.1",
+  "experiment_id": "RP-W12-20261128-live2",
+  "verdict": "INCONCLUSIVE",
+  "reason": "live quality/cost NOT fully measured on the formal sample: 194661 runs missing from the formal sample; 16825 task-conditions with no scored run; 50319 records vs 244980 planned; ledger settlements do not match run records",
+  "formal_n_tasks": 6805,
+  "formal_n_required_conservative": 1386,
+  "formal_n_required_at_observed_disagreement": 1298,
+  "coverage_complete": false,
+  "primary_comparisons": {
+    "B5_relaypatch_vs_B1_native_handoff": {
+      "observed_mean_difference_pp": 7.452853294146461,
+      "bootstrap_one_sided_95_lower_bound_pp": 6.916482978202302,
+      "non_inferiority_passes": true,
+      "p_value_holm_adjusted": 0.0
+    },
+    "B2_native_cache_vs_B1_native_handoff": {
+      "observed_mean_difference_pp": -0.03673769287288758,
+      "bootstrap_one_sided_95_lower_bound_pp": -0.07102620622091599,
+      "non_inferiority_passes": true,
+      "p_value_holm_adjusted": 0.0
+    },
+    "B3_rule_reference_vs_B1_native_handoff": {
+      "observed_mean_difference_pp": 0.9429341170707813,
+      "bootstrap_one_sided_95_lower_bound_pp": 0.7445505755571883,
+      "non_inferiority_passes": true,
+      "p_value_holm_adjusted": 0.0
+    }
+  },
+  "totals": {
+    "runs": 50319,
+    "passed": 46234,
+    "failed": 4085,
+    "pass_rate": 0.9188179415330193,
+    "priced_cost_usd_list_price_estimate": "4.254795549",
+    "invoice_cost_usd": "unknown",
+    "reserved_total_usd": "1568.1175552",
+    "held_total_usd": "0.309657600",
+    "input_tokens_total": 18933614,
+    "output_tokens_total": 4180332,
+    "cached_tokens_total": 3301033,
+    "reasoning_tokens_total": 3206409,
+    "latency_p50_s": 1.52,
+    "latency_p95_s": 6.0760999999999985,
+    "latency_max_s": 69.354,
+    "slowest_run_key": "deepseek|S029_date_filter_tz|naive_full_history|1",
+    "slowest_run_latency_s": 69.354,
+    "cpao_usd": "0.00009202741594930137993684301596",
+    "cpao_partial": true,
+    "unknown_cost_runs": 7,
+    "known_cost_only_note": "priced cost sums only runs that returned usage; runs that never got usage have unknown cost (held reservations), never $0"
+  }
+}

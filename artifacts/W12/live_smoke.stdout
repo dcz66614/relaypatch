@@ -1,0 +1,229 @@
+{
+  "status": "LIVE_RUN_DONE",
+  "jobs_attempted": 8,
+  "task_passed": 6,
+  "failed": 2,
+  "not_attempted": 0,
+  "redacted_records": 0,
+  "arm_status": {
+    "openai": "ok",
+    "deepseek": "ok"
+  },
+  "ledger_report": {
+    "entries": [
+      {
+        "basis": "provider_actual",
+        "component": "reservation_release",
+        "entry_id": "live-deepseek-P01_repeat_ack-B1_native_handoff-r1-a1:release",
+        "unit": "USD",
+        "value": "0.04417755"
+      },
+      {
+        "basis": "estimate",
+        "component": "reservation",
+        "entry_id": "live-deepseek-P01_repeat_ack-B1_native_handoff-r1-a1:reservation",
+        "unit": "USD",
+        "value": "0.0442368"
+      },
+      {
+        "basis": "provider_actual",
+        "component": "settlement",
+        "entry_id": "live-deepseek-P01_repeat_ack-B1_native_handoff-r1-a1:settlement",
+        "unit": "USD",
+        "value": "0.00005925"
+      },
+      {
+        "basis": "provider_actual",
+        "component": "reservation_release",
+        "entry_id": "live-deepseek-P01_repeat_ack-B5_relaypatch-r1-a1:release",
+        "unit": "USD",
+        "value": "0.04406475"
+      },
+      {
+        "basis": "estimate",
+        "component": "reservation",
+        "entry_id": "live-deepseek-P01_repeat_ack-B5_relaypatch-r1-a1:reservation",
+        "unit": "USD",
+        "value": "0.0442368"
+      },
+      {
+        "basis": "provider_actual",
+        "component": "settlement",
+        "entry_id": "live-deepseek-P01_repeat_ack-B5_relaypatch-r1-a1:settlement",
+        "unit": "USD",
+        "value": "0.00017205"
+      },
+      {
+        "basis": "provider_actual",
+        "component": "reservation_release",
+        "entry_id": "live-deepseek-S01_tax_gbp-B1_native_handoff-r1-a1:release",
+        "unit": "USD",
+        "value": "0.0440586"
+      },
+      {
+        "basis": "estimate",
+        "component": "reservation",
+        "entry_id": "live-deepseek-S01_tax_gbp-B1_native_handoff-r1-a1:reservation",
+        "unit": "USD",
+        "value": "0.0442368"
+      },
+      {
+        "basis": "provider_actual",
+        "component": "settlement",
+        "entry_id": "live-deepseek-S01_tax_gbp-B1_native_handoff-r1-a1:settlement",
+        "unit": "USD",
+        "value": "0.0001782"
+      },
+      {
+        "basis": "provider_actual",
+        "component": "reservation_release",
+        "entry_id": "live-deepseek-S01_tax_gbp-B5_relaypatch-r1-a1:release",
+        "unit": "USD",
+        "value": "0.04400325"
+      },
+      {
+        "basis": "estimate",
+        "component": "reservation",
+        "entry_id": "live-deepseek-S01_tax_gbp-B5_relaypatch-r1-a1:reservation",
+        "unit": "USD",
+        "value": "0.0442368"
+      },
+      {
+        "basis": "provider_actual",
+        "component": "settlement",
+        "entry_id": "live-deepseek-S01_tax_gbp-B5_relaypatch-r1-a1:settlement",
+        "unit": "USD",
+        "value": "0.00023355"
+      },
+      {
+        "basis": "provider_actual",
+        "component": "reservation_release",
+        "entry_id": "live-openai-P01_repeat_ack-B1_native_handoff-r1-a1:release",
+        "unit": "USD",
+        "value": "0.0179857"
+      },
+      {
+        "basis": "estimate",
+        "component": "reservation",
+        "entry_id": "live-openai-P01_repeat_ack-B1_native_handoff-r1-a1:reservation",
+        "unit": "USD",
+        "value": "0.0180224"
+      },
+      {
+        "basis": "provider_actual",
+        "component": "settlement",
+        "entry_id": "live-openai-P01_repeat_ack-B1_native_handoff-r1-a1:settlement",
+        "unit": "USD",
+        "value": "0.0000367"
+      },
+      {
+        "basis": "provider_actual",
+        "component": "reservation_release",
+        "entry_id": "live-openai-P01_repeat_ack-B5_relaypatch-r1-a1:release",
+        "unit": "USD",
+        "value": "0.0179121"
+      },
+      {
+        "basis": "estimate",
+        "component": "reservation",
+        "entry_id": "live-openai-P01_repeat_ack-B5_relaypatch-r1-a1:reservation",
+        "unit": "USD",
+        "value": "0.0180224"
+      },
+      {
+        "basis": "provider_actual",
+        "component": "settlement",
+        "entry_id": "live-openai-P01_repeat_ack-B5_relaypatch-r1-a1:settlement",
+        "unit": "USD",
+        "value": "0.0001103"
+      },
+      {
+        "basis": "provider_actual",
+        "component": "reservation_release",
+        "entry_id": "live-openai-S01_tax_gbp-B1_native_handoff-r1-a1:release",
+        "unit": "USD",
+        "value": "0.0179531"
+      },
+      {
+        "basis": "estimate",
+        "component": "reservation",
+        "entry_id": "live-openai-S01_tax_gbp-B1_native_handoff-r1-a1:reservation",
+        "unit": "USD",
+        "value": "0.0180224"
+      },
+      {
+        "basis": "provider_actual",
+        "component": "settlement",
+        "entry_id": "live-openai-S01_tax_gbp-B1_native_handoff-r1-a1:settlement",
+        "unit": "USD",
+        "value": "0.0000693"
+      },
+      {
+        "basis": "provider_actual",
+        "component": "reservation_release",
+        "entry_id": "live-openai-S01_tax_gbp-B5_relaypatch-r1-a1:release",
+        "unit": "USD",
+        "value": "0.0178985"
+      },
+      {
+        "basis": "estimate",
+        "component": "reservation",
+        "entry_id": "live-openai-S01_tax_gbp-B5_relaypatch-r1-a1:reservation",
+        "unit": "USD",
+        "value": "0.0180224"
+      },
+      {
+        "basis": "provider_actual",
+        "component": "settlement",
+        "entry_id": "live-openai-S01_tax_gbp-B5_relaypatch-r1-a1:settlement",
+        "unit": "USD",
+        "value": "0.0001239"
+      }
+    ],
+    "by_unit": {
+      "USD": {
+        "estimate_known_subtotal": "0.2490368",
+        "local_measured_known_subtotal": null,
+        "provider_actual_known_subtotal": "0.24903680",
+        "unmeasured_components": [],
+        "complete_total": null
+      }
+    },
+    "note": "known subtotals are not a complete invoice; estimates and local measurements stay separate"
+  },
+  "held_reservations": {
+    "live-deepseek-P01_repeat_ack-B1_native_handoff-r1-a1": {
+      "held": "0",
+      "outcome": "settled"
+    },
+    "live-deepseek-P01_repeat_ack-B5_relaypatch-r1-a1": {
+      "held": "0",
+      "outcome": "settled"
+    },
+    "live-deepseek-S01_tax_gbp-B1_native_handoff-r1-a1": {
+      "held": "0",
+      "outcome": "settled"
+    },
+    "live-deepseek-S01_tax_gbp-B5_relaypatch-r1-a1": {
+      "held": "0",
+      "outcome": "settled"
+    },
+    "live-openai-P01_repeat_ack-B1_native_handoff-r1-a1": {
+      "held": "0",
+      "outcome": "settled"
+    },
+    "live-openai-P01_repeat_ack-B5_relaypatch-r1-a1": {
+      "held": "0",
+      "outcome": "settled"
+    },
+    "live-openai-S01_tax_gbp-B1_native_handoff-r1-a1": {
+      "held": "0",
+      "outcome": "settled"
+    },
+    "live-openai-S01_tax_gbp-B5_relaypatch-r1-a1": {
+      "held": "0",
+      "outcome": "settled"
+    }
+  },
+  "runs_file": "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/artifacts/W12/results/live_runs.jsonl"
+}

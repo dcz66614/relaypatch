@@ -1,0 +1,31 @@
+resuming: 194200 runs already recorded (spent $9.1100099, priced 193796; cell means $/call: protocol/openai 0.00006582832810833521864193141786, structured/openai 0.0001436351043805612594113620808, protocol/deepseek 0, structured/deepseek 0)
+building offline reference (no spend)...
+offline reference built in 17.4s: 122490 records, 40830 prompts
+jobs to run: 50780 of 244980 (194200 already recorded)
+wave repeat=3: 50780 jobs
+progress: 196200 done (passed 195786, failed 414, not_attempted 0), spent $9.1683081
+progress: 198200 done (passed 197786, failed 414, not_attempted 0), spent $9.2333949
+progress: 200200 done (passed 199780, failed 420, not_attempted 0), spent $9.2984783
+progress: 202200 done (passed 201780, failed 420, not_attempted 0), spent $9.3642338
+progress: 204200 done (passed 203780, failed 420, not_attempted 0), spent $9.4291703
+progress: 206200 done (passed 205780, failed 420, not_attempted 0), spent $9.4957197
+progress: 208200 done (passed 207780, failed 420, not_attempted 0), spent $9.5609649
+progress: 210200 done (passed 209780, failed 420, not_attempted 0), spent $9.6292176
+progress: 212200 done (passed 211779, failed 421, not_attempted 0), spent $9.7736469
+progress: 214200 done (passed 213779, failed 421, not_attempted 0), spent $9.9160629
+progress: 216200 done (passed 215778, failed 422, not_attempted 0), spent $10.0626065
+progress: 218200 done (passed 217778, failed 422, not_attempted 0), spent $10.2038136
+progress: 220200 done (passed 219778, failed 422, not_attempted 0), spent $10.3457854
+progress: 222200 done (passed 221778, failed 422, not_attempted 0), spent $10.4887738
+progress: 224200 done (passed 223777, failed 423, not_attempted 0), spent $10.6345684
+progress: 226200 done (passed 225777, failed 423, not_attempted 0), spent $10.7804976
+progress: 228200 done (passed 227776, failed 424, not_attempted 0), spent $10.9237326
+progress: 230200 done (passed 229776, failed 424, not_attempted 0), spent $11.0636717
+progress: 232200 done (passed 231775, failed 425, not_attempted 0), spent $11.2082307
+progress: 234200 done (passed 233775, failed 425, not_attempted 0), spent $11.3480216
+progress: 236200 done (passed 235775, failed 425, not_attempted 0), spent $11.4938039
+progress: 238200 done (passed 237775, failed 425, not_attempted 0), spent $11.6361300
+progress: 240200 done (passed 239775, failed 425, not_attempted 0), spent $11.7811120
+progress: 242200 done (passed 241775, failed 425, not_attempted 0), spent $11.9286945
+progress: 244200 done (passed 243775, failed 425, not_attempted 0), spent $12.0759890
+progress: 244980 done (passed 244555, failed 425, not_attempted 0), spent $12.1305367

@@ -1,0 +1,35 @@
+{
+  "experiment_id": "RP-W12-20261128-live2",
+  "started_at": "2026-11-28T16:06:41Z",
+  "updated_at": "2026-11-28T16:15:04Z",
+  "jobs_planned": 244980,
+  "jobs_done": 90800,
+  "task_passed": 90791,
+  "failed": 9,
+  "not_attempted": 0,
+  "harness_errors": 0,
+  "priced_calls": 90791,
+  "spent_usd": "18.401731486",
+  "extrapolated_total_usd": "35.38241446380249730988974691",
+  "extrapolated_total_basis": "mix_aware",
+  "rolling_1000_mean_usd_per_call": "0.0000659511",
+  "rolling_1000_expected_mean_usd_per_call": "0.00007502003821701936064835659613",
+  "rolling_1000_ratio_vs_expected": "0.8791131218730578669332077540",
+  "rolling_1000_mix": {
+    "protocol": 1000,
+    "structured": 0
+  },
+  "family_means_usd_per_call": {
+    "protocol": "0.00007502003821701936064835659613",
+    "structured": "0.0004036818426813361311177905064"
+  },
+  "family_jobs_done": {
+    "protocol": 55532,
+    "structured": 35268
+  },
+  "guard_tripped": null,
+  "arm_status": {
+    "openai": "ok",
+    "deepseek": "ok"
+  }
+}

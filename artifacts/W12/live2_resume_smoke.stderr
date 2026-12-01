@@ -1,0 +1,8 @@
+resuming: 50319 runs already recorded (spent $4.254795549, priced 50312; protocol mean $0.00007627023135507975283805144417/call, structured mean $0.0003373632076297686053783614759/call)
+building offline reference (no spend)...
+offline reference built in 16.7s: 122490 records, 40830 prompts
+jobs to run: 8 of 244980 (50319 already recorded)
+wave repeat=2: 6 jobs
+progress: 50325 done (passed 50318, failed 7, not_attempted 0), spent $4.255106523
+wave repeat=3: 2 jobs
+progress: 50327 done (passed 50320, failed 7, not_attempted 0), spent $4.255193691

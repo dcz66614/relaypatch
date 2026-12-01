@@ -1,0 +1,9 @@
+resuming: 83996 runs already recorded (spent $17.951993786, priced 83987; protocol mean $0.00007626587964122247080314443464/call, structured mean $0.0004036818426813361311177905064/call)
+building offline reference (no spend)...
+offline reference built in 17.5s: 122490 records, 40830 prompts
+provider filter: only ['openai'] (80484 jobs in scope)
+jobs to run: 8 of 244980 (83996 already recorded)
+wave repeat=2: 6 jobs
+progress: 84002 done (passed 83993, failed 9, not_attempted 0), spent $17.952398886
+wave repeat=3: 2 jobs
+progress: 84004 done (passed 83995, failed 9, not_attempted 0), spent $17.952605586

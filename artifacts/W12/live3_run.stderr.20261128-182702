@@ -1,0 +1,97 @@
+resuming: 122569 runs already recorded (spent $5.3997625, priced 122200; cell means $/call: protocol/openai 0.00006581075729133281443157364590, structured/openai 0.0001431415532879818594104308390, protocol/deepseek 0, structured/deepseek 0)
+building offline reference (no spend)...
+offline reference built in 18.2s: 122490 records, 40830 prompts
+jobs to run: 122411 of 244980 (122569 already recorded)
+wave repeat=2: 41349 jobs
+progress: 124569 done (passed 124195, failed 374, not_attempted 0), spent $5.4658495
+progress: 126569 done (passed 126195, failed 374, not_attempted 0), spent $5.5308883
+progress: 128569 done (passed 128195, failed 374, not_attempted 0), spent $5.5961682
+progress: 130569 done (passed 130195, failed 374, not_attempted 0), spent $5.7201041
+progress: 132569 done (passed 132195, failed 374, not_attempted 0), spent $5.8646350
+progress: 134569 done (passed 134195, failed 374, not_attempted 0), spent $6.0108763
+progress: 136569 done (passed 136194, failed 375, not_attempted 0), spent $6.1509162
+progress: 138569 done (passed 138194, failed 375, not_attempted 0), spent $6.2968510
+progress: 140569 done (passed 140194, failed 375, not_attempted 0), spent $6.4391276
+progress: 142569 done (passed 142194, failed 375, not_attempted 0), spent $6.5842117
+progress: 144569 done (passed 144192, failed 377, not_attempted 0), spent $6.7274507
+progress: 146569 done (passed 146192, failed 377, not_attempted 0), spent $6.8752700
+progress: 148569 done (passed 148192, failed 377, not_attempted 0), spent $7.0197702
+progress: 150569 done (passed 150192, failed 377, not_attempted 0), spent $7.1640932
+progress: 152569 done (passed 152191, failed 378, not_attempted 0), spent $7.3062246
+progress: 154569 done (passed 154191, failed 378, not_attempted 0), spent $7.4491495
+progress: 156569 done (passed 156191, failed 378, not_attempted 0), spent $7.5902647
+progress: 158569 done (passed 158191, failed 378, not_attempted 0), spent $7.7321564
+progress: 160569 done (passed 160191, failed 378, not_attempted 0), spent $7.8779366
+progress: 162569 done (passed 162191, failed 378, not_attempted 0), spent $8.0272086
+progress: 163918 done (passed 163540, failed 378, not_attempted 0), spent $8.1238815
+wave repeat=3: 81062 jobs
+progress: 165918 done (passed 165540, failed 378, not_attempted 0), spent $8.1711769
+progress: 167918 done (passed 167540, failed 378, not_attempted 0), spent $8.2383321
+progress: 169918 done (passed 169540, failed 378, not_attempted 0), spent $8.3049009
+progress: 171918 done (passed 171540, failed 378, not_attempted 0), spent $8.3712469
+progress: 173918 done (passed 173540, failed 378, not_attempted 0), spent $8.4373212
+progress: 175918 done (passed 175540, failed 378, not_attempted 0), spent $8.5028200
+progress: 177918 done (passed 177540, failed 378, not_attempted 0), spent $8.5684757
+progress: 179918 done (passed 179539, failed 379, not_attempted 0), spent $8.6343538
+progress: 181918 done (passed 181539, failed 379, not_attempted 0), spent $8.6992481
+progress: 183918 done (passed 183539, failed 379, not_attempted 0), spent $8.7656342
+progress: 185918 done (passed 185539, failed 379, not_attempted 0), spent $8.8306491
+progress: 187918 done (passed 187539, failed 379, not_attempted 0), spent $8.8958167
+progress: 189918 done (passed 189539, failed 379, not_attempted 0), spent $8.9620289
+progress: 191918 done (passed 191539, failed 379, not_attempted 0), spent $9.0271461
+progress: 193918 done (passed 193539, failed 379, not_attempted 0), spent $9.0940565
+ARM STOPPED deepseek: 10 consecutive non-rate-limit transport failures
+ARM STOPPED deepseek: 10 consecutive non-rate-limit transport failures
+ARM STOPPED deepseek: 10 consecutive non-rate-limit transport failures
+ARM STOPPED deepseek: 10 consecutive non-rate-limit transport failures
+ARM STOPPED deepseek: 10 consecutive non-rate-limit transport failures
+ARM STOPPED deepseek: 10 consecutive non-rate-limit transport failures
+ARM STOPPED deepseek: 10 consecutive non-rate-limit transport failures
+ARM STOPPED deepseek: 10 consecutive non-rate-limit transport failures
+ARM STOPPED deepseek: 10 consecutive non-rate-limit transport failures
+ARM STOPPED deepseek: 10 consecutive non-rate-limit transport failures
+ARM STOPPED deepseek: 10 consecutive non-rate-limit transport failures
+ARM STOPPED deepseek: 10 consecutive non-rate-limit transport failures
+ARM STOPPED deepseek: 10 consecutive non-rate-limit transport failures
+ARM STOPPED deepseek: 10 consecutive non-rate-limit transport failures
+ARM STOPPED deepseek: 10 consecutive non-rate-limit transport failures
+ARM STOPPED deepseek: 10 consecutive non-rate-limit transport failures
+ARM STOPPED deepseek: 10 consecutive non-rate-limit transport failures
+ARM STOPPED deepseek: 10 consecutive non-rate-limit transport failures
+ARM STOPPED deepseek: 10 consecutive non-rate-limit transport failures
+ARM STOPPED deepseek: 10 consecutive non-rate-limit transport failures
+ARM STOPPED deepseek: 10 consecutive non-rate-limit transport failures
+ARM STOPPED deepseek: 10 consecutive non-rate-limit transport failures
+ARM STOPPED deepseek: 10 consecutive non-rate-limit transport failures
+ARM STOPPED deepseek: 10 consecutive non-rate-limit transport failures
+ARM STOPPED deepseek: 10 consecutive non-rate-limit transport failures
+ARM STOPPED deepseek: 10 consecutive non-rate-limit transport failures
+ARM STOPPED deepseek: 10 consecutive non-rate-limit transport failures
+ARM STOPPED openai: 10 consecutive non-rate-limit transport failures
+ARM STOPPED openai: 10 consecutive non-rate-limit transport failures
+ARM STOPPED openai: 10 consecutive non-rate-limit transport failures
+ARM STOPPED openai: 10 consecutive non-rate-limit transport failures
+ARM STOPPED openai: 10 consecutive non-rate-limit transport failures
+ARM STOPPED openai: 10 consecutive non-rate-limit transport failures
+ARM STOPPED openai: 10 consecutive non-rate-limit transport failures
+ARM STOPPED openai: 10 consecutive non-rate-limit transport failures
+ARM STOPPED openai: 10 consecutive non-rate-limit transport failures
+ARM STOPPED openai: 10 consecutive non-rate-limit transport failures
+ARM STOPPED openai: 10 consecutive non-rate-limit transport failures
+ARM STOPPED openai: 10 consecutive non-rate-limit transport failures
+ARM STOPPED openai: 10 consecutive non-rate-limit transport failures
+ARM STOPPED openai: 10 consecutive non-rate-limit transport failures
+ARM STOPPED openai: 10 consecutive non-rate-limit transport failures
+ARM STOPPED openai: 10 consecutive non-rate-limit transport failures
+ARM STOPPED openai: 10 consecutive non-rate-limit transport failures
+ARM STOPPED openai: 10 consecutive non-rate-limit transport failures
+ARM STOPPED openai: 10 consecutive non-rate-limit transport failures
+ARM STOPPED openai: 10 consecutive non-rate-limit transport failures
+ARM STOPPED openai: 10 consecutive non-rate-limit transport failures
+ARM STOPPED openai: 10 consecutive non-rate-limit transport failures
+ARM STOPPED openai: 10 consecutive non-rate-limit transport failures
+ARM STOPPED openai: 10 consecutive non-rate-limit transport failures
+ARM STOPPED openai: 10 consecutive non-rate-limit transport failures
+ARM STOPPED openai: 10 consecutive non-rate-limit transport failures
+ARM STOPPED openai: 10 consecutive non-rate-limit transport failures
+ARM STOPPED openai: 10 consecutive non-rate-limit transport failures

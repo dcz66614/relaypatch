@@ -1,0 +1,8 @@
+{
+  "output": "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/artifacts/W12/live2_preregistration.json",
+  "experiment_id": "RP-W12-20261128-live2",
+  "task_list_sha256": "sha256:221045bf9907f000e6085fa3a038b925a067864ece457eaa71b02dd3262549a8",
+  "tasks": 6805,
+  "cost_guard_passed": false,
+  "live_run_blocked": true
+}

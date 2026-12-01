@@ -1,0 +1,22 @@
+2026-11-28T17:42:54Z monitor started
+2026-11-28T17:42:55Z poll 1: jobs 132000/244980 spent $5.8216518 extrap $12.09938507122071286170066744 guard=None arms={'openai': 'ok', 'deepseek': 'ok'} pid=17575 fds=224 jsonl=132089 failed=374
+2026-11-28T17:47:57Z poll 2: jobs 138400/244980 spent $6.2818860 extrap $12.10598718559579729570704805 guard=None arms={'openai': 'ok', 'deepseek': 'ok'} pid=17575 fds=221 jsonl=138457 failed=375
+2026-11-28T17:52:59Z poll 3: jobs 144500/244980 spent $6.7193978 extrap $12.10910304129144889643911479 guard=None arms={'openai': 'ok', 'deepseek': 'ok'} pid=17575 fds=227 jsonl=144603 failed=377
+2026-11-28T17:58:03Z poll 4: jobs 150600/244980 spent $7.1642058 extrap $12.12397829071724555720757650 guard=None arms={'openai': 'ok', 'deepseek': 'ok'} pid=17575 fds=220 jsonl=150764 failed=377
+2026-11-28T18:03:05Z poll 5: jobs 157100/244980 spent $7.6268483 extrap $12.11475177074358654748822549 guard=None arms={'openai': 'ok', 'deepseek': 'ok'} pid=17575 fds=228 jsonl=157147 failed=378
+2026-11-28T18:08:06Z poll 6: jobs 163400/244980 spent $8.0871596 extrap $12.12634137889215860163840288 guard=None arms={'openai': 'ok', 'deepseek': 'ok'} pid=17575 fds=233 jsonl=163516 failed=378
+2026-11-28T18:13:09Z poll 7: jobs 172200/244980 spent $8.3816452 extrap $12.13317942890389227670501089 guard=None arms={'openai': 'ok', 'deepseek': 'ok'} pid=17575 fds=225 jsonl=172353 failed=378
+2026-11-28T18:18:13Z poll 8: jobs 183300/244980 spent $8.7453500 extrap $12.13108556293224971150030376 guard=None arms={'openai': 'ok', 'deepseek': 'ok'} pid=17575 fds=225 jsonl=183375 failed=379
+2026-11-28T18:23:15Z poll 9: jobs 193200/244980 spent $9.0712079 extrap $12.13104343846714641036677380 guard=None arms={'openai': 'ok', 'deepseek': 'ok'} pid=17575 fds=220 jsonl=193275 failed=379
+2026-11-28T18:28:17Z monitor started
+2026-11-28T18:28:17Z poll 1: jobs 194900/244980 spent $9.1256194 extrap $12.13005390299927543034545313 guard=None arms={'openai': 'ok', 'deepseek': 'ok'} pid=2117 fds=224 jsonl=194990 failed=414
+2026-11-28T18:33:21Z poll 2: jobs 200500/244980 spent $9.3087760 extrap $12.12752567527756153366019747 guard=None arms={'openai': 'ok', 'deepseek': 'ok'} pid=2117 fds=234 jsonl=200626 failed=420
+2026-11-28T18:38:28Z poll 3: jobs 206200/244980 spent $9.4957197 extrap $12.12763655061205216442531567 guard=None arms={'openai': 'ok', 'deepseek': 'ok'} pid=2117 fds=222 jsonl=206323 failed=420
+2026-11-28T18:43:32Z poll 4: jobs 212500/244980 spent $9.7914842 extrap $12.12542821749496398907254615 guard=None arms={'openai': 'ok', 'deepseek': 'ok'} pid=2117 fds=223 jsonl=212627 failed=421
+2026-11-28T18:48:36Z poll 5: jobs 219000/244980 spent $10.2605650 extrap $12.12666176651645569620253164 guard=None arms={'openai': 'ok', 'deepseek': 'ok'} pid=2117 fds=222 jsonl=219145 failed=422
+2026-11-28T18:53:41Z poll 6: jobs 225500/244980 spent $10.7254583 extrap $12.12471326858346005380746286 guard=None arms={'openai': 'ok', 'deepseek': 'ok'} pid=2117 fds=222 jsonl=225658 failed=423
+2026-11-28T18:58:45Z poll 7: jobs 231900/244980 spent $11.1872683 extrap $12.12530031004634767282459691 guard=None arms={'openai': 'ok', 'deepseek': 'ok'} pid=2117 fds=242 jsonl=232021 failed=425
+2026-11-28T19:03:50Z poll 8: jobs 238200/244980 spent $11.6361300 extrap $12.12287072662837590125870708 guard=None arms={'openai': 'ok', 'deepseek': 'ok'} pid=2117 fds=243 jsonl=238380 failed=425
+2026-11-28T19:08:54Z poll 9: jobs 244900/244980 spent $12.1256912 extrap $12.13043395846502849953295080 guard=None arms={'openai': 'ok', 'deepseek': 'ok'} pid=2117 fds=199 jsonl=244980 failed=425
+2026-11-28T19:13:57Z poll 10: jobs 244980/244980 spent $12.1305367 extrap $12.13053670000000000000000000 guard=None arms={'openai': 'ok', 'deepseek': 'ok'} pid=None fds=None jsonl=244980 failed=425
+2026-11-28T19:13:57Z monitor exiting: {"outcome": "COMPLETE", "jobs_done": 244980, "spent_usd": "12.1305367", "extrapolated_total_usd": "12.13053670000000000000000000", "failed": 425, "arm_status": {"openai": "ok", "deepseek": "ok"}}

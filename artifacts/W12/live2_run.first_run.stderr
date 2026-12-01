@@ -1,0 +1,29 @@
+resuming: 3512 runs already recorded
+building offline reference (no spend)...
+offline reference built in 16.9s: 122490 records, 40830 prompts
+jobs to run: 241468 of 244980 (3512 already recorded)
+wave repeat=1: 80488 jobs
+progress: 2000 done (passed 2000, failed 0, not_attempted 0), spent $0.157481572
+progress: 4000 done (passed 4000, failed 0, not_attempted 0), spent $0.309714003
+progress: 6000 done (passed 5999, failed 1, not_attempted 0), spent $0.466286816
+progress: 8000 done (passed 7998, failed 2, not_attempted 0), spent $0.617822129
+progress: 10000 done (passed 9997, failed 3, not_attempted 0), spent $0.770570747
+progress: 12000 done (passed 11997, failed 3, not_attempted 0), spent $0.925424003
+progress: 14000 done (passed 13996, failed 4, not_attempted 0), spent $1.079422978
+progress: 16000 done (passed 15996, failed 4, not_attempted 0), spent $1.242358173
+progress: 18000 done (passed 17996, failed 4, not_attempted 0), spent $1.392496686
+progress: 20000 done (passed 19996, failed 4, not_attempted 0), spent $1.543105363
+progress: 22000 done (passed 21995, failed 5, not_attempted 0), spent $1.697853156
+progress: 24000 done (passed 23994, failed 6, not_attempted 0), spent $1.851342006
+progress: 26000 done (passed 25994, failed 6, not_attempted 0), spent $2.000424933
+progress: 28000 done (passed 27994, failed 6, not_attempted 0), spent $2.156995660
+progress: 30000 done (passed 29994, failed 6, not_attempted 0), spent $2.313474050
+progress: 32000 done (passed 31994, failed 6, not_attempted 0), spent $2.464085493
+progress: 34000 done (passed 33994, failed 6, not_attempted 0), spent $2.613251403
+progress: 36000 done (passed 35994, failed 6, not_attempted 0), spent $2.765249249
+progress: 38000 done (passed 37994, failed 6, not_attempted 0), spent $2.911487817
+progress: 40000 done (passed 39993, failed 7, not_attempted 0), spent $3.068077165
+progress: 42000 done (passed 41993, failed 7, not_attempted 0), spent $3.221426484
+progress: 44000 done (passed 43993, failed 7, not_attempted 0), spent $3.369291370
+progress: 46000 done (passed 45993, failed 7, not_attempted 0), spent $3.646936970
+COST GUARD TRIPPED: cost_guard_rolling_unit: trailing-1000-call mean $0.000371973936/call > $0.000358/call

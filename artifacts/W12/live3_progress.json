@@ -1,0 +1,47 @@
+{
+  "experiment_id": "RP-W12-20261128-live3",
+  "started_at": "2026-11-28T18:27:30Z",
+  "updated_at": "2026-11-28T19:09:05Z",
+  "jobs_planned": 244980,
+  "jobs_done": 244980,
+  "task_passed": 244555,
+  "failed": 425,
+  "not_attempted": 0,
+  "harness_errors": 0,
+  "priced_calls": 244570,
+  "spent_usd": "12.1305367",
+  "extrapolated_total_usd": "12.13053670000000000000000000",
+  "extrapolated_total_basis": "mix_aware_per_cell",
+  "rolling_1000_mean_usd_per_call": "0.0000735483",
+  "rolling_1000_expected_mean_usd_per_call": "0.00007215114838058222831885383326",
+  "rolling_1000_ratio_vs_expected": "1.019364232597492265674109208",
+  "rolling_1000_cells": {
+    "structured/deepseek": 498,
+    "structured/openai": 502
+  },
+  "cell_means_usd_per_call": {
+    "protocol/openai": "0.00006576581350998695172136906554",
+    "protocol/deepseek": "0",
+    "structured/openai": "0.0001437273872123151958542905045",
+    "structured/deepseek": "0"
+  },
+  "family_means_usd_per_call": {
+    "protocol": "0.00003285652391936616186942132183",
+    "structured": "0.00007186369360615759792714525225"
+  },
+  "cell_jobs_done": {
+    "protocol/openai": 70002,
+    "protocol/deepseek": 70002,
+    "structured/openai": 52488,
+    "structured/deepseek": 52488
+  },
+  "family_jobs_done": {
+    "protocol": 140004,
+    "structured": 104976
+  },
+  "guard_tripped": null,
+  "arm_status": {
+    "openai": "ok",
+    "deepseek": "ok"
+  }
+}

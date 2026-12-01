@@ -1,0 +1,236 @@
+{
+  "demo": "offline exact-field handoff",
+  "implemented_path": "portable_json",
+  "model_calls_performed": 0,
+  "task_contract_passed": true,
+  "task_contract_scope": "exact selected JSON fields; not general semantic correctness",
+  "state_after_duplicate_ack": "OFFERED",
+  "rejections": [
+    {
+      "scenario": "stale_delta",
+      "reason": "stale delta base; fetch current state"
+    },
+    {
+      "scenario": "stale_receiver_epoch",
+      "reason": "receiver epoch is absent or stale; materialize again"
+    }
+  ],
+  "full_state_recovery": true,
+  "epoch_refresh_required_new_materialization": true,
+  "byte_counts": {
+    "full_current_artifact": 13563,
+    "selected_fields": 41,
+    "offer_envelope": 405,
+    "materialization_receipt": 387,
+    "first_handoff_control_trace": 1629
+  },
+  "local_duration_seconds": "0.016019008",
+  "billing_and_model_tokens": null,
+  "provider_savings": null,
+  "native_check": {
+    "mode": "kv_cache",
+    "compatible": false,
+    "implemented": false,
+    "usable": false,
+    "missing_or_invalid": [
+      "adapter_revision",
+      "chat_template_digest",
+      "kv_dtype",
+      "kv_format",
+      "positions_digest",
+      "prefix_digest",
+      "rope_digest",
+      "special_tokens_digest",
+      "task",
+      "tenant",
+      "tokenizer_digest",
+      "tokenizer_revision",
+      "weights_digest",
+      "weights_revision"
+    ],
+    "mismatches": [],
+    "reason": "endpoint support or exact identity checks failed"
+  },
+  "cost_ledger": {
+    "entries": [
+      {
+        "basis": "local_measured",
+        "component": "offline_runtime",
+        "entry_id": "local-runtime",
+        "unit": "seconds",
+        "value": "0.016019008"
+      },
+      {
+        "basis": "unmeasured",
+        "component": "cache_reads",
+        "entry_id": "unmeasured-cache_reads",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "cache_writes",
+        "entry_id": "unmeasured-cache_writes",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "gpu",
+        "entry_id": "unmeasured-gpu",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "judge",
+        "entry_id": "unmeasured-judge",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "network",
+        "entry_id": "unmeasured-network",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "receiver_model",
+        "entry_id": "unmeasured-receiver_model",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "repair_fallback",
+        "entry_id": "unmeasured-repair_fallback",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "retrieval",
+        "entry_id": "unmeasured-retrieval",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "sender_model",
+        "entry_id": "unmeasured-sender_model",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "local_measured",
+        "component": "materialized_payload",
+        "entry_id": "wire-selection",
+        "unit": "bytes",
+        "value": "41"
+      }
+    ],
+    "by_unit": {
+      "USD": {
+        "estimate_known_subtotal": null,
+        "local_measured_known_subtotal": null,
+        "provider_actual_known_subtotal": null,
+        "unmeasured_components": [
+          "cache_reads",
+          "cache_writes",
+          "gpu",
+          "judge",
+          "network",
+          "receiver_model",
+          "repair_fallback",
+          "retrieval",
+          "sender_model"
+        ],
+        "complete_total": null
+      },
+      "bytes": {
+        "estimate_known_subtotal": null,
+        "local_measured_known_subtotal": "41",
+        "provider_actual_known_subtotal": null,
+        "unmeasured_components": [],
+        "complete_total": null
+      },
+      "seconds": {
+        "estimate_known_subtotal": null,
+        "local_measured_known_subtotal": "0.016019008",
+        "provider_actual_known_subtotal": null,
+        "unmeasured_components": [],
+        "complete_total": null
+      }
+    },
+    "note": "known subtotals are not a complete invoice; estimates and local measurements stay separate"
+  },
+  "audit": {
+    "artifacts": 3,
+    "states": 1,
+    "receipts": 2,
+    "handoffs": 2,
+    "events": 9,
+    "task_budgets": 1,
+    "root_budgets": 0
+  },
+  "task_execution_budget": {
+    "intent_limit": 16,
+    "used": 2
+  },
+  "events": [
+    {
+      "data": {
+        "envelope_digest": "sha256:46e6a71bf8334f89adb64c541f633d8c81b87b463df57ffd420d94387db88ea7"
+      },
+      "kind": "offer",
+      "previous": null,
+      "sequence": 1,
+      "digest": "sha256:7cd74c8acc57f79abb12485dc55919094115ae97f6e97b0082ee2025d09c8018"
+    },
+    {
+      "data": {
+        "message_id": "delivery-1"
+      },
+      "kind": "ack",
+      "previous": "sha256:7cd74c8acc57f79abb12485dc55919094115ae97f6e97b0082ee2025d09c8018",
+      "sequence": 2,
+      "digest": "sha256:2cbfa2d10677d5680dd31700fba8dead34a66cca0930ffd78d522f9acb9646cd"
+    },
+    {
+      "data": {},
+      "kind": "accept",
+      "previous": "sha256:2cbfa2d10677d5680dd31700fba8dead34a66cca0930ffd78d522f9acb9646cd",
+      "sequence": 3,
+      "digest": "sha256:e0a25fe885e27fab300abc6c2ddec6fe561e9d93d78b365ed1be1e684b0eac38"
+    },
+    {
+      "data": {
+        "receipt_digest": "sha256:c2a0ffb38fef61b9ccfef7c837c3a6657ac1bec99db216226fde3773980e20b2",
+        "ticket": "sha256:747387cdaecf1795f58732001329c7e4057082ae527c5a384cf7df2b626b6e0c"
+      },
+      "kind": "task_ready",
+      "previous": "sha256:e0a25fe885e27fab300abc6c2ddec6fe561e9d93d78b365ed1be1e684b0eac38",
+      "sequence": 4,
+      "digest": "sha256:5ca6a56e3b9bcc618d9372c841dcfd31422fb3572d773711cdb0d69aba3c24d4"
+    },
+    {
+      "data": {
+        "handoff_id": "handoff-1",
+        "passed": true,
+        "request_id": "request-1",
+        "result_digest": "sha256:8e05eeb82eb9bfe231aee7414957f29fcb2864e90128e6d1fc7891c0254965db",
+        "scope": "exact selected JSON fields; not general semantic correctness",
+        "state": "COMPLETED",
+        "ticket": "sha256:747387cdaecf1795f58732001329c7e4057082ae527c5a384cf7df2b626b6e0c",
+        "validator": "exact_projection/v1"
+      },
+      "kind": "complete",
+      "previous": "sha256:5ca6a56e3b9bcc618d9372c841dcfd31422fb3572d773711cdb0d69aba3c24d4",
+      "sequence": 5,
+      "digest": "sha256:81ae4afb7b36c93e7567e4a4fb93cf454536b861626d305f8593587a55273655"
+    }
+  ],
+  "measurement_note": "Bytes are canonical JSON representation sizes, not an on-wire network capture. This run measures local control/data mechanisms only; it does not establish LLM quality, token savings or GPU speedup."
+}

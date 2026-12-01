@@ -1,0 +1,161 @@
+{
+  "schema_version": "relaypatch.handoff/0.1",
+  "experiment_id": "RP-W12-20261128-live2",
+  "generated_by": "artifacts/W12/make_live2_preregistration.py",
+  "checked_on": "2026-11-28",
+  "python": "3.12.3",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "git_sha": null,
+  "git_note": "no git repository covers this work; the frozen reference is the task-list hash below, not a commit",
+  "amends": "artifacts/W12/preregistration.json (frozen; this is a new experiment version, not an edit of it)",
+  "authorization": {
+    "source": "Sam, RelayPatch side chat, 2026-11-28 13:01 GMT",
+    "words": "继续跑测试 没问题了就提交",
+    "prior_authorization": "Sam, 2026-11-26: '没有预算 跑就完了' — no budget cap — still in force",
+    "interpretation": "Continue running tests; if no problems, proceed to submission. This segment expands and freezes the formal sample only and runs no live calls."
+  },
+  "task_list_sha256": "sha256:221045bf9907f000e6085fa3a038b925a067864ece457eaa71b02dd3262549a8",
+  "task_list": "artifacts/W12/live2_tasks.json",
+  "task_list_note": "relaypatch.canonical.digest cannot hash this list (canonical() caps a single JSON value at 1,048,576 bytes / 4,096 items; the list is ~4.17 MB / 6,805 items). The hash uses the same byte serialization via hashlib (generate_live2_tasks.list_sha256); on the frozen 28 it agrees with canonical.digest (sha256:08518282b2609...).",
+  "tasks": 6805,
+  "clusters": {
+    "protocol": {
+      "calibration": 2917,
+      "holdout": 972
+    },
+    "structured": {
+      "calibration": 1944,
+      "holdout": 972
+    }
+  },
+  "information_permissions": "all conditions receive the same task object, history, contract and required_fields; no condition sees another condition's output or the holdout labels during calibration",
+  "conditions": [
+    "B0_single_agent",
+    "B1_native_handoff",
+    "B2_native_cache",
+    "B3_rule_reference",
+    "B5_relaypatch",
+    "naive_full_history"
+  ],
+  "teaching_only": [
+    "naive_full_history"
+  ],
+  "unsupported_conditions": [
+    "B6_native_token_kv",
+    "B7_heterogeneous"
+  ],
+  "not_run_conditions": [
+    "B4_leanctx"
+  ],
+  "versions": {
+    "relaypatch_bench": "W12 offline bench, live2 sample (no release version; code frozen by task-list hash)",
+    "scorer": "bench.compare.score_structured (template dispatch; frozen 28 resolved via _FROZEN_TEMPLATE, branch bodies unchanged) + verification.StructuredVerifier (deterministic)",
+    "model": null,
+    "model_note": "no live model in the offline expansion; the live arms are frozen below and BLOCKED on the cost guard until resolved"
+  },
+  "frozen_models": {
+    "openai": "gpt-6-luna",
+    "deepseek": "deepseek-flash"
+  },
+  "seed": 20261128,
+  "repeats_per_task": 3,
+  "jobs_planned": 244980,
+  "cache_strata": [
+    "cold (repeat 1, empty cache)",
+    "hot (repeats 2-3, warmed cache)"
+  ],
+  "non_inferiority_bound_pp": 2,
+  "alpha_one_sided": "0.05",
+  "power": "0.80",
+  "formal_n": 6805,
+  "formal_n_note": "04 §6 conservative recomputation from the live1 run: Wilson upper bound on the observed paired disagreement rate, B5 vs B1 (8/28 tasks disagreed, Wilson upper 0.440, N = 6,805). This experiment IS the formal sample.",
+  "exclusion_rules": "a run is excluded only if the harness itself errors; excluded runs are listed with their reason, never silently dropped",
+  "holdout_rule": "no threshold, model, prompt, or selection is tuned on the holdout split; a change after seeing holdout results is a new experiment version",
+  "primary_comparisons": [
+    "B5_relaypatch vs B1_native_handoff",
+    "B2_native_cache vs B1_native_handoff",
+    "B3_rule_reference vs B1_native_handoff"
+  ],
+  "prompt": {
+    "version": 2,
+    "system_prompt": "You are the receiving agent in a task handoff. The user message is a JSON object with three keys: \"objective\" (what the task asks for), \"material\" (the material delivered to you), and \"answer_fields\" (the field names your reply must contain). The material is either a flat JSON object of fields or a list of items; for a list, each item's data field name is in its source.field and its value is in its content. Reply with exactly one flat JSON object whose keys are exactly the answer_fields: copy each delivered field exactly with the same value, and compute the remaining fields from the material. Do not add explanations, do not nest the material, and do not add any text outside the JSON object. Do not invent a value for a field that was not delivered; leave absent fields out.",
+    "system_prompt_sha256": "sha256:15f8712106715bcb7baf4c5d583caa36bbc02f60f8bb6876c0158fbfbf40dace",
+    "user_evidence": "canonical JSON of {\"objective\", \"material\", \"answer_fields\"}; \"material\" is exactly the payload bench.baselines.strategies.build_payload returns for that condition",
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "prices": {
+    "tables": {
+      "openai": {
+        "provider": "openai",
+        "model": "gpt-6-luna",
+        "currency": "USD",
+        "effective_from": "2026-11-26",
+        "source": "https://platform.openai.com/docs/pricing",
+        "unit": "per_token",
+        "rates": {
+          "input": "0.0000001",
+          "cached_input": "0.00000001",
+          "output": "0.0000005"
+        }
+      },
+      "deepseek_peak": {
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "currency": "USD",
+        "effective_from": "2026-11-26",
+        "source": "https://api-docs.deepseek.com/quick_start/pricing",
+        "unit": "per_token",
+        "rates": {
+          "input": "0.0000003",
+          "cached_input": "0.000000006",
+          "output": "0.0000012"
+        }
+      },
+      "deepseek_off_peak": {
+        "provider": "deepseek",
+        "model": "deepseek-flash",
+        "currency": "USD",
+        "effective_from": "2026-11-26",
+        "source": "https://api-docs.deepseek.com/quick_start/pricing",
+        "unit": "per_token",
+        "rates": {
+          "input": "0.00000015",
+          "cached_input": "0.000000003",
+          "output": "0.0000006"
+        }
+      }
+    },
+    "rates_unit": "per_token (W06 price_usage convention). Source prices quoted per 1M tokens, divided by 1,000,000: openai $0.10/$0.01/$0.50, deepseek peak $0.30/$0.006/$1.20, off-peak $0.15/$0.003/$0.60.",
+    "checked_on": "2026-11-26",
+    "sources": {
+      "openai": "https://platform.openai.com/docs/pricing",
+      "deepseek": "https://api-docs.deepseek.com/quick_start/pricing"
+    },
+    "invoice": "unknown until the providers bill it; never 0",
+    "unknown_costs": [
+      "cache_storage",
+      "cache_write",
+      "cpu",
+      "gpu",
+      "network",
+      "invoice"
+    ]
+  },
+  "cost_guard": {
+    "guard_usd": "100",
+    "estimate": "172.6772733000000000000000",
+    "estimate_method": "artifacts/W12/estimate_live2_cost.py: same method as the live1 estimator, 244,980 jobs, chars/4 tokens, cold third at full input / hot two-thirds cached, 800 output tokens assumed per call, peak rates for deepseek",
+    "guard_passed": false,
+    "live_run_blocked": true,
+    "block_reason": "conservative estimate $172.68 exceeds the $100 stop rule from the task brief; do not start the live run until this is resolved",
+    "measured_cross_check": {
+      "live1_actual_per_call_usd": "0.000179",
+      "linear_scaling_244980_calls_usd": "43.92",
+      "note": "live1 actually spent $0.180724 for 1,008 calls ($0.000179/call). Linear scaling gives ~$44. The estimator overshoots mainly on output tokens: it assumes 800/call, but live1 measured 254,207 output tokens / 1,008 calls = 252/call (229,921 of them reasoning). At 252 output tokens/call the same method gives ~$58.57 at peak rates (~$38 at off-peak deepseek). The 800-token assumption was NOT changed to fit the guard — changing it post hoc would be relaxing the rule. Resolution needs a decision: accept the conservative $172.68, re-derive the estimate from measured output tokens with justification, or get Sam's explicit go-ahead."
+    }
+  },
+  "verdict_rule": "INCONCLUSIVE unless live quality and live cost are both measured on the formal sample; thresholds are never relaxed after the fact; repeats are not independent samples",
+  "model_calls_performed": 0
+}

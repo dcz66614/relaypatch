@@ -1,0 +1,38 @@
+{
+  "experiment_id": "RP-W12-20261125",
+  "verdict": "INCONCLUSIVE",
+  "runs": 504,
+  "aggregates": {
+    "B0_single_agent": {
+      "tasks_passed": 84,
+      "bytes_sent_total": 13338,
+      "completeness_failures": 0
+    },
+    "B1_native_handoff": {
+      "tasks_passed": 54,
+      "bytes_sent_total": 3258,
+      "completeness_failures": 30
+    },
+    "B2_native_cache": {
+      "tasks_passed": 54,
+      "bytes_sent_total": 1252,
+      "completeness_failures": 30
+    },
+    "B3_rule_reference": {
+      "tasks_passed": 54,
+      "bytes_sent_total": 16380,
+      "completeness_failures": 30
+    },
+    "B5_relaypatch": {
+      "tasks_passed": 84,
+      "bytes_sent_total": 174078,
+      "completeness_failures": 0
+    },
+    "naive_full_history": {
+      "tasks_passed": 84,
+      "bytes_sent_total": 21486,
+      "completeness_failures": 0
+    }
+  },
+  "output": "artifacts/W12/results/offline_run.json"
+}

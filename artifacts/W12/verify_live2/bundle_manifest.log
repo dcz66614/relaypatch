@@ -1,0 +1,17 @@
+{
+  "status": "FAIL",
+  "files_checked": 95,
+  "scope": "declared delivery files; not a digital signature",
+  "errors": [
+    "hash mismatch: relaypatch/.gitignore",
+    "hash mismatch: relaypatch/README.md",
+    "hash mismatch: relaypatch/dist/relaypatch-0.0.1-py3-none-any.whl",
+    "hash mismatch: relaypatch/pyproject.toml",
+    "hash mismatch: relaypatch/relaypatch/__main__.py",
+    "hash mismatch: relaypatch/relaypatch/canonical.py",
+    "hash mismatch: relaypatch/relaypatch/runtime.py",
+    "hash mismatch: relaypatch/relaypatch/store.py",
+    "hash mismatch: tasks/NEXT_ACTION.md",
+    "hash mismatch: tasks/progress.json"
+  ]
+}

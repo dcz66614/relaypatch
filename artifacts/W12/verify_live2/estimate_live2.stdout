@@ -1,0 +1,32 @@
+{
+  "experiment_id": "RP-W12-20261128-live2",
+  "jobs": 244980,
+  "tasks": 6805,
+  "system_prompt_chars": 782,
+  "max_input_chars_per_call": 3148,
+  "max_user_evidence_chars": 2366,
+  "output_tokens_per_call_assumed": 800,
+  "pricing": "peak rates for deepseek (conservative); standard for openai",
+  "by_provider": {
+    "deepseek": {
+      "calls": "122490",
+      "avg_input_tokens_per_call": "345.3",
+      "cold_input_cost_usd": "4.229773125000000000000",
+      "hot_cached_cost_usd": "0.1691909250000000000000",
+      "output_cost_usd": "117.5904",
+      "total_cost_usd": "121.9893640500000000000000"
+    },
+    "openai": {
+      "calls": "122490",
+      "avg_input_tokens_per_call": "345.3",
+      "cold_input_cost_usd": "1.409924375000000000000",
+      "hot_cached_cost_usd": "0.2819848750000000000000",
+      "output_cost_usd": "48.996",
+      "total_cost_usd": "50.6879092500000000000000"
+    }
+  },
+  "estimated_total_cost_usd": "172.6772733000000000000000",
+  "guard_usd": "100",
+  "guard_passed": false,
+  "money_origin": "list_price_estimate"
+}

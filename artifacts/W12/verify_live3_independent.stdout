@@ -1,0 +1,138 @@
+{
+ "records": 244980,
+ "statuses": {
+  "completed": 244555,
+  "failed": 425
+ },
+ "providers": {
+  "openai": 122490,
+  "deepseek": 122490
+ },
+ "experiment_ids": {
+  "RP-W12-20261128-live2": 48876,
+  "RP-W12-20261128-live3": 196104
+ },
+ "carried": 48876,
+ "duplicates": 0,
+ "missing_keys": 0,
+ "extra_keys": 0,
+ "unmeasured_cells": 0,
+ "by_condition": {
+  "B0_single_agent": {
+   "passes": 31202,
+   "runs": 40830,
+   "rate": 0.7641929953465589
+  },
+  "B1_native_handoff": {
+   "passes": 22762,
+   "runs": 40830,
+   "rate": 0.5574822434484448
+  },
+  "B2_native_cache": {
+   "passes": 22754,
+   "runs": 40830,
+   "rate": 0.557286309086456
+  },
+  "B3_rule_reference": {
+   "passes": 27396,
+   "runs": 40830,
+   "rate": 0.6709772226304188
+  },
+  "B5_relaypatch": {
+   "passes": 30447,
+   "runs": 40830,
+   "rate": 0.7457016899338722
+  },
+  "naive_full_history": {
+   "passes": 31010,
+   "runs": 40830,
+   "rate": 0.7594905706588293
+  }
+ },
+ "comparisons": {
+  "B5_relaypatch_vs_B1_native_handoff": {
+   "observed_pp": 18.821944648542736,
+   "normal_lower_pp": 18.059731853151742,
+   "disagreements": 2500,
+   "formal_n_observed": 5681,
+   "formal_n_conservative": 5831
+  },
+  "B2_native_cache_vs_B1_native_handoff": {
+   "observed_pp": -0.01959343619887339,
+   "normal_lower_pp": -0.19298893649306675,
+   "disagreements": 975,
+   "formal_n_observed": 2216,
+   "formal_n_conservative": 2326
+  },
+  "B3_rule_reference_vs_B1_native_handoff": {
+   "observed_pp": 11.349497918197404,
+   "normal_lower_pp": 10.75814714175509,
+   "disagreements": 1630,
+   "formal_n_observed": 3704,
+   "formal_n_conservative": 3838
+  }
+ },
+ "failure_reasons_top": [
+  [
+   "(completed)",
+   244555
+  ],
+  [
+   "harness_error: OSError: [Errno 24] Too many open files",
+   185
+  ],
+  [
+   "transport_error:unknown",
+   147
+  ],
+  [
+   "harness_error: OSError: [Errno 24] Too many open files: '/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/artifacts/W12/results/live3_runs.jsonl'",
+   73
+  ],
+  [
+   "harness_error: OperationalError: unable to open database file",
+   5
+  ]
+ ],
+ "harness_errors": 263,
+ "transport_errors": 147,
+ "parse_errors": 15,
+ "jsonl_priced_total": "12.1305367",
+ "reconciled_total": "12.1531821",
+ "diff_rids": 249,
+ "orphan_rids": 51,
+ "priced_without_settlement": []
+}
+PASS records == 244980
+PASS completed == 244555
+PASS failed == 425
+PASS openai == deepseek == 122490
+PASS carried == 48876
+PASS no duplicates/missing/extra
+PASS no unmeasured cells
+PASS by_condition B0_single_agent passes match
+PASS by_condition B1_native_handoff passes match
+PASS by_condition B2_native_cache passes match
+PASS by_condition B3_rule_reference passes match
+PASS by_condition B5_relaypatch passes match
+PASS by_condition naive_full_history passes match
+PASS B5_relaypatch_vs_B1_native_handoff observed diff matches (within 0.01pp)
+PASS B5_relaypatch_vs_B1_native_handoff normal lower bound > -2pp
+PASS B5_relaypatch_vs_B1_native_handoff bootstrap lower bound > -2pp
+PASS B2_native_cache_vs_B1_native_handoff observed diff matches (within 0.01pp)
+PASS B2_native_cache_vs_B1_native_handoff normal lower bound > -2pp
+PASS B2_native_cache_vs_B1_native_handoff bootstrap lower bound > -2pp
+PASS B3_rule_reference_vs_B1_native_handoff observed diff matches (within 0.01pp)
+PASS B3_rule_reference_vs_B1_native_handoff normal lower bound > -2pp
+PASS B3_rule_reference_vs_B1_native_handoff bootstrap lower bound > -2pp
+PASS formal N conservative <= 6805
+PASS formal N conservative matches aggregator
+PASS harness errors == 263
+PASS transport errors == 147
+PASS parse errors == 15
+PASS reconciled total matches aggregator
+PASS diff+orphan rids == 300
+PASS no priced rid without settlement
+PASS verdict == PASS
+
+31/31 independent checks passed

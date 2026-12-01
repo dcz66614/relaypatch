@@ -1,0 +1,7 @@
+resuming: 48876 runs already recorded (spent $4.5853060, priced 48876; cell means $/call: protocol/openai 0.00006595879754129850172877449097, structured/openai 0.0001431415532879818594104308390, protocol/deepseek n/a, structured/deepseek n/a)
+building offline reference (no spend)...
+offline reference built in 17.7s: 122490 records, 40830 prompts
+provider filter: only ['openai'] (73614 jobs in scope)
+jobs to run: 8 of 244980 (48876 already recorded)
+wave repeat=3: 8 jobs
+progress: 48884 done (passed 48884, failed 0, not_attempted 0), spent $4.5858215

@@ -1,0 +1,15 @@
+{
+  "all_checks_passed": true,
+  "failed_checks": [],
+  "per_condition_passed": {
+    "B0_single_agent": 6805,
+    "B1_native_handoff": 4375,
+    "B2_native_cache": 4375,
+    "B3_rule_reference": 4375,
+    "B5_relaypatch": 6805,
+    "naive_full_history": 6805
+  },
+  "b1_failed": 2430,
+  "elapsed_seconds": 4.7,
+  "output": "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/artifacts/W12/live2_validation.json"
+}

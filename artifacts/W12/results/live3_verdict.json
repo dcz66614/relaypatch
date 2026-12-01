@@ -1,0 +1,77 @@
+{
+  "schema_version": "relaypatch.handoff/0.1",
+  "experiment_id": "RP-W12-20261128-live3",
+  "verdict": "INCONCLUSIVE",
+  "reason": "live quality measured on the full formal sample (6805 tasks; every task-condition has scored runs); every primary comparison's one-sided 95% lower bound exceeds the -2 pp bound; BUT live cost NOT fully measured on the formal sample: 410 runs never got usage so their cost is unknown (never $0); held reservations 0.9551872 USD bound the gap; reconciled total 12.1531821 USD is known-cost-only (JSONL priced 12.1305367 + first-attempt costs of re-attempted jobs 0.0226454); CPAO partial; invoice unknown. Cost completeness is a necessary condition for PASS (preregistration literal reading: INCONCLUSIVE unless live quality AND live cost are both measured); verdict INCONCLUSIVE.",
+  "formal_n_tasks": 6805,
+  "formal_n_required_conservative": 5831,
+  "formal_n_required_at_observed_disagreement": 5681,
+  "coverage_complete": true,
+  "cost_complete": false,
+  "live_cost_measured": false,
+  "unknown_cost_runs": 410,
+  "held_total_usd": "0.9551872",
+  "primary_comparisons": {
+    "B5_relaypatch_vs_B1_native_handoff": {
+      "observed_mean_difference_pp": 18.821944648542736,
+      "bootstrap_one_sided_95_lower_bound_pp": 18.070046534410974,
+      "non_inferiority_passes": true,
+      "p_value_holm_adjusted": 0.0
+    },
+    "B2_native_cache_vs_B1_native_handoff": {
+      "observed_mean_difference_pp": -0.01959343619887339,
+      "bootstrap_one_sided_95_lower_bound_pp": -0.19593436198873376,
+      "non_inferiority_passes": true,
+      "p_value_holm_adjusted": 0.0
+    },
+    "B3_rule_reference_vs_B1_native_handoff": {
+      "observed_mean_difference_pp": 11.349497918197404,
+      "bootstrap_one_sided_95_lower_bound_pp": 10.7739407298555,
+      "non_inferiority_passes": true,
+      "p_value_holm_adjusted": 0.0
+    }
+  },
+  "totals": {
+    "runs": 244980,
+    "passed": 165571,
+    "failed": 79409,
+    "pass_rate": 0.6758551718507634,
+    "priced_cost_usd_list_price_estimate": "12.1305367",
+    "reconciled_total_cost_usd": "12.1531821",
+    "reconciled_total_note": "JSONL priced sum + first-attempt costs of jobs re-attempted after crash restarts; see ledger_check.reconciliation",
+    "invoice_cost_usd": "unknown",
+    "reserved_total_usd": "1323.7092352",
+    "held_total_usd": "0.9551872",
+    "input_tokens_total": 85123965,
+    "output_tokens_total": 18137843,
+    "cached_tokens_total": 16217111,
+    "reasoning_tokens_total": 12169629,
+    "latency_p50_s": 2.077,
+    "latency_p95_s": 4.967,
+    "latency_max_s": 60.063,
+    "slowest_run_key": "deepseek|P1012_blocked_401|B3_rule_reference|2",
+    "slowest_run_latency_s": 60.063,
+    "cpao_usd": "0.00007340163494814913239637376111",
+    "cpao_partial": true,
+    "unknown_cost_runs": 410,
+    "known_cost_only_note": "priced cost sums only runs that returned usage; runs that never got usage have unknown cost (held reservations), never $0"
+  },
+  "strict_reading_verdict": "INCONCLUSIVE",
+  "sensitivity_transport_failed_excluded": {
+    "B5_relaypatch_vs_B1_native_handoff": {
+      "observed_mean_difference_pp": 18.854763654175848,
+      "bootstrap_one_sided_95_lower_bound_pp": 18.084643644379135,
+      "non_inferiority_passes": true
+    },
+    "B2_native_cache_vs_B1_native_handoff": {
+      "observed_mean_difference_pp": 0.002939015429830997,
+      "bootstrap_one_sided_95_lower_bound_pp": -0.16997305902522655,
+      "non_inferiority_passes": true
+    },
+    "B3_rule_reference_vs_B1_native_handoff": {
+      "observed_mean_difference_pp": 11.368111682586333,
+      "bootstrap_one_sided_95_lower_bound_pp": 10.77636541758511,
+      "non_inferiority_passes": true
+    }
+  }
+}

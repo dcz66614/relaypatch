@@ -1,0 +1,724 @@
+test_both_providers_probe_end_to_end (integration.test_live_probe.LiveProbeTests.test_both_providers_probe_end_to_end) ... skipped 'live probe is opt-in (RELAYPATCH_LIVE_PROBE=1)'
+test_base_adapter_is_unsupported_until_implemented (test_adapters.BaseContractTests.test_base_adapter_is_unsupported_until_implemented) ... ok
+test_config_validation (test_adapters.BaseContractTests.test_config_validation) ... ok
+test_error_mapping (test_adapters.BaseContractTests.test_error_mapping) ... ok
+test_normalize_response (test_adapters.BaseContractTests.test_normalize_response) ... ok
+test_request_validation (test_adapters.BaseContractTests.test_request_validation) ... ok
+test_defaults_are_fail_closed (test_adapters.CapabilityRegistryTests.test_defaults_are_fail_closed) ... ok
+test_probed_true_needs_evidence (test_adapters.CapabilityRegistryTests.test_probed_true_needs_evidence) ... ok
+test_unknown_capability_and_conflict (test_adapters.CapabilityRegistryTests.test_unknown_capability_and_conflict) ... ok
+test_key_never_appears_in_output (test_adapters.ProbeGateTests.test_key_never_appears_in_output) ... ok
+test_refuses_without_all_three_gates (test_adapters.ProbeGateTests.test_refuses_without_all_three_gates) ... ok
+test_b0_sends_more_than_b1 (test_bench.BaselineTests.test_b0_sends_more_than_b1) ... ok
+test_b2_cold_equals_b1_and_hot_is_cheaper (test_bench.BaselineTests.test_b2_cold_equals_b1_and_hot_is_cheaper) ... ok
+test_b3_selects_the_fixed_rule_set (test_bench.BaselineTests.test_b3_selects_the_fixed_rule_set) ... ok
+test_b5_never_drops_an_available_required_field (test_bench.BaselineTests.test_b5_never_drops_an_available_required_field) ... ok
+test_naive_is_teaching_only_and_largest (test_bench.BaselineTests.test_naive_is_teaching_only_and_largest) ... ok
+test_native_conditions_are_unsupported_not_faked (test_bench.BaselineTests.test_native_conditions_are_unsupported_not_faked) ... ok
+test_no_baseline_reports_a_money_cost (test_bench.BaselineTests.test_no_baseline_reports_a_money_cost) ... ok
+test_504_runs_and_strata_separated (test_bench.CompareTests.test_504_runs_and_strata_separated) ... ok
+test_aggregates_sum_from_runs (test_bench.CompareTests.test_aggregates_sum_from_runs) ... ok
+test_b1_completeness_failures_are_named (test_bench.CompareTests.test_b1_completeness_failures_are_named) ... ok
+test_bootstrap_on_identical_values_is_a_point (test_bench.CompareTests.test_bootstrap_on_identical_values_is_a_point) ... ok
+test_bootstrap_on_noisy_data_has_width (test_bench.CompareTests.test_bootstrap_on_noisy_data_has_width) ... ok
+test_different_seed_changes_condition_order (test_bench.CompareTests.test_different_seed_changes_condition_order) ... ok
+test_no_money_is_claimed_and_cpao_undefined (test_bench.CompareTests.test_no_money_is_claimed_and_cpao_undefined) ... ok
+test_same_seed_is_deterministic (test_bench.CompareTests.test_same_seed_is_deterministic) ... ok
+test_verdict_is_inconclusive (test_bench.CompareTests.test_verdict_is_inconclusive) ... ok
+test_all_sixteen_control_ops_pass (test_bench.ControlOpTests.test_all_sixteen_control_ops_pass) ... ok
+test_unknown_control_op_is_refused (test_bench.ControlOpTests.test_unknown_control_op_is_refused) ... ok
+test_currency_mismatch_is_a_mismatch (test_bench.ScorerTests.test_currency_mismatch_is_a_mismatch) ... ok
+test_empty_table_cpao_is_undefined (test_bench.ScorerTests.test_empty_table_cpao_is_undefined) ... ok
+test_error_field_is_located (test_bench.ScorerTests.test_error_field_is_located) ... ok
+test_missing_value_is_reported_not_zeroed (test_bench.ScorerTests.test_missing_value_is_reported_not_zeroed) ... ok
+test_tax_gross_is_exact_decimal (test_bench.ScorerTests.test_tax_gross_is_exact_decimal) ... ok
+test_timezone_filter_uses_utc (test_bench.ScorerTests.test_timezone_filter_uses_utc) ... ok
+test_28_tasks_unique_and_canonical (test_bench.TaskSetTests.test_28_tasks_unique_and_canonical) ... ok
+test_task_list_hash_is_stable (test_bench.TaskSetTests.test_task_list_hash_is_stable) ... ok
+test_6805_tasks_and_frozen_28_verbatim (test_bench_live2.Live2ListTests.test_6805_tasks_and_frozen_28_verbatim) ... ok
+test_canonical_digests_unique (test_bench_live2.Live2ListTests.test_canonical_digests_unique) ... ok
+test_clusters_and_splits (test_bench_live2.Live2ListTests.test_clusters_and_splits) ... ok
+test_extra_material_ratios (test_bench_live2.Live2ListTests.test_extra_material_ratios) ... ok
+test_generator_is_deterministic (test_bench_live2.Live2ListTests.test_generator_is_deterministic) ... ok
+test_new_tasks_carry_template_and_frozen_do_not (test_bench_live2.Live2ListTests.test_new_tasks_carry_template_and_frozen_do_not) ... ok
+test_preregistration_matches_task_list (test_bench_live2.Live2ListTests.test_preregistration_matches_task_list) ... ok
+test_b0_passes_sampled_new_tasks (test_bench_live2.Live2ScorerRegressionTests.test_b0_passes_sampled_new_tasks) ... ok
+test_b1_passes_new_tasks_without_extra_material (test_bench_live2.Live2ScorerRegressionTests.test_b1_passes_new_tasks_without_extra_material) ... ok
+test_frozen_b1_fails_exactly_the_original_ten (test_bench_live2.Live2ScorerRegressionTests.test_frozen_b1_fails_exactly_the_original_ten) ... ok
+test_frozen_structured_b0_scores_unchanged (test_bench_live2.Live2ScorerRegressionTests.test_frozen_structured_b0_scores_unchanged) ... ok
+test_unknown_template_fails_closed (test_bench_live2.Live2ScorerRegressionTests.test_unknown_template_fails_closed) ... ok
+test_demo_full_with_explicit_db_then_verify (test_cli.DemoFullTests.test_demo_full_with_explicit_db_then_verify) ... ok
+test_full_offline_path (test_cli.DemoFullTests.test_full_offline_path) ... ok
+test_main_commands (test_cli.DemoFullTests.test_main_commands) ... {"status": "REFUSED", "provider": "openai", "reason": "probe refused: provider key (RELAYPATCH_PROBE_API_KEY is not set); explicit authorization (RELAYPATCH_PROBE_AUTHORIZED is not '1'); probe budget above zero (RELAYPATCH_PROBE_BUDGET_USD is '0')", "gates": {"key_present": false, "budget_usd": 0.0, "authorized": false, "missing": ["provider key (RELAYPATCH_PROBE_API_KEY is not set)", "explicit authorization (RELAYPATCH_PROBE_AUTHORIZED is not '1')", "probe budget above zero (RELAYPATCH_PROBE_BUDGET_USD is '0')"]}, "steps": ["text_completion", "timeout", "authentication_error", "usage_saved", "structured_result_failure"]}
+{
+  "status": "PASS",
+  "scope": "local artifacts, state pointers, envelope/event hashes and cost records",
+  "audit": {
+    "artifacts": 3,
+    "states": 1,
+    "receipts": 3,
+    "handoffs": 3,
+    "events": 15,
+    "task_budgets": 1,
+    "root_budgets": 0
+  }
+}
+{
+  "demo": "offline exact-field handoff",
+  "implemented_path": "portable_json",
+  "model_calls_performed": 0,
+  "task_contract_passed": true,
+  "task_contract_scope": "exact selected JSON fields; not general semantic correctness",
+  "state_after_duplicate_ack": "OFFERED",
+  "rejections": [
+    {
+      "scenario": "stale_delta",
+      "reason": "stale delta base; fetch current state"
+    },
+    {
+      "scenario": "stale_receiver_epoch",
+      "reason": "receiver epoch is absent or stale; materialize again"
+    }
+  ],
+  "full_state_recovery": true,
+  "epoch_refresh_required_new_materialization": true,
+  "byte_counts": {
+    "full_current_artifact": 13563,
+    "selected_fields": 41,
+    "offer_envelope": 405,
+    "materialization_receipt": 387,
+    "first_handoff_control_trace": 1629
+  },
+  "local_duration_seconds": "0.017794340",
+  "billing_and_model_tokens": null,
+  "provider_savings": null,
+  "native_check": {
+    "mode": "kv_cache",
+    "compatible": false,
+    "implemented": false,
+    "usable": false,
+    "missing_or_invalid": [
+      "adapter_revision",
+      "chat_template_digest",
+      "kv_dtype",
+      "kv_format",
+      "positions_digest",
+      "prefix_digest",
+      "rope_digest",
+      "special_tokens_digest",
+      "task",
+      "tenant",
+      "tokenizer_digest",
+      "tokenizer_revision",
+      "weights_digest",
+      "weights_revision"
+    ],
+    "mismatches": [],
+    "reason": "endpoint support or exact identity checks failed"
+  },
+  "cost_ledger": {
+    "entries": [
+      {
+        "basis": "local_measured",
+        "component": "offline_runtime",
+        "entry_id": "local-runtime",
+        "unit": "seconds",
+        "value": "0.01779434"
+      },
+      {
+        "basis": "unmeasured",
+        "component": "cache_reads",
+        "entry_id": "unmeasured-cache_reads",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "cache_writes",
+        "entry_id": "unmeasured-cache_writes",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "gpu",
+        "entry_id": "unmeasured-gpu",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "judge",
+        "entry_id": "unmeasured-judge",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "network",
+        "entry_id": "unmeasured-network",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "receiver_model",
+        "entry_id": "unmeasured-receiver_model",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "repair_fallback",
+        "entry_id": "unmeasured-repair_fallback",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "retrieval",
+        "entry_id": "unmeasured-retrieval",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "sender_model",
+        "entry_id": "unmeasured-sender_model",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "local_measured",
+        "component": "materialized_payload",
+        "entry_id": "wire-selection",
+        "unit": "bytes",
+        "value": "41"
+      }
+    ],
+    "by_unit": {
+      "USD": {
+        "estimate_known_subtotal": null,
+        "local_measured_known_subtotal": null,
+        "provider_actual_known_subtotal": null,
+        "unmeasured_components": [
+          "cache_reads",
+          "cache_writes",
+          "gpu",
+          "judge",
+          "network",
+          "receiver_model",
+          "repair_fallback",
+          "retrieval",
+          "sender_model"
+        ],
+        "complete_total": null
+      },
+      "bytes": {
+        "estimate_known_subtotal": null,
+        "local_measured_known_subtotal": "41",
+        "provider_actual_known_subtotal": null,
+        "unmeasured_components": [],
+        "complete_total": null
+      },
+      "seconds": {
+        "estimate_known_subtotal": null,
+        "local_measured_known_subtotal": "0.01779434",
+        "provider_actual_known_subtotal": null,
+        "unmeasured_components": [],
+        "complete_total": null
+      }
+    },
+    "note": "known subtotals are not a complete invoice; estimates and local measurements stay separate"
+  },
+  "audit": {
+    "artifacts": 3,
+    "states": 1,
+    "receipts": 2,
+    "handoffs": 2,
+    "events": 9,
+    "task_budgets": 1,
+    "root_budgets": 0
+  },
+  "task_execution_budget": {
+    "intent_limit": 16,
+    "used": 2
+  },
+  "events": [
+    {
+      "data": {
+        "envelope_digest": "sha256:77ce1f6788a1f4f75fe5a628b65644c3eae491f1f19b15d7546510657f4ba550"
+      },
+      "kind": "offer",
+      "previous": null,
+      "sequence": 1,
+      "digest": "sha256:18a015745c4bcb2689c329af6bab1e364a092d8c8247276ebc8e62d12d101df9"
+    },
+    {
+      "data": {
+        "message_id": "delivery-1"
+      },
+      "kind": "ack",
+      "previous": "sha256:18a015745c4bcb2689c329af6bab1e364a092d8c8247276ebc8e62d12d101df9",
+      "sequence": 2,
+      "digest": "sha256:ead0310c63bdaf45435143671e98c3cbd83c278bdce0863267c9e49b6befe754"
+    },
+    {
+      "data": {},
+      "kind": "accept",
+      "previous": "sha256:ead0310c63bdaf45435143671e98c3cbd83c278bdce0863267c9e49b6befe754",
+      "sequence": 3,
+      "digest": "sha256:e43a7448dab5ca285ced4683e211e7f5415a9ca82c805f5305820f3da1214710"
+    },
+    {
+      "data": {
+        "receipt_digest": "sha256:88eb6f4977b618cd758bec516e772e029413063d1f76e46d23ba2b5e9f814a4a",
+        "ticket": "sha256:ce1d75d0e8b6beecd3519b0b130e9a1f031d64f031a106fdef89a5465338d6c9"
+      },
+      "kind": "task_ready",
+      "previous": "sha256:e43a7448dab5ca285ced4683e211e7f5415a9ca82c805f5305820f3da1214710",
+      "sequence": 4,
+      "digest": "sha256:250f674b2a8d9f6048568c633de946d401c29d25360cb8de4a25abd97499b7dd"
+    },
+    {
+      "data": {
+        "handoff_id": "handoff-1",
+        "passed": true,
+        "request_id": "request-1",
+        "result_digest": "sha256:8e05eeb82eb9bfe231aee7414957f29fcb2864e90128e6d1fc7891c0254965db",
+        "scope": "exact selected JSON fields; not general semantic correctness",
+        "state": "COMPLETED",
+        "ticket": "sha256:ce1d75d0e8b6beecd3519b0b130e9a1f031d64f031a106fdef89a5465338d6c9",
+        "validator": "exact_projection/v1"
+      },
+      "kind": "complete",
+      "previous": "sha256:250f674b2a8d9f6048568c633de946d401c29d25360cb8de4a25abd97499b7dd",
+      "sequence": 5,
+      "digest": "sha256:0a475ef6d6360e761434f882a1ccb1e36ef239eacbff96ceb905033a98d04d84"
+    }
+  ],
+  "measurement_note": "Bytes are canonical JSON representation sizes, not an on-wire network capture. This run measures local control/data mechanisms only; it does not establish LLM quality, token savings or GPU speedup."
+}
+{
+  "status": "PASS",
+  "scope": "offline demo invariants",
+  "audit": {
+    "artifacts": 3,
+    "states": 1,
+    "receipts": 2,
+    "handoffs": 2,
+    "events": 9,
+    "task_budgets": 1,
+    "root_budgets": 0
+  }
+}
+{
+  "demo": "offline full handoff",
+  "implemented_path": "portable_json",
+  "status": "OFFLINE_VERIFIED",
+  "model_calls_performed": 0,
+  "model_answers": null,
+  "task_contract_passed": true,
+  "task_contract_scope": "exact selected JSON fields; not general semantic correctness",
+  "steps": [
+    {
+      "name": "submit",
+      "state_version": 1,
+      "full_artifact_bytes": 13563
+    },
+    {
+      "name": "duplicate_ack",
+      "acks_sent": 100,
+      "ack_events": 1,
+      "state_after_duplicate_ack": "OFFERED",
+      "task_budget_used": 0
+    },
+    {
+      "name": "deliver_and_complete",
+      "delivery": "exact_projection",
+      "layer": "submitted",
+      "receipt_meaning": "available_not_understood",
+      "state": "COMPLETED",
+      "passed": true
+    },
+    {
+      "name": "session_restart",
+      "receipt_reused_after_restart": false,
+      "new_receipt_digest_differs": true,
+      "state_after_restart_complete": "COMPLETED"
+    },
+    {
+      "name": "bounded_repair",
+      "repairs_used": 1,
+      "state": "COMPLETED",
+      "passed": true
+    },
+    {
+      "name": "cost_ledger",
+      "held_reservations": {},
+      "empty_provider_usage_quantity_origin": "missing",
+      "empty_provider_usage_amount": null
+    }
+  ],
+  "rejections": [
+    {
+      "scenario": "stale_delta",
+      "reason": "stale delta base; fetch current state"
+    },
+    {
+      "scenario": "stale_receiver_epoch",
+      "reason": "receiver epoch is absent or stale; materialize again"
+    },
+    {
+      "scenario": "missing_required_evidence",
+      "reason": "receiver epoch is absent or stale; materialize again"
+    },
+    {
+      "scenario": "required_field_missing",
+      "reason": "required exact field missing"
+    }
+  ],
+  "billing_and_model_tokens": null,
+  "provider_savings": null,
+  "gpu": "unmeasured",
+  "commercial_billing": "unmeasured",
+  "packaged_data": {
+    "location": "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/relaypatch",
+    "contracts": [
+      "artifact_ref.json",
+      "capability.json",
+      "delta.json",
+      "envelope.json",
+      "receipt.json",
+      "task_contract.json",
+      "test_vectors.json"
+    ],
+    "examples": [
+      "full_offline_demo.json",
+      "offline_demo.json"
+    ]
+  },
+  "local_duration_seconds": "0.244945033",
+  "cost_ledger": {
+    "entries": [
+      {
+        "basis": "local_measured",
+        "component": "offline_runtime",
+        "entry_id": "local-runtime",
+        "unit": "seconds",
+        "value": "0.244945033"
+      },
+      {
+        "basis": "unmeasured",
+        "component": "cache_reads",
+        "entry_id": "unmeasured-cache_reads",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "cache_writes",
+        "entry_id": "unmeasured-cache_writes",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "gpu",
+        "entry_id": "unmeasured-gpu",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "judge",
+        "entry_id": "unmeasured-judge",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "network",
+        "entry_id": "unmeasured-network",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "receiver_model",
+        "entry_id": "unmeasured-receiver_model",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "repair_fallback",
+        "entry_id": "unmeasured-repair_fallback",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "retrieval",
+        "entry_id": "unmeasured-retrieval",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "unmeasured",
+        "component": "sender_model",
+        "entry_id": "unmeasured-sender_model",
+        "unit": "USD",
+        "value": null
+      },
+      {
+        "basis": "local_measured",
+        "component": "materialized_payload",
+        "entry_id": "wire-selection",
+        "unit": "bytes",
+        "value": "41"
+      }
+    ],
+    "by_unit": {
+      "USD": {
+        "estimate_known_subtotal": null,
+        "local_measured_known_subtotal": null,
+        "provider_actual_known_subtotal": null,
+        "unmeasured_components": [
+          "cache_reads",
+          "cache_writes",
+          "gpu",
+          "judge",
+          "network",
+          "receiver_model",
+          "repair_fallback",
+          "retrieval",
+          "sender_model"
+        ],
+        "complete_total": null
+      },
+      "bytes": {
+        "estimate_known_subtotal": null,
+        "local_measured_known_subtotal": "41",
+        "provider_actual_known_subtotal": null,
+        "unmeasured_components": [],
+        "complete_total": null
+      },
+      "seconds": {
+        "estimate_known_subtotal": null,
+        "local_measured_known_subtotal": "0.244945033",
+        "provider_actual_known_subtotal": null,
+        "unmeasured_components": [],
+        "complete_total": null
+      }
+    },
+    "note": "known subtotals are not a complete invoice; estimates and local measurements stay separate"
+  },
+  "audit": {
+    "artifacts": 3,
+    "states": 1,
+    "receipts": 3,
+    "handoffs": 3,
+    "events": 15,
+    "task_budgets": 1,
+    "root_budgets": 0
+  }
+}ok
+test_packaged_data_is_found_from_source (test_cli.DemoFullTests.test_packaged_data_is_found_from_source) ... ok
+test_bad_context_is_refused (test_compiler.CompileTests.test_bad_context_is_refused) ... ok
+test_deleted_field_is_unmet (test_compiler.CompileTests.test_deleted_field_is_unmet) ... ok
+test_digest_mismatch_is_unmet (test_compiler.CompileTests.test_digest_mismatch_is_unmet) ... ok
+test_errors_and_open_questions_are_carried (test_compiler.CompileTests.test_errors_and_open_questions_are_carried) ... ok
+test_explicit_truncation_is_marked (test_compiler.CompileTests.test_explicit_truncation_is_marked) ... ok
+test_happy_path_all_retained_and_source_linked (test_compiler.CompileTests.test_happy_path_all_retained_and_source_linked) ... ok
+test_invalid_contract_is_refused (test_compiler.CompileTests.test_invalid_contract_is_refused) ... ok
+test_large_object_uses_full_context_path (test_compiler.CompileTests.test_large_object_uses_full_context_path) ... ok
+test_line_drift_is_detected (test_compiler.CompileTests.test_line_drift_is_detected) ... ok
+test_long_quote_is_unmet_not_truncated (test_compiler.CompileTests.test_long_quote_is_unmet_not_truncated) ... ok
+test_matching_fragment_is_compiled_verbatim (test_compiler.CompileTests.test_matching_fragment_is_compiled_verbatim) ... ok
+test_missing_artifact_is_unmet_not_skipped (test_compiler.CompileTests.test_missing_artifact_is_unmet_not_skipped) ... ok
+test_negation_is_verbatim (test_compiler.CompileTests.test_negation_is_verbatim) ... ok
+test_over_budget_returns_unmet_not_silent_loss (test_compiler.CompileTests.test_over_budget_returns_unmet_not_silent_loss) ... ok
+test_small_budget_keeps_priority_items (test_compiler.CompileTests.test_small_budget_keeps_priority_items) ... ok
+test_summarize_request_is_refused (test_compiler.CompileTests.test_summarize_request_is_refused) ... ok
+test_envelope_v01_validates_and_rejects_unknown_kind (test_contracts.EnvelopeV01Tests.test_envelope_v01_validates_and_rejects_unknown_kind) ... ok
+test_v0_envelope_maps_only_with_host_supplied_fields (test_contracts.EnvelopeV01Tests.test_v0_envelope_maps_only_with_host_supplied_fields) ... ok
+test_capability_portable_usable_and_native_not (test_contracts.ReceiptAndCapabilityTests.test_capability_portable_usable_and_native_not) ... ok
+test_receipt_upgrade_adds_only_schema_version (test_contracts.ReceiptAndCapabilityTests.test_receipt_upgrade_adds_only_schema_version) ... ok
+test_contract_rejects_missing_field_float_budget_and_bad_deadline (test_contracts.TaskContractTests.test_contract_rejects_missing_field_float_budget_and_bad_deadline) ... ok
+test_exact_projection_contract_is_valid (test_contracts.TaskContractTests.test_exact_projection_contract_is_valid) ... ok
+test_canonical_error_vectors (test_contracts.VectorTests.test_canonical_error_vectors) ... ok
+test_canonical_vectors_match_recorded_bytes_and_digest (test_contracts.VectorTests.test_canonical_vectors_match_recorded_bytes_and_digest) ... ok
+test_decode_error_vectors (test_contracts.VectorTests.test_decode_error_vectors) ... ok
+test_key_order_does_not_change_digest (test_contracts.VectorTests.test_key_order_does_not_change_digest) ... ok
+test_money_is_a_decimal_string (test_contracts.VectorTests.test_money_is_a_decimal_string) ... ok
+test_record_error_vectors (test_contracts.VectorTests.test_record_error_vectors) ... ok
+test_record_ok_vectors (test_contracts.VectorTests.test_record_ok_vectors) ... ok
+test_vectors_file_has_at_least_twelve (test_contracts.VectorTests.test_vectors_file_has_at_least_twelve) ... ok
+test_control_event_builds_and_rejects (test_control.ControlEventTests.test_control_event_builds_and_rejects) ... ok
+test_distinct_sequences_are_distinct_events_without_intents (test_control.ControlEventTests.test_distinct_sequences_are_distinct_events_without_intents) ... ok
+test_hundred_identical_acks_create_no_intent (test_control.ControlEventTests.test_hundred_identical_acks_create_no_intent) ... ok
+test_progress_heartbeat_and_retry_do_not_change_state (test_control.ControlEventTests.test_progress_heartbeat_and_retry_do_not_change_state) ... ok
+test_ready_is_the_only_intent_creator (test_control.ControlEventTests.test_ready_is_the_only_intent_creator) ... ok
+test_record_control_needs_a_handoff (test_control.ControlEventTests.test_record_control_needs_a_handoff) ... ok
+test_same_sequence_different_data_conflicts (test_control.ControlEventTests.test_same_sequence_different_data_conflicts) ... ok
+test_different_key_runs_again (test_control.IdempotencyTests.test_different_key_runs_again) ... ok
+test_same_key_different_payload_conflicts (test_control.IdempotencyTests.test_same_key_different_payload_conflicts) ... ok
+test_same_key_same_payload_runs_once (test_control.IdempotencyTests.test_same_key_same_payload_runs_once) ... ok
+test_error_after_complete_fails_and_failure_notes_do_not_loop (test_control.IllegalTransitionTests.test_error_after_complete_fails_and_failure_notes_do_not_loop) ... ok
+test_ready_before_accept_and_complete_before_ready_fail (test_control.IllegalTransitionTests.test_ready_before_accept_and_complete_before_ready_fail) ... ok
+test_block_after_window_and_only_one_record (test_control.NoProgressTests.test_block_after_window_and_only_one_record) ... ok
+test_condition_change_resets_the_streak (test_control.NoProgressTests.test_condition_change_resets_the_streak) ... ok
+test_independent_roots_do_not_block_each_other (test_control.NoProgressTests.test_independent_roots_do_not_block_each_other) ... ok
+test_new_artifact_clears_the_block (test_control.NoProgressTests.test_new_artifact_clears_the_block) ... ok
+test_audit_counts_root_budgets (test_control.RootBudgetTests.test_audit_counts_root_budgets) ... ok
+test_bind_root_rules (test_control.RootBudgetTests.test_bind_root_rules) ... ok
+test_concurrent_root_claims_exactly_one_wins (test_control.RootBudgetTests.test_concurrent_root_claims_exactly_one_wins) ... ok
+test_ready_charges_the_root_and_rolls_back_on_exhaustion (test_control.RootBudgetTests.test_ready_charges_the_root_and_rolls_back_on_exhaustion) ... ok
+test_register_root_is_idempotent_but_not_rebindable (test_control.RootBudgetTests.test_register_root_is_idempotent_but_not_rebindable) ... ok
+test_repair_budget_is_enforced_and_persisted (test_control.RootBudgetTests.test_repair_budget_is_enforced_and_persisted) ... ok
+test_root_budget_is_shared_across_subtasks (test_control.RootBudgetTests.test_root_budget_is_shared_across_subtasks) ... ok
+test_root_budget_persists_across_restart (test_control.RootBudgetTests.test_root_budget_persists_across_restart) ... ok
+test_invalid_types_duplicate_keys_and_limits (test_core.CanonicalTests.test_invalid_types_duplicate_keys_and_limits) ... ok
+test_stable_order_unicode_and_type_identity (test_core.CanonicalTests.test_stable_order_unicode_and_type_identity) ... ok
+test_decimal_actual_estimates_unknown_and_replay (test_core.CostTests.test_decimal_actual_estimates_unknown_and_replay) ... ok
+test_demo_and_read_only_verification (test_core.EndToEndTests.test_demo_and_read_only_verification) ... ok
+test_exact_identity_is_required_and_backend_never_faked (test_core.NativeTests.test_exact_identity_is_required_and_backend_never_faked) ... ok
+test_ack_never_schedules_execution_and_ready_is_idempotent (test_core.RuntimeTests.test_ack_never_schedules_execution_and_ready_is_idempotent) ... ok
+test_auth_scope_and_budget_errors_do_not_retry (test_core.RuntimeTests.test_auth_scope_and_budget_errors_do_not_retry) ... ok
+test_bad_result_is_terminal_and_cannot_be_relabeled (test_core.RuntimeTests.test_bad_result_is_terminal_and_cannot_be_relabeled) ... ok
+test_completion_tampering_cannot_change_a_failed_result (test_core.RuntimeTests.test_completion_tampering_cannot_change_a_failed_result) ... ok
+test_event_corruption_is_detected (test_core.RuntimeTests.test_event_corruption_is_detected) ... ok
+test_full_fallback_handles_more_than_256_source_fields (test_core.RuntimeTests.test_full_fallback_handles_more_than_256_source_fields) ... ok
+test_missing_evidence_bounded_repairs_and_full_fallback (test_core.RuntimeTests.test_missing_evidence_bounded_repairs_and_full_fallback) ... ok
+test_offer_replay_conflict_and_unknown_field (test_core.RuntimeTests.test_offer_replay_conflict_and_unknown_field) ... ok
+test_receipt_is_bound_to_request_not_just_artifact (test_core.RuntimeTests.test_receipt_is_bound_to_request_not_just_artifact) ... ok
+test_epoch_rotation_and_exact_fields (test_core.StoreTests.test_epoch_rotation_and_exact_fields) ... ok
+test_exact_delta_cas_and_no_effect (test_core.StoreTests.test_exact_delta_cas_and_no_effect) ... ok
+test_scope_isolation_and_corruption (test_core.StoreTests.test_scope_isolation_and_corruption) ... ok
+test_two_connections_cannot_apply_the_same_base (test_core.StoreTests.test_two_connections_cannot_apply_the_same_base) ... ok
+test_new_handoffs_share_budget_replays_do_not_charge_and_restart_preserves (test_core.TaskBudgetTests.test_new_handoffs_share_budget_replays_do_not_charge_and_restart_preserves) ... ok
+test_build_rejects_a_guessed_base (test_delta.DeltaTests.test_build_rejects_a_guessed_base) ... ok
+test_concurrent_deltas_exactly_one_wins (test_delta.DeltaTests.test_concurrent_deltas_exactly_one_wins) ... ok
+test_current_base_is_the_exact_object_not_a_guess (test_delta.DeltaTests.test_current_base_is_the_exact_object_not_a_guess) ... ok
+test_delta_digest_is_stable_under_key_order (test_delta.DeltaTests.test_delta_digest_is_stable_under_key_order) ... ok
+test_float_value_and_non_object_base_are_rejected (test_delta.DeltaTests.test_float_value_and_non_object_base_are_rejected) ... ok
+test_happy_path_set_and_delete (test_delta.DeltaTests.test_happy_path_set_and_delete) ... ok
+test_implicit_array_edit_is_not_expressible (test_delta.DeltaTests.test_implicit_array_edit_is_not_expressible) ... ok
+test_no_effect_delta_is_rejected_without_a_write (test_delta.DeltaTests.test_no_effect_delta_is_rejected_without_a_write) ... ok
+test_out_of_order_delta_is_rejected (test_delta.DeltaTests.test_out_of_order_delta_is_rejected) ... ok
+test_protected_field_duplicate_operation_and_invalid_delete (test_delta.DeltaTests.test_protected_field_duplicate_operation_and_invalid_delete) ... ok
+test_set_replaces_a_whole_array (test_delta.DeltaTests.test_set_replaces_a_whole_array) ... ok
+test_stale_base_and_replay_fail_closed (test_delta.DeltaTests.test_stale_base_and_replay_fail_closed) ... ok
+test_unknown_version_extra_field_and_bad_result_version (test_delta.DeltaTests.test_unknown_version_extra_field_and_bad_result_version) ... ok
+test_wrong_expected_result_digest_leaves_state_untouched (test_delta.DeltaTests.test_wrong_expected_result_digest_leaves_state_untouched) ... ok
+test_job_count_and_keys (test_live.JobListTests.test_job_count_and_keys) ... ok
+test_job_list_condition_order_matches_offline (test_live.JobListTests.test_job_list_condition_order_matches_offline) ... ok
+test_key_material_check (test_live.JobListTests.test_key_material_check) ... ok
+test_live_models (test_live.JobListTests.test_live_models) ... ok
+test_b1_payload_is_the_required_fields_only (test_live.PayloadTests.test_b1_payload_is_the_required_fields_only) ... ok
+test_b5_payload_is_the_compiled_document (test_live.PayloadTests.test_b5_payload_is_the_compiled_document) ... ok
+test_build_payload_matches_run_baseline (test_live.PayloadTests.test_build_payload_matches_run_baseline)
+The refactor is behaviour-preserving: the payload's canonical ... ok
+test_answer_fields (test_live.PromptTests.test_answer_fields) ... ok
+test_prompt_hash_is_stable (test_live.PromptTests.test_prompt_hash_is_stable) ... ok
+test_user_evidence_is_deterministic (test_live.PromptTests.test_user_evidence_is_deterministic) ... ok
+test_float_in_answer_is_a_named_failure_not_a_crash (test_live.ScoreTests.test_float_in_answer_is_a_named_failure_not_a_crash) ... ok
+test_protocol_control_failure_fails (test_live.ScoreTests.test_protocol_control_failure_fails) ... ok
+test_protocol_echo_pass (test_live.ScoreTests.test_protocol_echo_pass) ... ok
+test_protocol_missing_field_fails (test_live.ScoreTests.test_protocol_missing_field_fails) ... ok
+test_structured_missing_currency_fails (test_live.ScoreTests.test_structured_missing_currency_fails) ... ok
+test_structured_missing_report_passes (test_live.ScoreTests.test_structured_missing_report_passes) ... ok
+test_structured_pass (test_live.ScoreTests.test_structured_pass) ... ok
+test_structured_wrong_computed_value_fails (test_live.ScoreTests.test_structured_wrong_computed_value_fails) ... ok
+test_deepseek_peak_windows (test_live.SlotTests.test_deepseek_peak_windows) ... ok
+test_deepseek_weekend_is_off_peak (test_live.SlotTests.test_deepseek_weekend_is_off_peak) ... ok
+test_price_tables (test_live.SlotTests.test_price_tables) ... ok
+test_worst_case_reserve (test_live.SlotTests.test_worst_case_reserve) ... ok
+test_cache_hit_and_not_provided_are_recorded_separately (test_materialize.DeliverTests.test_cache_hit_and_not_provided_are_recorded_separately) ... ok
+test_closed_revision_is_not_continuable (test_materialize.DeliverTests.test_closed_revision_is_not_continuable) ... ok
+test_delivery_argument_mismatches_fail_closed (test_materialize.DeliverTests.test_delivery_argument_mismatches_fail_closed) ... ok
+test_exact_projection_records_fragments_and_receipt_meaning (test_materialize.DeliverTests.test_exact_projection_records_fragments_and_receipt_meaning) ... ok
+test_fragments_for_full_context (test_materialize.DeliverTests.test_fragments_for_full_context) ... ok
+test_full_context_and_projection_limits_are_separate (test_materialize.DeliverTests.test_full_context_and_projection_limits_are_separate) ... ok
+test_hash_only_receiver_must_fetch_content (test_materialize.DeliverTests.test_hash_only_receiver_must_fetch_content) ... ok
+test_lifecycle_matrix_progression (test_materialize.DeliverTests.test_lifecycle_matrix_progression) ... ok
+test_restart_keeps_delivery_and_matrix (test_materialize.DeliverTests.test_restart_keeps_delivery_and_matrix) ... ok
+test_revalidate_after_change_requires_reinjection (test_materialize.DeliverTests.test_revalidate_after_change_requires_reinjection) ... ok
+test_register_rotate_and_rebind_rules (test_materialize.SessionRecordTests.test_register_rotate_and_rebind_rules) ... ok
+test_revision_visibility_rules (test_materialize.SessionRecordTests.test_revision_visibility_rules) ... ok
+test_adapter_requires_sdk_only_at_construction (test_openai_compatible.AdapterImportTests.test_adapter_requires_sdk_only_at_construction) ... ok
+test_estimate_cost_is_bounded_and_decimal (test_openai_compatible.CostEstimateTests.test_estimate_cost_is_bounded_and_decimal) ... ok
+test_error_mapping_covers_probe_codes (test_openai_compatible.ParseTests.test_error_mapping_covers_probe_codes) ... ok
+test_parse_structured_ok_and_failure (test_openai_compatible.ParseTests.test_parse_structured_ok_and_failure) ... ok
+test_translate_usage_openai_and_deepseek_shapes (test_openai_compatible.ParseTests.test_translate_usage_openai_and_deepseek_shapes) ... ok
+test_deepseek_is_a_registered_provider (test_openai_compatible.RegistryTests.test_deepseek_is_a_registered_provider) ... ok
+test_network_is_really_blocked (test_recovery.PatchVerifierTests.test_network_is_really_blocked) ... ok
+test_patch_escaping_the_worktree_is_refused (test_recovery.PatchVerifierTests.test_patch_escaping_the_worktree_is_refused) ... ok
+test_patch_fixes_code_and_tests_pass (test_recovery.PatchVerifierTests.test_patch_fixes_code_and_tests_pass) ... ok
+test_patch_to_missing_file_is_refused (test_recovery.PatchVerifierTests.test_patch_to_missing_file_is_refused) ... ok
+test_patch_touching_tests_is_refused (test_recovery.PatchVerifierTests.test_patch_touching_tests_is_refused) ... ok
+test_patch_with_ambiguous_old_block_is_refused (test_recovery.PatchVerifierTests.test_patch_with_ambiguous_old_block_is_refused) ... ok
+test_patch_with_missing_old_block_is_refused (test_recovery.PatchVerifierTests.test_patch_with_missing_old_block_is_refused) ... ok
+test_raw_argv_has_no_api (test_recovery.PatchVerifierTests.test_raw_argv_has_no_api) ... ok
+test_slow_command_times_out (test_recovery.PatchVerifierTests.test_slow_command_times_out) ... ok
+test_unpatched_code_fails (test_recovery.PatchVerifierTests.test_unpatched_code_fails) ... ok
+test_authentication_error_blocks_at_once (test_recovery.RecoveryTests.test_authentication_error_blocks_at_once) ... ok
+test_budget_exceeded_blocks (test_recovery.RecoveryTests.test_budget_exceeded_blocks) ... ok
+test_confirmed_side_effect_allows_retry (test_recovery.RecoveryTests.test_confirmed_side_effect_allows_retry) ... ok
+test_deadline_exceeded_fails (test_recovery.RecoveryTests.test_deadline_exceeded_fails) ... ok
+test_fallback_not_authorized_fails (test_recovery.RecoveryTests.test_fallback_not_authorized_fails) ... ok
+test_missing_evidence_then_repair_then_pass (test_recovery.RecoveryTests.test_missing_evidence_then_repair_then_pass) ... ok
+test_plain_failure_is_terminal (test_recovery.RecoveryTests.test_plain_failure_is_terminal) ... ok
+test_rate_limit_respects_retry_after_then_passes (test_recovery.RecoveryTests.test_rate_limit_respects_retry_after_then_passes) ... ok
+test_root_repair_budget_blocks_second_repair (test_recovery.RecoveryTests.test_root_repair_budget_blocks_second_repair) ... ok
+test_transport_retries_are_bounded (test_recovery.RecoveryTests.test_transport_retries_are_bounded) ... ok
+test_two_repairs_then_fallback_then_pass (test_recovery.RecoveryTests.test_two_repairs_then_fallback_then_pass) ... ok
+test_unknown_outcome_is_refused (test_recovery.RecoveryTests.test_unknown_outcome_is_refused) ... ok
+test_unknown_side_effect_blocks_without_repeat (test_recovery.RecoveryTests.test_unknown_side_effect_blocks_without_repeat) ... ok
+test_exact_match_passes (test_recovery.StructuredTests.test_exact_match_passes) ... ok
+test_mismatch_reports_expected_and_actual (test_recovery.StructuredTests.test_mismatch_reports_expected_and_actual) ... ok
+test_missing_nested_field_uses_dotted_path (test_recovery.StructuredTests.test_missing_nested_field_uses_dotted_path) ... ok
+test_money_strings_compare_exactly (test_recovery.StructuredTests.test_money_strings_compare_exactly) ... ok
+test_required_fields_restrict_checks (test_recovery.StructuredTests.test_required_fields_restrict_checks) ... ok
+test_bad_argv_is_refused (test_recovery.TrustedConfigTests.test_bad_argv_is_refused) ... ok
+test_bad_timeout_is_refused (test_recovery.TrustedConfigTests.test_bad_timeout_is_refused) ... ok
+test_names_are_sorted (test_recovery.TrustedConfigTests.test_names_are_sorted) ... ok
+test_unknown_command_is_refused (test_recovery.TrustedConfigTests.test_unknown_command_is_refused) ... ok
+test_expired_artifact_is_rejected_and_other_scopes_are_unaffected (test_store.ExpiryTests.test_expired_artifact_is_rejected_and_other_scopes_are_unaffected) ... ok
+test_expiry_is_a_one_way_door_for_that_digest (test_store.ExpiryTests.test_expiry_is_a_one_way_door_for_that_digest) ... ok
+test_purge_expired_is_scoped_and_keeps_referenced_objects (test_store.ExpiryTests.test_purge_expired_is_scoped_and_keeps_referenced_objects) ... ok
+test_duplicate_put_is_idempotent (test_store.IdempotencyAndRecoveryTests.test_duplicate_put_is_idempotent) ... ok
+test_interrupted_transaction_recovers (test_store.IdempotencyAndRecoveryTests.test_interrupted_transaction_recovers) ... ok
+test_over_limit_artifact_is_rejected (test_store.LimitTests.test_over_limit_artifact_is_rejected) ... ok
+test_scope_quotas_are_enforced (test_store.LimitTests.test_scope_quotas_are_enforced) ... ok
+test_bad_media_type_and_expiry_are_rejected (test_store.MetaTests.test_bad_media_type_and_expiry_are_rejected) ... ok
+test_put_with_meta_returns_a_valid_v01_artifact_ref (test_store.MetaTests.test_put_with_meta_returns_a_valid_v01_artifact_ref) ... ok
+test_store_never_imports_pickle_or_network_code (test_store.NoExecutionTests.test_store_never_imports_pickle_or_network_code) ... ok
+test_url_content_is_inert_data_never_fetched (test_store.NoExecutionTests.test_url_content_is_inert_data_never_fetched) ... ok
+test_cross_task_and_cross_tenant_reads_are_rejected (test_store.ScopeRejectionTests.test_cross_task_and_cross_tenant_reads_are_rejected) ... ok
+test_tampered_payload_and_metadata_are_rejected (test_store.ScopeRejectionTests.test_tampered_payload_and_metadata_are_rejected) ... ok
+test_bound_scope_cannot_be_swapped_per_call (test_store.ScopedStoreTests.test_bound_scope_cannot_be_swapped_per_call) ... ok
+test_pre_w02_database_migrates (test_store.ScopedStoreTests.test_pre_w02_database_migrates) ... ok
+test_hosted_gpu_is_not_double_counted (test_usage.GpuTests.test_hosted_gpu_is_not_double_counted) ... ok
+test_self_hosted_gpu_lists_seconds_rental_and_rate_apart (test_usage.GpuTests.test_self_hosted_gpu_lists_seconds_rental_and_rate_apart) ... ok
+test_decimal_amounts_are_exact (test_usage.PriceTableTests.test_decimal_amounts_are_exact) ... ok
+test_table_requires_all_fields_and_decimal_rates (test_usage.PriceTableTests.test_table_requires_all_fields_and_decimal_rates) ... ok
+test_actual_above_the_worst_case_fails_closed (test_usage.ReservationTests.test_actual_above_the_worst_case_fails_closed) ... ok
+test_report_keeps_unknown_visible (test_usage.ReservationTests.test_report_keeps_unknown_visible) ... ok
+test_reserve_and_settle_are_idempotent (test_usage.ReservationTests.test_reserve_and_settle_are_idempotent) ... ok
+test_timeout_with_unknown_outcome_never_releases (test_usage.ReservationTests.test_timeout_with_unknown_outcome_never_releases) ... ok
+test_cache_included_vendor_subtracts_cached (test_usage.UsageScopeTests.test_cache_included_vendor_subtracts_cached) ... ok
+test_char_estimate_never_poses_as_provider_usage (test_usage.UsageScopeTests.test_char_estimate_never_poses_as_provider_usage) ... ok
+test_list_price_estimate_is_never_an_invoice (test_usage.UsageScopeTests.test_list_price_estimate_is_never_an_invoice) ... ok
+test_missing_usage_is_unknown_not_zero (test_usage.UsageScopeTests.test_missing_usage_is_unknown_not_zero) ... ok
+test_raw_usage_is_preserved_verbatim (test_usage.UsageScopeTests.test_raw_usage_is_preserved_verbatim) ... ok
+test_reasoning_included_is_never_added_twice (test_usage.UsageScopeTests.test_reasoning_included_is_never_added_twice) ... ok
+
+----------------------------------------------------------------------
+Ran 241 tests in 7.134s
+
+OK (skipped=1)
+
+{"status": "ERROR", "reason": "demo-full requires a new database path"}
+{"status": "ERROR", "reason": "verification database does not exist"}

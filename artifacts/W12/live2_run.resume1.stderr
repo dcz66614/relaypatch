@@ -1,0 +1,21 @@
+resuming: 50327 runs already recorded (spent $4.255193691, priced 50320; protocol mean $0.00007626587964122247080314443464/call, structured mean $0.0003373632076297686053783614759/call)
+building offline reference (no spend)...
+offline reference built in 29.9s: 122490 records, 40830 prompts
+jobs to run: 194653 of 244980 (50327 already recorded)
+wave repeat=1: 33681 jobs
+progress: 52327 done (passed 52320, failed 7, not_attempted 0), spent $5.126766421
+progress: 54327 done (passed 54320, failed 7, not_attempted 0), spent $5.946331441
+progress: 56327 done (passed 56320, failed 7, not_attempted 0), spent $6.729875732
+progress: 58327 done (passed 58320, failed 7, not_attempted 0), spent $7.532844346
+progress: 60327 done (passed 60319, failed 8, not_attempted 0), spent $8.365569692
+progress: 62327 done (passed 62319, failed 8, not_attempted 0), spent $9.235256593
+progress: 64327 done (passed 64319, failed 8, not_attempted 0), spent $10.053767245
+progress: 66327 done (passed 66318, failed 9, not_attempted 0), spent $10.860168204
+progress: 68327 done (passed 68318, failed 9, not_attempted 0), spent $11.698026337
+progress: 70327 done (passed 70318, failed 9, not_attempted 0), spent $12.535226351
+progress: 72327 done (passed 72318, failed 9, not_attempted 0), spent $13.357401291
+progress: 74327 done (passed 74318, failed 9, not_attempted 0), spent $14.114331300
+progress: 76327 done (passed 76318, failed 9, not_attempted 0), spent $14.927747554
+progress: 78327 done (passed 78318, failed 9, not_attempted 0), spent $15.762999986
+progress: 80327 done (passed 80318, failed 9, not_attempted 0), spent $16.586654151
+progress: 82327 done (passed 82318, failed 9, not_attempted 0), spent $17.363328361

@@ -1,0 +1,17 @@
+resuming: 48884 runs already recorded (spent $4.5858215, priced 48884; cell means $/call: protocol/openai 0.00006595840801433875304058379209, structured/openai 0.0001431415532879818594104308390, protocol/deepseek n/a, structured/deepseek n/a)
+building offline reference (no spend)...
+offline reference built in 16.9s: 122490 records, 40830 prompts
+provider filter: only ['deepseek'] (122490 jobs in scope)
+jobs to run: 8 of 244980 (48884 already recorded)
+wave repeat=1: 6 jobs
+HARNESS ERROR deepseek|P01_repeat_ack|B1_native_handoff|1: ModuleNotFoundError: No module named 'httpx'
+HARNESS ERROR deepseek|P01_repeat_ack|B5_relaypatch|1: ModuleNotFoundError: No module named 'httpx'
+HARNESS ERROR deepseek|P01_repeat_ack|naive_full_history|1: ModuleNotFoundError: No module named 'httpx'
+HARNESS ERROR deepseek|P01_repeat_ack|B2_native_cache|1: ModuleNotFoundError: No module named 'httpx'
+HARNESS ERROR deepseek|P01_repeat_ack|B0_single_agent|1: ModuleNotFoundError: No module named 'httpx'
+HARNESS ERROR deepseek|P01_repeat_ack|B3_rule_reference|1: ModuleNotFoundError: No module named 'httpx'
+progress: 48890 done (passed 48884, failed 6, not_attempted 0), spent $4.5858215
+wave repeat=2: 2 jobs
+HARNESS ERROR deepseek|P01_repeat_ack|B1_native_handoff|2: ModuleNotFoundError: No module named 'httpx'
+HARNESS ERROR deepseek|P01_repeat_ack|B5_relaypatch|2: ModuleNotFoundError: No module named 'httpx'
+progress: 48892 done (passed 48884, failed 8, not_attempted 0), spent $4.5858215

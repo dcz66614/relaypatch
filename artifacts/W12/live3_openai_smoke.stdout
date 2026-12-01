@@ -1,0 +1,234 @@
+{
+  "status": "LIVE3_RUN_DONE",
+  "experiment_id": "RP-W12-20261128-live3",
+  "jobs_attempted": 8,
+  "task_passed": 48884,
+  "failed": 0,
+  "not_attempted": 0,
+  "harness_errors": 0,
+  "redacted_records": 0,
+  "spent_usd": "4.5858215",
+  "priced_calls": 48884,
+  "guard_tripped": null,
+  "arm_status": {
+    "openai": "ok",
+    "deepseek": "ok"
+  },
+  "ledger_report": {
+    "entries": [
+      {
+        "basis": "provider_actual",
+        "component": "reservation_release",
+        "entry_id": "live3-openai-P087_missing_base-B0_single_agent-r3-a1:release",
+        "unit": "USD",
+        "value": "0.017963"
+      },
+      {
+        "basis": "estimate",
+        "component": "reservation",
+        "entry_id": "live3-openai-P087_missing_base-B0_single_agent-r3-a1:reservation",
+        "unit": "USD",
+        "value": "0.0180224"
+      },
+      {
+        "basis": "provider_actual",
+        "component": "settlement",
+        "entry_id": "live3-openai-P087_missing_base-B0_single_agent-r3-a1:settlement",
+        "unit": "USD",
+        "value": "0.0000594"
+      },
+      {
+        "basis": "provider_actual",
+        "component": "reservation_release",
+        "entry_id": "live3-openai-P087_missing_base-B1_native_handoff-r3-a1:release",
+        "unit": "USD",
+        "value": "0.0179628"
+      },
+      {
+        "basis": "estimate",
+        "component": "reservation",
+        "entry_id": "live3-openai-P087_missing_base-B1_native_handoff-r3-a1:reservation",
+        "unit": "USD",
+        "value": "0.0180224"
+      },
+      {
+        "basis": "provider_actual",
+        "component": "settlement",
+        "entry_id": "live3-openai-P087_missing_base-B1_native_handoff-r3-a1:settlement",
+        "unit": "USD",
+        "value": "0.0000596"
+      },
+      {
+        "basis": "provider_actual",
+        "component": "reservation_release",
+        "entry_id": "live3-openai-P087_missing_base-B2_native_cache-r3-a1:release",
+        "unit": "USD",
+        "value": "0.0179608"
+      },
+      {
+        "basis": "estimate",
+        "component": "reservation",
+        "entry_id": "live3-openai-P087_missing_base-B2_native_cache-r3-a1:reservation",
+        "unit": "USD",
+        "value": "0.0180224"
+      },
+      {
+        "basis": "provider_actual",
+        "component": "settlement",
+        "entry_id": "live3-openai-P087_missing_base-B2_native_cache-r3-a1:settlement",
+        "unit": "USD",
+        "value": "0.0000616"
+      },
+      {
+        "basis": "provider_actual",
+        "component": "reservation_release",
+        "entry_id": "live3-openai-P087_missing_base-B3_rule_reference-r3-a1:release",
+        "unit": "USD",
+        "value": "0.0179551"
+      },
+      {
+        "basis": "estimate",
+        "component": "reservation",
+        "entry_id": "live3-openai-P087_missing_base-B3_rule_reference-r3-a1:reservation",
+        "unit": "USD",
+        "value": "0.0180224"
+      },
+      {
+        "basis": "provider_actual",
+        "component": "settlement",
+        "entry_id": "live3-openai-P087_missing_base-B3_rule_reference-r3-a1:settlement",
+        "unit": "USD",
+        "value": "0.0000673"
+      },
+      {
+        "basis": "provider_actual",
+        "component": "reservation_release",
+        "entry_id": "live3-openai-P088_concurrent_cas-B2_native_cache-r3-a1:release",
+        "unit": "USD",
+        "value": "0.017985"
+      },
+      {
+        "basis": "estimate",
+        "component": "reservation",
+        "entry_id": "live3-openai-P088_concurrent_cas-B2_native_cache-r3-a1:reservation",
+        "unit": "USD",
+        "value": "0.0180224"
+      },
+      {
+        "basis": "provider_actual",
+        "component": "settlement",
+        "entry_id": "live3-openai-P088_concurrent_cas-B2_native_cache-r3-a1:settlement",
+        "unit": "USD",
+        "value": "0.0000374"
+      },
+      {
+        "basis": "provider_actual",
+        "component": "reservation_release",
+        "entry_id": "live3-openai-P088_concurrent_cas-B3_rule_reference-r3-a1:release",
+        "unit": "USD",
+        "value": "0.0179721"
+      },
+      {
+        "basis": "estimate",
+        "component": "reservation",
+        "entry_id": "live3-openai-P088_concurrent_cas-B3_rule_reference-r3-a1:reservation",
+        "unit": "USD",
+        "value": "0.0180224"
+      },
+      {
+        "basis": "provider_actual",
+        "component": "settlement",
+        "entry_id": "live3-openai-P088_concurrent_cas-B3_rule_reference-r3-a1:settlement",
+        "unit": "USD",
+        "value": "0.0000503"
+      },
+      {
+        "basis": "provider_actual",
+        "component": "reservation_release",
+        "entry_id": "live3-openai-P088_concurrent_cas-B5_relaypatch-r3-a1:release",
+        "unit": "USD",
+        "value": "0.0179119"
+      },
+      {
+        "basis": "estimate",
+        "component": "reservation",
+        "entry_id": "live3-openai-P088_concurrent_cas-B5_relaypatch-r3-a1:reservation",
+        "unit": "USD",
+        "value": "0.0180224"
+      },
+      {
+        "basis": "provider_actual",
+        "component": "settlement",
+        "entry_id": "live3-openai-P088_concurrent_cas-B5_relaypatch-r3-a1:settlement",
+        "unit": "USD",
+        "value": "0.0001105"
+      },
+      {
+        "basis": "provider_actual",
+        "component": "reservation_release",
+        "entry_id": "live3-openai-P088_concurrent_cas-naive_full_history-r3-a1:release",
+        "unit": "USD",
+        "value": "0.017953"
+      },
+      {
+        "basis": "estimate",
+        "component": "reservation",
+        "entry_id": "live3-openai-P088_concurrent_cas-naive_full_history-r3-a1:reservation",
+        "unit": "USD",
+        "value": "0.0180224"
+      },
+      {
+        "basis": "provider_actual",
+        "component": "settlement",
+        "entry_id": "live3-openai-P088_concurrent_cas-naive_full_history-r3-a1:settlement",
+        "unit": "USD",
+        "value": "0.0000694"
+      }
+    ],
+    "by_unit": {
+      "USD": {
+        "estimate_known_subtotal": "0.1441792",
+        "local_measured_known_subtotal": null,
+        "provider_actual_known_subtotal": "0.1441792",
+        "unmeasured_components": [],
+        "complete_total": null
+      }
+    },
+    "note": "known subtotals are not a complete invoice; estimates and local measurements stay separate"
+  },
+  "held_reservations": {
+    "live3-openai-P087_missing_base-B0_single_agent-r3-a1": {
+      "held": "0",
+      "outcome": "settled"
+    },
+    "live3-openai-P087_missing_base-B1_native_handoff-r3-a1": {
+      "held": "0",
+      "outcome": "settled"
+    },
+    "live3-openai-P087_missing_base-B2_native_cache-r3-a1": {
+      "held": "0",
+      "outcome": "settled"
+    },
+    "live3-openai-P087_missing_base-B3_rule_reference-r3-a1": {
+      "held": "0",
+      "outcome": "settled"
+    },
+    "live3-openai-P088_concurrent_cas-B2_native_cache-r3-a1": {
+      "held": "0",
+      "outcome": "settled"
+    },
+    "live3-openai-P088_concurrent_cas-B3_rule_reference-r3-a1": {
+      "held": "0",
+      "outcome": "settled"
+    },
+    "live3-openai-P088_concurrent_cas-B5_relaypatch-r3-a1": {
+      "held": "0",
+      "outcome": "settled"
+    },
+    "live3-openai-P088_concurrent_cas-naive_full_history-r3-a1": {
+      "held": "0",
+      "outcome": "settled"
+    }
+  },
+  "runs_file": "/home/hatch/workspace/relaypatch-handoff/RelayPatch_Muse_Handoff/artifacts/W12/results/live3_runs.jsonl"
+}
