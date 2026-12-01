@@ -1,0 +1,311 @@
+[
+  {
+    "id": "E01",
+    "title": "LatentMAS README",
+    "publisher": "Gen-Verse",
+    "url": "https://github.com/Gen-Verse/LatentMAS/blob/main/README.md",
+    "accessed_at": "2026-11-21T23:06:04Z",
+    "read_depth": "完整README；未由本子任务复现论文实验",
+    "evidence": "提出隐藏状态+工作记忆协作；默认实验单model_name；HF后端；vLLM混合HF路径；链接AVP等扩展。",
+    "caveats": "README所称vLLM不支持latent embeddings已与当前vLLM官方文档冲突；不能无版本引用。",
+    "blob_sha": "ab0d135ce0d09b8adcc7ed7596786c5fbc5ae766"
+  },
+  {
+    "id": "E02",
+    "title": "AVP Python README",
+    "publisher": "VectorArc",
+    "url": "https://github.com/VectorArc/avp-python/blob/main/README.md",
+    "accessed_at": "2026-11-21T23:06:04Z",
+    "read_depth": "完整README",
+    "evidence": "已有自动协商、同模型KV、异构词表投影、JSON回退、四种自托管引擎和三种框架集成；明确需要自托管模型。",
+    "caveats": "效果来自项目自报；29 stars不是成熟度保证；不能称闭源云API通用。",
+    "blob_sha": "7489933a2151e4671ca45ce6a3455bb38878488e"
+  },
+  {
+    "id": "E03",
+    "title": "AVP Benchmarks",
+    "publisher": "VectorArc",
+    "url": "https://github.com/VectorArc/avp-python/blob/main/docs/BENCHMARKS.md",
+    "accessed_at": "2026-11-21T23:06:04Z",
+    "read_depth": "完整基准文档",
+    "evidence": "跨模Qwen7B→Llama3B在GSM8K 77.0% vs text86.5%、HumanEval47.0% vs57.9%、DebugBench34.0% vs44.0%；自报single-vector长理解和4+hop信号瓶颈。",
+    "caveats": "未独立复现；文内一句HumanEval双向获胜与表格矛盾，应以明确表格为待复核陈述；不同seed/temperature段落需核对原始日志。",
+    "blob_sha": "9b72c055a2c26312a04a96c686c49ea9a5708996"
+  },
+  {
+    "id": "E04",
+    "title": "AVP compatibility resolver implementation",
+    "publisher": "VectorArc",
+    "url": "https://github.com/VectorArc/avp-python/blob/main/src/avp/handshake.py",
+    "accessed_at": "2026-11-21T23:06:04Z",
+    "read_depth": "完整实现文件静态阅读",
+    "evidence": "compute_model_hash只hash config JSON；structural_match只检查family、hidden_dim、layers；不是权重同一性证明。",
+    "caveats": "静态发现，不是利用或运行复现；其他调用层可能进一步检查，未遍历所有调用路径。",
+    "blob_sha": "2dc51753e2a18dd51731640f803e57078e238412"
+  },
+  {
+    "id": "E05",
+    "title": "AVP vocabulary projection implementation",
+    "publisher": "VectorArc",
+    "url": "https://github.com/VectorArc/avp-python/blob/main/src/avp/rosetta/project.py",
+    "accessed_at": "2026-11-21T23:06:04Z",
+    "read_depth": "完整实现文件静态阅读",
+    "evidence": "源hidden经输出head得词表logits，softmax后加权目标input embeddings；跨家族限共享token子集；可返回entropy/maxprob等。",
+    "caveats": "共享字符串token并非通用潜空间同构；projection需要源head及目标embedding权重。",
+    "blob_sha": "00a8c5f88e1b26a015687132ed9d6c639fd0604d"
+  },
+  {
+    "id": "E06",
+    "title": "AVP quality gate implementation",
+    "publisher": "VectorArc",
+    "url": "https://github.com/VectorArc/avp-python/blob/main/src/avp/rosetta/quality.py",
+    "accessed_at": "2026-11-21T23:06:04Z",
+    "read_depth": "完整实现文件静态阅读",
+    "evidence": "主门控是prompt_tokens<=300；effective rank默认关；返回advisory，调用者决定是否降级。",
+    "caveats": "不是接收任务成功证明、在线语义等价证明或自动闭环纠错。",
+    "blob_sha": "253ec71fe1067e884387af9a8bb55f15e603f3b6"
+  },
+  {
+    "id": "E07",
+    "title": "AVP JSON fallback and context store",
+    "publisher": "VectorArc",
+    "url": "https://github.com/VectorArc/avp-python/blob/main/src/avp/fallback.py",
+    "accessed_at": "2026-11-21T23:06:04Z",
+    "read_depth": "完整fallback.py及context_store.py",
+    "evidence": "fallback包装content:str和元数据；ContextStore是thread-safe内存dict+TTL。",
+    "caveats": "该fallback本身没有省token机制；context store不是跨厂商语义共享内存。",
+    "blob_sha": "e8a79077e5df62dead0998c722a82bdbb3505ede"
+  },
+  {
+    "id": "E08",
+    "title": "AVP specification README",
+    "publisher": "VectorArc",
+    "url": "https://github.com/VectorArc/avp-spec/blob/main/README.md",
+    "accessed_at": "2026-11-21T23:06:04Z",
+    "read_depth": "完整README，未读全部子规范",
+    "evidence": "v0.4二进制头+protobuf+tensor，transport agnostic，已有A2A/MCP互补定位。",
+    "caveats": "不能把独立二进制协议/自动协商本身作为新项目原创。",
+    "blob_sha": "5d81aad8f260011eea0b9b3aa8c20dc5f2a7fd40"
+  },
+  {
+    "id": "E09",
+    "title": "GibberLink README",
+    "publisher": "PennyroyalTea",
+    "url": "https://github.com/PennyroyalTea/gibberlink/blob/main/README.md",
+    "accessed_at": "2026-11-21T23:06:04Z",
+    "read_depth": "完整README",
+    "evidence": "ElevenLabs语音agent发现对方是AI后转ggwave data-over-sound；可由普通ggwave demo解码。",
+    "caveats": "不是共享隐藏状态、绕过LM生成或跨tokenizer直接语义沟通。",
+    "blob_sha": "4d5243b6b0a5649a32df051eb27942bd90fc3437"
+  },
+  {
+    "id": "E10",
+    "title": "LeanCTX README",
+    "publisher": "yvgude",
+    "url": "https://github.com/yvgude/lean-ctx/blob/main/README.md",
+    "accessed_at": "2026-11-21T23:06:04Z",
+    "read_depth": "重点章节：定位、四层、multiagent、usage/shadow、benchmark、许可；非所有链接全文",
+    "evidence": "已有context gateway、refs/delta、MCP/hooks/proxy、local handoff、usage ledger、CPAO、shadow；明确质量对照研究尚未运行。",
+    "caveats": "多agent标Research；shadow为模拟基线；许可路径混合，不能只看API根license字段。",
+    "blob_sha": "b50ec9ee68e230777b65ff932e22735417a8e540"
+  },
+  {
+    "id": "E11",
+    "title": "LeanCTX context capsule implementation",
+    "publisher": "yvgude",
+    "url": "https://github.com/yvgude/lean-ctx/blob/main/rust/src/core/context_capsule.rs",
+    "accessed_at": "2026-11-21T23:06:04Z",
+    "read_depth": "数据结构/规范化/校验/签名/权限实现完整阅读；测试区部分阅读",
+    "evidence": "payload-free refs、delta_from、expected_outcome/acceptance refs、budget(tokens/cost/latency)、chain、negative results、quality refs、Ed25519已存在。",
+    "caveats": "有字段和校验不等于全运行路径达成质量/费用承诺；不可声称对象/差量/receipt首创。"
+  },
+  {
+    "id": "E12",
+    "title": "A2A Protocol specification",
+    "publisher": "A2A Project",
+    "url": "https://a2a-protocol.org/latest/specification/",
+    "accessed_at": "2026-11-21T23:06:04Z",
+    "read_depth": "引言、概念、任务操作、Part/Artifact、扩展协商与版本章节；非全规范逐字阅读",
+    "evidence": "1.0.0；opaque agents互操作、text/files/data；扩展URI版本协商；proto是规范数据定义。",
+    "caveats": "通信路由标准不让各家私有模型内部状态可互换；实现必须pin规范及SDK版本。"
+  },
+  {
+    "id": "E13",
+    "title": "MCP specification repository README",
+    "publisher": "Model Context Protocol",
+    "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/README.md",
+    "accessed_at": "2026-11-21T23:06:04Z",
+    "read_depth": "完整README",
+    "evidence": "当前schema目录2026-07-28；TypeScript规范生成JSON；README标MIT。",
+    "caveats": "工具互通不等于模型hidden-state输入；GitHub API license NOASSERTION时不能直接填无许可。",
+    "blob_sha": "477b1bdfe6a8b6352a9fa8d307a9873b533b9498"
+  },
+  {
+    "id": "E14",
+    "title": "Prompt Embedding Inputs",
+    "publisher": "vLLM",
+    "url": "https://docs.vllm.ai/en/latest/features/prompt_embeds/",
+    "accessed_at": "2026-11-21T23:06:04Z",
+    "read_depth": "完整正文，忽略导航",
+    "evidence": "当前latest正式文档支持offline prompt_embeds和在线Completions/Chat；需--enable-prompt-embeds；形状(seq_len,hidden_size)；chat只嵌content，completions需已模板化。",
+    "caveats": "latest非固定release；形状错误可能crash，仅trusted users；接受embedding不证明它含有正确语义。"
+  },
+  {
+    "id": "E15",
+    "title": "LMCache README",
+    "publisher": "LMCache",
+    "url": "https://github.com/LMCache/LMCache/blob/dev/README.md",
+    "accessed_at": "2026-11-21T23:06:04Z",
+    "read_depth": "完整README",
+    "evidence": "持久分层KV、跨engine实例、CacheBlend非prefix复用、PD传输、插件式转换和观测已存在。",
+    "caveats": "跨引擎vendor neutrality不等于跨模型权重兼容；收益依赖任务和传输成本。",
+    "blob_sha": "7d1a815058925c4a3276104e1fa4de19bb072752"
+  },
+  {
+    "id": "E16",
+    "title": "LMCache issue 6085",
+    "publisher": "LMCache issue reporter boqiny",
+    "url": "https://github.com/LMCache/LMCache/issues/6085",
+    "accessed_at": "2026-11-21T23:06:04Z",
+    "read_depth": "完整issue正文和状态；没有评论",
+    "evidence": "2026-10-26 open：报告vLLM0.32.0+LMCache dev4de5b9ad的同长度prompt_embeds键碰撞，B请求加载A的KV无错误。",
+    "caveats": "用户报告未独立复现；仅是指定版本案例，不能泛指所有当前版本有漏洞。"
+  },
+  {
+    "id": "E17",
+    "title": "TOON README",
+    "publisher": "toon-format",
+    "url": "https://github.com/toon-format/toon/blob/main/README.md",
+    "accessed_at": "2026-11-21T23:06:04Z",
+    "read_depth": "定位、所有格式/不适用条件、基准概览、CLI与生态；未逐项核对所有数据样本",
+    "evidence": "紧凑human-readable JSON表示；同结构表格合适；深嵌套/不规则数据compact JSON可能更省，CSV纯表更小。",
+    "caveats": "仍为模型需tokenize的文本；不能称zero-token；效果应用目标tokenizer和端到端任务度量。",
+    "blob_sha": "afb4c23ddc542f9e598ded7165114856ee584656"
+  },
+  {
+    "id": "E18",
+    "title": "LLMLingua README",
+    "publisher": "Microsoft",
+    "url": "https://github.com/microsoft/LLMLingua/blob/main/README.md",
+    "accessed_at": "2026-11-21T23:06:04Z",
+    "read_depth": "完整README",
+    "evidence": "已有小模型去除非必要prompt token、LongLLMLingua、LLMLingua2 encoder token分类、结构化压缩保留区。",
+    "caveats": "20x等是作者特定任务声明，不是新产品承诺；lossy compression须保留出处与恢复通路。",
+    "blob_sha": "1ca17bc04f61ed8cad86d566a924d7e8f36e030a"
+  },
+  {
+    "id": "E19",
+    "title": "OpenAI Python completion request schema",
+    "publisher": "OpenAI",
+    "url": "https://github.com/openai/openai-python/blob/main/src/openai/types/completion_create_params.py",
+    "accessed_at": "2026-11-21T23:06:04Z",
+    "read_depth": "参数定义前95行",
+    "evidence": "legacy Completions prompt支持Iterable[int]和二维token IDs。",
+    "caveats": "不能说所有OpenAI API都从不接受token IDs；legacy能力不扩展至Responses或跨词表可交换。",
+    "blob_sha": "6695a01da20d004d415f24b0d329f46c89f99267"
+  },
+  {
+    "id": "E20",
+    "title": "OpenAI Python Responses request schema",
+    "publisher": "OpenAI",
+    "url": "https://github.com/openai/openai-python/blob/main/src/openai/types/responses/response_create_params.py",
+    "accessed_at": "2026-11-21T23:06:04Z",
+    "read_depth": "前250行相关输入/缓存/状态定义",
+    "evidence": "input为string或ResponseInputParam；有previous_response_id、conversation、reasoning.encrypted_content、prompt cache控制。",
+    "caveats": "encrypted_content是原厂opaque state，不是可自由解码/改写/跨厂商hidden tensor；本次未穷尽每个类型分支。",
+    "blob_sha": "97383743c0716ef19e15ddfd99748dd57be3cf36"
+  },
+  {
+    "id": "E21",
+    "title": "Claude Prompt caching",
+    "publisher": "Anthropic",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+    "accessed_at": "2026-11-21T23:06:04Z",
+    "read_depth": "缓存机制、自动/显式、前缀、TTL、breakpoint/成本关键章节；非全长文逐字阅读",
+    "evidence": "复用tools/system/messages前缀；cache reads/writes独立usage；同前缀与breakpoint位置影响cache hit。",
+    "caveats": "缓存计价不等于token消失；改写稳定前缀可能更贵；模型特例不应硬编码。"
+  },
+  {
+    "id": "E22",
+    "title": "Claude Thinking and Messages API",
+    "publisher": "Anthropic",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/thinking",
+    "accessed_at": "2026-11-21T23:06:04Z",
+    "read_depth": "官方检索相关完整段落，未全文",
+    "evidence": "thinking signature/redacted data opaque，要求原样回传；部分模型有account边界。",
+    "caveats": "不能当作通用agent向量协议；不要丢弃或尝试解码该状态。"
+  },
+  {
+    "id": "E23",
+    "title": "Gemini Context caching",
+    "publisher": "Google",
+    "url": "https://ai.google.dev/gemini-api/docs/generate-content/caching",
+    "accessed_at": "2026-11-21T23:06:04Z",
+    "read_depth": "完整正文",
+    "evidence": "隐式/显式缓存模型有差异；显式cache metadata可get但内容不可取；含TTL存储费；cache仍计入上下文；cachedContent是模型关联资源。",
+    "caveats": "当前页面重定向AI Studio；不要硬编码所有模型支持explicit cache；不是跨厂商KV导出。"
+  },
+  {
+    "id": "E24",
+    "title": "SGLang server arguments / input embeds issues",
+    "publisher": "SGLang",
+    "url": "https://docs.sglang.ai/advanced_features/server_arguments.html",
+    "accessed_at": "2026-11-21T23:06:04Z",
+    "read_depth": "官方相关段落+issue检索摘录",
+    "evidence": "skip-tokenizer-init支持input_ids；input_embeds路径存在；历史issue #7807/#14109说明batch/retraction组合需要版本测试。",
+    "caveats": "没有在本轮跑本地SGLang，不能宣称所有组合可用或当前仍有issue。"
+  },
+  {
+    "id": "E25",
+    "title": "NVIDIA Dynamo disaggregated serving",
+    "publisher": "NVIDIA",
+    "url": "https://docs.nvidia.com/dynamo/knowledge-base/concepts/system-architecture/disaggregated-serving",
+    "accessed_at": "2026-11-21T23:06:04Z",
+    "read_depth": "官方架构相关完整段落",
+    "evidence": "NIXL传VRAM KV；prefill/decode独立；metadata因backend不同；KV-aware routing考虑缓存重合和负载。",
+    "caveats": "属于兼容serving计算复用，不是闭源异构agent语义翻译。"
+  },
+  {
+    "id": "E26",
+    "title": "AgentPrune README",
+    "publisher": "yanweiyue",
+    "url": "https://github.com/yanweiyue/AgentPrune/blob/main/README.md",
+    "accessed_at": "2026-11-21T23:06:04Z",
+    "read_depth": "完整README",
+    "evidence": "ICLR25 Cut the Crap；剪除冗余/有害通信；有框架原则模拟集成。",
+    "caveats": "README说明集成不是原AutoGen/GPTSwarm代码；不能据此宣称drop-in生产集成。",
+    "blob_sha": "753d234ebb8a9f5a3d1f7cbdf5308ef64159ad79"
+  },
+  {
+    "id": "E27",
+    "title": "AgentDropout README",
+    "publisher": "wangzx1219",
+    "url": "https://github.com/wangzx1219/AgentDropout/blob/main/README.md",
+    "accessed_at": "2026-11-21T23:06:04Z",
+    "read_depth": "完整README",
+    "evidence": "v1节点/边剪枝；2026-05链接V2 test-time output拦截、失败提示检索、audit/rectify、拒绝、fallback。",
+    "caveats": "本次未读V2论文全文/实现；仅能说官方README宣称的范围，不能确认效果。",
+    "blob_sha": "d6706af0dbf3c8576e704f84104140ef2169ef9b"
+  },
+  {
+    "id": "E28",
+    "title": "AutoGen README / repository metadata",
+    "publisher": "Microsoft",
+    "url": "https://github.com/microsoft/autogen/blob/main/README.md",
+    "accessed_at": "2026-11-21T23:06:04Z",
+    "read_depth": "前100行+GitHub API metadata",
+    "evidence": "archived=true，README说明停止维护；新用户推荐Microsoft Agent Framework。",
+    "caveats": "新MVP不应优先把archived项目设为主依赖；历史兼容仍可后补。",
+    "blob_sha": "042b9df197a220ec7072a116d694cd497ec332ad"
+  },
+  {
+    "id": "E29",
+    "title": "Signed Handoff Context for Agentic Dialogs",
+    "publisher": "IETF Internet-Draft author",
+    "url": "https://datatracker.ietf.org/doc/draft-srivastava-agentproto-handoff-context/",
+    "accessed_at": "2026-11-21T23:06:04Z",
+    "read_depth": "摘要、前言、目录和范围摘录；未全文",
+    "evidence": "2026-11-15 -02 draft提出signed offers/status、digest chain、A2A lifecycle。",
+    "caveats": "工作草案非已采纳标准；仅作为先例线索。"
+  }
+]

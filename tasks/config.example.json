@@ -1,0 +1,86 @@
+{
+  "schema_version": "relaypatch.executor_config/1",
+  "mode": "offline_first",
+  "authorization": {
+    "source": "existing_explicit_session_or_workspace_authorization",
+    "authorization_refs": [],
+    "reuse_existing_explicit_authorization": true,
+    "keys_are_not_spend_authorization": true,
+    "ask_again_for_already_authorized_action": false
+  },
+  "live_provider_budget_usd": "0",
+  "max_single_request_usd": "0",
+  "gpu_budget_hours": 0,
+  "publish_external": false,
+  "send_messages_external": false,
+  "telemetry_enabled": false,
+  "provider_configuration": {
+    "model_ids_from_config": true,
+    "model_revision_unknown_allowed_for_portable": true,
+    "expose_secret_values_in_logs": false,
+    "credential_env_names": [],
+    "fallback_provider_requires_existing_authorization": true
+  },
+  "runtime_limits": {
+    "trusted_root_assignment": "host_only",
+    "root_task_id": null,
+    "lineage_id": null,
+    "accept_model_supplied_root": false,
+    "inherit_root_budget": true,
+    "new_task_or_handoff_id_resets_budget": false,
+    "max_root_execution_intents": 16,
+    "max_evidence_repairs": 2,
+    "max_full_context_fallbacks": 1,
+    "no_progress_handoff_window": 3,
+    "no_progress_identity": [
+      "root_task_id",
+      "agent_pair",
+      "contract_revision",
+      "artifact_digests",
+      "passed_conditions"
+    ],
+    "reserve_worst_case_before_call": true,
+    "release_unknown_timeout_reservation": false,
+    "side_effect_reconciliation_required": true
+  },
+  "builder_limits": {
+    "max_parallel_workers": 3,
+    "exclusive_file_ownership": true,
+    "same_failure_before_independent_diagnosis": 3,
+    "repeated_blocker_polling": false,
+    "finish_when_no_authorized_reachable_work": true
+  },
+  "native": {
+    "enabled": false,
+    "max_training_configurations": 2,
+    "max_research_rounds": 2,
+    "max_hop_without_evidence": 0,
+    "trained_mapper_required_when_method_requires": true,
+    "admission_record_required": true,
+    "simulate_tensor_success": false
+  },
+  "evaluation": {
+    "portable_protocol": "04_EVALUATION_PROTOCOL.md",
+    "portable_noninferiority_margin_pp": 2,
+    "native_protocol": "07_NATIVE_RESEARCH_PLAN.md",
+    "native_noninferiority_margin_pp": 1,
+    "freeze_before_holdout": true,
+    "unknown_cost_is_zero": false,
+    "mock_can_satisfy_live_gate": false
+  },
+  "paths": {
+    "artifacts": "artifacts",
+    "progress": "tasks/progress.json",
+    "next_action": "tasks/NEXT_ACTION.md",
+    "work_packages": "tasks/work_packages.json",
+    "blockers": "artifacts/blockers",
+    "local_config": "tasks/config.local.json"
+  },
+  "completion_policy": {
+    "require_real_logs": true,
+    "require_exit_codes": true,
+    "require_source_snapshot": true,
+    "retain_before_after_evidence": true,
+    "unsupported_does_not_equal_done": true
+  }
+}

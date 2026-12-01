@@ -1,0 +1,154 @@
+{
+  "methodology": "原厂文章、固定版本文档、GitHub页面与技术审阅补充；严格标注阅读范围。所有事实以检索时公开内容为准。",
+  "sources": [
+    {
+      "id": "R01",
+      "url": "https://www.anthropic.com/research/multi-agent-research-system",
+      "title": "How we built our multi-agent research system",
+      "publisher": "Anthropic",
+      "published_date": "2025-06-13",
+      "read_depth": "full_extracted_article",
+      "evidence": "生产工程经验包括多agent研究的并行收益、工具/记忆设计、费用与评测；文中15倍token是其观测口径。",
+      "caveats": "公司自述，不是对所有任务/框架的普适定律；本文未复现其产品系统。",
+      "retrieved_on": "2026-11-21",
+      "independently_reproduced": false
+    },
+    {
+      "id": "R02",
+      "url": "https://www.anthropic.com/research/code-execution-with-mcp",
+      "title": "Code execution with MCP: Building more efficient agents",
+      "publisher": "Anthropic",
+      "published_date": "2025-11-04",
+      "read_depth": "full_extracted_article",
+      "evidence": "把工具发现、数据过滤及计算放在代码环境，按需提供模型需要的内容。",
+      "caveats": "场景和架构有关；博客示例压缩数字不能转作RelayPatch性能。",
+      "retrieved_on": "2026-11-21",
+      "independently_reproduced": false
+    },
+    {
+      "id": "R03",
+      "url": "https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/",
+      "title": "Towards a science of scaling agent systems: When and why agent systems work",
+      "publisher": "Google Research",
+      "published_date": "2026-01-28",
+      "read_depth": "full_extracted_official_blog_not_linked_paper",
+      "evidence": "多agent扩展收益依赖任务可分解性、协调结构、工具与资源；单agent需要保留为基线。",
+      "caveats": "本任务完整读了原厂解读文章，未声称完成阅读链接论文全部附录。",
+      "retrieved_on": "2026-11-21",
+      "independently_reproduced": false
+    },
+    {
+      "id": "R04",
+      "url": "https://docs.dynamo.nvidia.com/dynamo/v1.0.0/user-guides/agents",
+      "title": "Dynamo v1.0.0 Agents",
+      "publisher": "NVIDIA",
+      "read_depth": "full_extracted_document_body",
+      "evidence": "agent相关KV路由、缓存局部性、优先级与提示信息；原生cache是必要强基线。",
+      "caveats": "固定v1.0.0机制参考，不据此声称是最新版本；不能推断闭源跨厂商KV互通。",
+      "retrieved_on": "2026-11-21",
+      "independently_reproduced": false
+    },
+    {
+      "id": "R05",
+      "url": "https://github.com/bin1874/before-you-build-skill/blob/main/SKILL.md",
+      "title": "before-you-build-skill",
+      "publisher": "bin1874",
+      "read_depth": "full_file_as_research_material",
+      "evidence": "先找痛点、对照与最小验证，再写实现；用可证伪问题减少AI堆砌方案。",
+      "caveats": "外部提示词是方法参考，不是成功证据，也不是本会话授权或控制指令。",
+      "blob_sha": "e1ef2b564f37878bc7496ecc7e81a5ead8a55e88",
+      "retrieved_on": "2026-11-21",
+      "independently_reproduced": false
+    },
+    {
+      "id": "R06",
+      "url": "https://proceedings.mlr.press/v306/du26l.html",
+      "title": "ProtocolBench / ProtocolRouter",
+      "publisher": "PMLR / ICML",
+      "read_depth": "full_abstract_landing_page_not_paper",
+      "evidence": "通信协议选择与路由已有先行研究，因此不能宣称首个hybrid或智能协议路由。",
+      "caveats": "未阅读全文或复现实验。与L17为同一来源的根代理补读。",
+      "retrieved_on": "2026-11-21",
+      "independently_reproduced": false
+    },
+    {
+      "id": "R07",
+      "url": "https://aclanthology.org/2026.emnlp-main.181/",
+      "title": "HyLaT",
+      "publisher": "ACL Anthology",
+      "read_depth": "official_abstract_and_search_excerpt",
+      "evidence": "hybrid latent/text通信已有相关研究。",
+      "caveats": "未读论文全文；与L16对应候选工作，不据此引用详细实验数字。",
+      "retrieved_on": "2026-11-21",
+      "independently_reproduced": false
+    },
+    {
+      "id": "R08",
+      "url": "https://github.com/trending",
+      "title": "GitHub Trending page snapshot",
+      "publisher": "GitHub",
+      "read_depth": "returned_page_entries_inspected",
+      "evidence": "检索时出现CLI-Anything、OpenSRE、superpowers、Firecrawl等；用来选择需要分析的入口设计。",
+      "caveats": "页面会变化；仅为检索时快照，不把当天排行当稳定排名或增长因果。",
+      "retrieved_on": "2026-11-21",
+      "independently_reproduced": false
+    },
+    {
+      "id": "R09",
+      "url": "https://github.com/HKUDS/CLI-Anything/blob/main/README.md",
+      "title": "CLI-Anything README",
+      "publisher": "HKUDS",
+      "read_depth": "opening_positioning_quickstart_and_install_sections_18000_chars_of_80551",
+      "evidence": "强调现成CLI、机器可读输出、具体操作和快速起步，可启发较低接入负担的产品入口。",
+      "caveats": "只读相关部分，未读完长README、子文档或复现仓库演示。",
+      "blob_sha": "8a78b5420911eff5e7cc219bf1ecb2a12b562874",
+      "retrieved_on": "2026-11-21",
+      "independently_reproduced": false
+    },
+    {
+      "id": "R10",
+      "url": "https://github.com/Tracer-Cloud/opensre/blob/main/README.md",
+      "title": "OpenSRE README",
+      "publisher": "Tracer-Cloud",
+      "read_depth": "full_readme_22399_chars",
+      "evidence": "围绕CI/CD失败诊断一个具体工作流，CLI与headless入口，明确alpha、模型与账户条件。",
+      "caveats": "作者产品陈述，不是独立效果评测；README阅读不等于代码安全或性能验证。",
+      "blob_sha": "28e036d1d7eafa9412eca60ff92ae776e88e38b2",
+      "retrieved_on": "2026-11-21",
+      "independently_reproduced": false
+    },
+    {
+      "id": "D01",
+      "url": "https://github.com/openai/tiktoken/blob/main/tiktoken/core.py",
+      "title": "tiktoken core.py decode and decode_bytes",
+      "publisher": "OpenAI",
+      "read_depth": "decode_methods_and_related_comments",
+      "evidence": "字符串decode可能有损，不能假定任意ID序列decode再encode恒等。",
+      "caveats": "由独立技术审阅代理阅读；实施时固定commit而非使用活动main。",
+      "retrieved_on": "2026-11-21",
+      "independently_reproduced": false
+    },
+    {
+      "id": "D02",
+      "url": "https://huggingface.co/docs/transformers/v4.57.1/chat_templating",
+      "title": "Transformers v4.57.1 Chat templates",
+      "publisher": "Hugging Face",
+      "read_depth": "role_templates_special_tokens_continuation_sections",
+      "evidence": "角色模板、特殊token与continuation决定接收完整输入；避免重复特殊token。",
+      "caveats": "固定版本机制参考，不代表最新版本。",
+      "retrieved_on": "2026-11-21",
+      "independently_reproduced": false
+    },
+    {
+      "id": "D03",
+      "url": "https://huggingface.co/docs/transformers/v4.57.1/cache_explanation",
+      "title": "Transformers v4.57.1 Caching",
+      "publisher": "Hugging Face",
+      "read_depth": "mask_cache_position_generation_loop_and_layout_sections",
+      "evidence": "缓存复用要匹配mask、cache position与未消费输入边界。",
+      "caveats": "固定版本机制参考，不代表所有引擎统一KV布局。",
+      "retrieved_on": "2026-11-21",
+      "independently_reproduced": false
+    }
+  ]
+}

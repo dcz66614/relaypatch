@@ -1,0 +1,93 @@
+{
+  "run_id": "20261121T232326Z-59ffa150",
+  "status": "PASS",
+  "scope": "offline bootstrap checks only; no automatic work-package completion",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "commands": [
+    {
+      "label": "plan",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/00e5870f2e88/deliverable/tasks/validate_plan.py"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "stdout": "artifacts/bootstrap/20261121T232326Z-59ffa150/plan.stdout",
+      "stderr": "artifacts/bootstrap/20261121T232326Z-59ffa150/plan.stderr"
+    },
+    {
+      "label": "core_tests",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "cwd": "relaypatch",
+      "exit_code": 0,
+      "stdout": "artifacts/bootstrap/20261121T232326Z-59ffa150/core_tests.stdout",
+      "stderr": "artifacts/bootstrap/20261121T232326Z-59ffa150/core_tests.stderr"
+    },
+    {
+      "label": "demo",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "relaypatch",
+        "demo"
+      ],
+      "cwd": "relaypatch",
+      "exit_code": 0,
+      "stdout": "artifacts/bootstrap/20261121T232326Z-59ffa150/demo.stdout",
+      "stderr": "artifacts/bootstrap/20261121T232326Z-59ffa150/demo.stderr"
+    },
+    {
+      "label": "verify",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "relaypatch",
+        "verify"
+      ],
+      "cwd": "relaypatch",
+      "exit_code": 0,
+      "stdout": "artifacts/bootstrap/20261121T232326Z-59ffa150/verify.stdout",
+      "stderr": "artifacts/bootstrap/20261121T232326Z-59ffa150/verify.stderr"
+    },
+    {
+      "label": "independent_contracts",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "/workspace/scratch/00e5870f2e88/deliverable/reviews/evidence/check_contracts.py"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "stdout": "artifacts/bootstrap/20261121T232326Z-59ffa150/independent_contracts.stdout",
+      "stderr": "artifacts/bootstrap/20261121T232326Z-59ffa150/independent_contracts.stderr"
+    }
+  ],
+  "source_sha256": {
+    "relaypatch/relaypatch/__init__.py": "6b07f768042d2ba4d43049dd9ca0b0170c73402f346164a5eabae943ac58bd5b",
+    "relaypatch/relaypatch/__main__.py": "b688ca57156975e603f6eb342bd9e3052d59be86ca54e82c1604006aa832e136",
+    "relaypatch/relaypatch/canonical.py": "4e61233f9d6b757b958a43881f54edfc7f860fba2c1fd63a61d3f15487ef22cc",
+    "relaypatch/relaypatch/capabilities.py": "dbde95ec5a4bdfa46106f84f01d1f3733c8fd0c450c0d683b394d58d145d0562",
+    "relaypatch/relaypatch/costs.py": "c515ae440c0ba6bf76460153c960e107a795d60b51e4e50fc457435335e9ed8c",
+    "relaypatch/relaypatch/demo.py": "89166cbe00e9ee3543a1704d13924d6da3dd055780ec2b80df003d28b4027320",
+    "relaypatch/relaypatch/runtime.py": "a1da5804d5180b5c6d3e391bdfa96b09d178130ddd05b18641d59fae437e3db9",
+    "relaypatch/relaypatch/store.py": "08ba29d3532a8546810cefc66be26be5bda429dcda83800e9e4bbf85be4fa030",
+    "relaypatch/tests/test_core.py": "f9403eb4353927642aa804ef3aea934fbc780f475214e74009966c5e95c4416e"
+  },
+  "bundle_manifest": {
+    "status": "PENDING_PACKAGING",
+    "paths": [],
+    "note": "Source snapshots above do not replace whole-package manifest verification."
+  },
+  "work_package_status_changed": false,
+  "provider_calls": 0,
+  "gpu_experiments": 0,
+  "external_publication": false
+}

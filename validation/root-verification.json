@@ -1,0 +1,17 @@
+{
+  "date": "2026-11-21",
+  "test_command": "python -m unittest discover -s tests -v",
+  "cwd_relative": "relaypatch",
+  "exit_code": 0,
+  "tests_run": 19,
+  "failures": 0,
+  "errors": 0,
+  "independent_review_checks": 5,
+  "independent_review_source": "reviews/code_review.md",
+  "docx_additional_root_spot_check": [
+    "proposal_v2/page-4.png",
+    "plan_v2/page-4.png"
+  ],
+  "full_docx_qa": "validation/docx_validation.json",
+  "scope": "Deterministic offline implementation, not live-provider or GPU effect evaluation."
+}

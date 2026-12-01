@@ -1,0 +1,14 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "files": {
+    "relaypatch/__init__.py": "6b07f768042d2ba4d43049dd9ca0b0170c73402f346164a5eabae943ac58bd5b",
+    "relaypatch/__main__.py": "b688ca57156975e603f6eb342bd9e3052d59be86ca54e82c1604006aa832e136",
+    "relaypatch/canonical.py": "4e61233f9d6b757b958a43881f54edfc7f860fba2c1fd63a61d3f15487ef22cc",
+    "relaypatch/capabilities.py": "dbde95ec5a4bdfa46106f84f01d1f3733c8fd0c450c0d683b394d58d145d0562",
+    "relaypatch/costs.py": "c515ae440c0ba6bf76460153c960e107a795d60b51e4e50fc457435335e9ed8c",
+    "relaypatch/demo.py": "89166cbe00e9ee3543a1704d13924d6da3dd055780ec2b80df003d28b4027320",
+    "relaypatch/runtime.py": "4f651d3fa8d6ec2f5b4bb79144db4126388fc67952d29beca52d56602b8014c3",
+    "relaypatch/store.py": "673057ae7f16bd1e75b15b9f5f6eb2956e47c90f187781e0832aff7683d119ac",
+    "tests/test_core.py": "eafd71af29d53ce34f548afee1d8b70b2c34f53ca9383110aabb1fab256968ad"
+  }
+}

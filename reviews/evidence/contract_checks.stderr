@@ -1,0 +1,51 @@
+test_audit_rejects_completion_inconsistent_with_hashed_event (__main__.IndependentReview.test_audit_rejects_completion_inconsistent_with_hashed_event) ... FAIL
+test_budget_is_atomic_across_actual_concurrent_connections (__main__.IndependentReview.test_budget_is_atomic_across_actual_concurrent_connections) ... ok
+test_cli_verifier_rejects_corrupt_completion (__main__.IndependentReview.test_cli_verifier_rejects_corrupt_completion) ... FAIL
+test_complete_replay_does_not_trust_corrupt_completion (__main__.IndependentReview.test_complete_replay_does_not_trust_corrupt_completion) ... FAIL
+test_full_context_recovery_for_valid_large_artifact (__main__.IndependentReview.test_full_context_recovery_for_valid_large_artifact) ... ERROR
+
+======================================================================
+ERROR: test_full_context_recovery_for_valid_large_artifact (__main__.IndependentReview.test_full_context_recovery_for_valid_large_artifact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/00e5870f2e88/work/independent_review/check_contracts.py", line 40, in test_full_context_recovery_for_valid_large_artifact
+    delivery = store.materialize("demo", "review-change", "reviewer", epoch, "request-4", ref, None)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/00e5870f2e88/deliverable/relaypatch/relaypatch/store.py", line 189, in materialize
+    selected = fields_checked(list(value) if fields is None else fields)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/00e5870f2e88/deliverable/relaypatch/relaypatch/store.py", line 52, in fields_checked
+    raise RelayError("fields must be a nonempty list of at most 256 names")
+relaypatch.canonical.RelayError: fields must be a nonempty list of at most 256 names
+
+======================================================================
+FAIL: test_audit_rejects_completion_inconsistent_with_hashed_event (__main__.IndependentReview.test_audit_rejects_completion_inconsistent_with_hashed_event)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/00e5870f2e88/work/independent_review/check_contracts.py", line 65, in test_audit_rejects_completion_inconsistent_with_hashed_event
+    with self.assertRaises(RelayError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RelayError not raised
+
+======================================================================
+FAIL: test_cli_verifier_rejects_corrupt_completion (__main__.IndependentReview.test_cli_verifier_rejects_corrupt_completion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/00e5870f2e88/work/independent_review/check_contracts.py", line 82, in test_cli_verifier_rejects_corrupt_completion
+    with self.assertRaises(RelayError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RelayError not raised
+
+======================================================================
+FAIL: test_complete_replay_does_not_trust_corrupt_completion (__main__.IndependentReview.test_complete_replay_does_not_trust_corrupt_completion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/00e5870f2e88/work/independent_review/check_contracts.py", line 72, in test_complete_replay_does_not_trust_corrupt_completion
+    with self.assertRaises(RelayError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: RelayError not raised
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.027s
+
+FAILED (failures=3, errors=1)

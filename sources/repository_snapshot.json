@@ -1,0 +1,168 @@
+{
+  "accessed_at": "2026-11-21T23:06:04Z",
+  "source": "GitHub REST repository metadata through authenticated GitHub connector; stars are a snapshot, not quality evidence",
+  "repositories": [
+    {
+      "repo": "Gen-Verse/LatentMAS",
+      "stars": 1192,
+      "forks": 184,
+      "archived": false,
+      "license": "Apache-2.0",
+      "updated_at": "2026-11-20T10:02:35Z",
+      "pushed_at": "2026-06-18T06:56:18Z",
+      "default_branch": "main",
+      "description": "[ICML 2026 Spotlight] Latent Collaboration in Multi-Agent Systems"
+    },
+    {
+      "repo": "PennyroyalTea/gibberlink",
+      "stars": 4920,
+      "forks": 399,
+      "archived": false,
+      "license": "MIT",
+      "updated_at": "2026-11-20T13:56:15Z",
+      "pushed_at": "2025-07-28T06:49:52Z",
+      "default_branch": "main",
+      "description": "Two conversational AI agents switching from English to sound-level protocol after confirming they are both AI agents"
+    },
+    {
+      "repo": "a2aproject/A2A",
+      "stars": 26625,
+      "forks": 2710,
+      "archived": false,
+      "license": "Apache-2.0",
+      "updated_at": "2026-11-21T22:03:45Z",
+      "pushed_at": "2026-11-20T12:53:38Z",
+      "default_branch": "main",
+      "description": "Agent2Agent (A2A) is an open protocol enabling communication and interoperability between opaque agentic applications."
+    },
+    {
+      "repo": "modelcontextprotocol/modelcontextprotocol",
+      "stars": 9741,
+      "forks": 1920,
+      "archived": false,
+      "license": "NOASSERTION",
+      "updated_at": "2026-11-21T22:37:22Z",
+      "pushed_at": "2026-11-21T18:39:43Z",
+      "default_branch": "main",
+      "description": "Specification and documentation for the Model Context Protocol"
+    },
+    {
+      "repo": "LMCache/LMCache",
+      "stars": 12407,
+      "forks": 2175,
+      "archived": false,
+      "license": "Apache-2.0",
+      "updated_at": "2026-11-21T21:17:37Z",
+      "pushed_at": "2026-11-21T18:03:53Z",
+      "default_branch": "dev",
+      "description": "LMCache: Supercharge Your LLM with the Fastest KV Cache Layer"
+    },
+    {
+      "repo": "vllm-project/vllm",
+      "stars": 97319,
+      "forks": 25110,
+      "archived": false,
+      "license": "Apache-2.0",
+      "updated_at": "2026-11-21T22:46:34Z",
+      "pushed_at": "2026-11-21T19:20:00Z",
+      "default_branch": "main",
+      "description": "A high-throughput and memory-efficient inference and serving engine for LLMs"
+    },
+    {
+      "repo": "sgl-project/sglang",
+      "stars": 38905,
+      "forks": 10689,
+      "archived": false,
+      "license": "Apache-2.0",
+      "updated_at": "2026-11-21T20:37:10Z",
+      "pushed_at": "2026-11-21T23:01:15Z",
+      "default_branch": "main",
+      "description": "SGLang is a high-performance serving framework for large language models and multimodal models."
+    },
+    {
+      "repo": "microsoft/LLMLingua",
+      "stars": 6849,
+      "forks": 457,
+      "archived": false,
+      "license": "MIT",
+      "updated_at": "2026-11-21T20:48:59Z",
+      "pushed_at": "2026-11-09T16:46:04Z",
+      "default_branch": "main",
+      "description": "[EMNLP'23, ACL'24] To speed up LLMs' inference and enhance LLM's perceive of key information, compress the prompt and KV-Cache, which achieves up to 20x compression with minimal performance loss. "
+    },
+    {
+      "repo": "toon-format/toon",
+      "stars": 25641,
+      "forks": 1125,
+      "archived": false,
+      "license": "MIT",
+      "updated_at": "2026-11-21T14:06:29Z",
+      "pushed_at": "2026-11-11T13:52:44Z",
+      "default_branch": "main",
+      "description": "🎒 Token-Oriented Object Notation (TOON) – compact, human-readable serialization of JSON data for LLM prompts. TypeScript SDK, CLI, benchmarks."
+    },
+    {
+      "repo": "microsoft/autogen",
+      "stars": 61956,
+      "forks": 9407,
+      "archived": true,
+      "license": "CC-BY-4.0",
+      "updated_at": "2026-11-21T21:55:19Z",
+      "pushed_at": "2026-11-12T10:19:36Z",
+      "default_branch": "main",
+      "description": "A programming framework for agentic AI"
+    },
+    {
+      "repo": "langchain-ai/langgraph",
+      "stars": 45234,
+      "forks": 7814,
+      "archived": false,
+      "license": "MIT",
+      "updated_at": "2026-11-21T20:46:21Z",
+      "pushed_at": "2026-11-20T22:56:03Z",
+      "default_branch": "main",
+      "description": "Build resilient agents."
+    },
+    {
+      "repo": "crewAIInc/crewAI",
+      "stars": 61148,
+      "forks": 9233,
+      "archived": false,
+      "license": "MIT",
+      "updated_at": "2026-11-21T22:39:12Z",
+      "pushed_at": "2026-11-21T02:13:50Z",
+      "default_branch": "main",
+      "description": "Framework for orchestrating role-playing, autonomous AI agents. By fostering collaborative intelligence, CrewAI empowers agents to work together seamlessly, tackling complex tasks."
+    },
+    {
+      "repo": "VectorArc/avp-python",
+      "stars": 29,
+      "forks": 3,
+      "archived": false,
+      "license": "Apache-2.0",
+      "updated_at": "2026-11-11T18:34:35Z",
+      "pushed_at": "2026-04-26T15:30:38Z",
+      "default_branch": "main"
+    },
+    {
+      "repo": "yvgude/lean-ctx",
+      "stars": 3956,
+      "forks": 365,
+      "archived": false,
+      "license": "Apache-2.0",
+      "updated_at": "2026-11-20T12:18:15Z",
+      "pushed_at": "2026-11-18T05:56:31Z",
+      "default_branch": "main"
+    },
+    {
+      "repo": "ai-dynamo/dynamo",
+      "stars": 8543,
+      "forks": 1887,
+      "archived": false,
+      "license": "NOASSERTION",
+      "updated_at": "2026-11-21T17:26:49Z",
+      "pushed_at": "2026-11-21T23:03:07Z",
+      "default_branch": "main"
+    }
+  ]
+}

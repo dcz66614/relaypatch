@@ -1,0 +1,214 @@
+[
+  {
+    "source": "/workspace/scratch/00e5870f2e88/deliverable/01_PROJECT_PROPOSAL.md",
+    "target": "/workspace/scratch/00e5870f2e88/deliverable/01_PROJECT_PROPOSAL.docx",
+    "source_sha256": "f044962c0ce374a9a11872a7db260bf99d2e913fb823bf5972c9407a842154cf",
+    "docx_sha256": "28fb27bbfdcd5675d372c0e9162270fa00f7d1b46b043140885df1cc16aa9d69",
+    "content_blocks": 72,
+    "tables": 2,
+    "hyperlinks": 15,
+    "text_parity": "PASS",
+    "hyperlink_parity": "PASS",
+    "font": "Noto Sans CJK SC",
+    "body_pt": 11,
+    "paper": "Letter portrait",
+    "visual_qa": "PASS",
+    "source_frozen_hash_verified": true,
+    "page_count": 7,
+    "body_line_spacing_multiple": 1.14,
+    "render_command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/home/agent/.codex/skills/builtins/documents/render_docx.py",
+      "/workspace/scratch/00e5870f2e88/deliverable/01_PROJECT_PROPOSAL.docx",
+      "--output_dir",
+      "/workspace/scratch/00e5870f2e88/work/docx_qa/proposal_v2",
+      "--emit_pdf",
+      "--verbose"
+    ],
+    "render_exit_code": 0,
+    "visual_qa_method": "All final page PNGs opened individually at native resolution through view_image; inspected CJK glyphs, clipping, overlap, table layout, page breaks, identifiers, links and page numbering.",
+    "page_checks": [
+      {
+        "page": 1,
+        "png": "/workspace/scratch/00e5870f2e88/work/docx_qa/proposal_v2/page-1.png",
+        "status": "PASS",
+        "notes": "标题与版本信息完整；中英混排、引用及页码可读，无缺字或越界。"
+      },
+      {
+        "page": 2,
+        "png": "/workspace/scratch/00e5870f2e88/work/docx_qa/proposal_v2/page-2.png",
+        "status": "PASS",
+        "notes": "用户与痛点章节完整；加粗段首和超链接清晰，段落行距稳定。"
+      },
+      {
+        "page": 3,
+        "png": "/workspace/scratch/00e5870f2e88/work/docx_qa/proposal_v2/page-3.png",
+        "status": "PASS",
+        "notes": "产品承诺与使用体验章节完整；标题未孤立，正文及页脚无碰撞。"
+      },
+      {
+        "page": 4,
+        "png": "/workspace/scratch/00e5870f2e88/work/docx_qa/proposal_v2/page-4.png",
+        "status": "PASS",
+        "notes": "四列表格所有单元格可读且无裁切；后续段落与链接正常。"
+      },
+      {
+        "page": 5,
+        "png": "/workspace/scratch/00e5870f2e88/work/docx_qa/proposal_v2/page-5.png",
+        "status": "PASS",
+        "notes": "三列表格完整；架构与版本路线标题均连同正文显示，未留孤立标题。"
+      },
+      {
+        "page": 6,
+        "png": "/workspace/scratch/00e5870f2e88/work/docx_qa/proposal_v2/page-6.png",
+        "status": "PASS",
+        "notes": "版本路线与成功标准完整；最后段落按两行以上自然跨页，无文字裁切。"
+      },
+      {
+        "page": 7,
+        "png": "/workspace/scratch/00e5870f2e88/work/docx_qa/proposal_v2/page-7.png",
+        "status": "PASS",
+        "notes": "跨页段落、执行方式和证据边界完整；末尾段落不再独占空尾页。"
+      }
+    ],
+    "text_geometry_check": {
+      "status": "PASS",
+      "outside_safe_page_bounds": [],
+      "page_size_pt": [
+        612,
+        792
+      ]
+    },
+    "repeat_table_header_count": 2,
+    "repeat_table_header_note": "w:tblHeader is present on every table. Final tables fit on single pages, so a repeated header is not exercised in this rendering.",
+    "layout_iteration": {
+      "initial_pages": 8,
+      "initial_issue": "Last short paragraph/section occupied a mostly blank final page.",
+      "fix": "Reduced normal and list line spacing from 1.22 to 1.14; retained 11 pt body, Letter page size, content and link destinations.",
+      "final_pages": 7
+    },
+    "qa_artifacts_for_delivery": false,
+    "qa_completed_at_utc": "2026-11-21T23:21:10.624170+00:00"
+  },
+  {
+    "source": "/workspace/scratch/00e5870f2e88/deliverable/02_EXECUTION_PLAN.md",
+    "target": "/workspace/scratch/00e5870f2e88/deliverable/02_EXECUTION_PLAN.docx",
+    "source_sha256": "eb4439f0c0b6b82b8f7bdf66da693586a6ef8b8d383ce28cc56ba66c7a3bb33c",
+    "docx_sha256": "631c2ba7a2b25148f76981f39f7c3b185071634344d97813b051f7f3529dea81",
+    "content_blocks": 122,
+    "tables": 0,
+    "hyperlinks": 3,
+    "text_parity": "PASS",
+    "hyperlink_parity": "PASS",
+    "font": "Noto Sans CJK SC",
+    "body_pt": 11,
+    "paper": "Letter portrait",
+    "visual_qa": "PASS",
+    "source_frozen_hash_verified": true,
+    "page_count": 12,
+    "body_line_spacing_multiple": 1.14,
+    "render_command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/home/agent/.codex/skills/builtins/documents/render_docx.py",
+      "/workspace/scratch/00e5870f2e88/deliverable/02_EXECUTION_PLAN.docx",
+      "--output_dir",
+      "/workspace/scratch/00e5870f2e88/work/docx_qa/plan_v2",
+      "--emit_pdf",
+      "--verbose"
+    ],
+    "render_exit_code": 0,
+    "visual_qa_method": "All final page PNGs opened individually at native resolution through view_image; inspected CJK glyphs, clipping, overlap, table layout, page breaks, identifiers, links and page numbering.",
+    "page_checks": [
+      {
+        "page": 1,
+        "png": "/workspace/scratch/00e5870f2e88/work/docx_qa/plan_v2/page-1.png",
+        "status": "PASS",
+        "notes": "标题、版本信息与前三级章节清晰；代码路径和页码正常。"
+      },
+      {
+        "page": 2,
+        "png": "/workspace/scratch/00e5870f2e88/work/docx_qa/plan_v2/page-2.png",
+        "status": "PASS",
+        "notes": "状态标识符、接管命令三行代码块完整；W00 标题附带正文。"
+      },
+      {
+        "page": 3,
+        "png": "/workspace/scratch/00e5870f2e88/work/docx_qa/plan_v2/page-3.png",
+        "status": "PASS",
+        "notes": "W00 验收及 W01–W03 正文完整；长路径自然换行，无越界。"
+      },
+      {
+        "page": 4,
+        "png": "/workspace/scratch/00e5870f2e88/work/docx_qa/plan_v2/page-4.png",
+        "status": "PASS",
+        "notes": "W04–W06 标题和状态标识符清晰；跨页验收段落保持两行以上。"
+      },
+      {
+        "page": 5,
+        "png": "/workspace/scratch/00e5870f2e88/work/docx_qa/plan_v2/page-5.png",
+        "status": "PASS",
+        "notes": "W06 续段和 W07–W09 完整；长标识符自动换行但未裁切或增字。"
+      },
+      {
+        "page": 6,
+        "png": "/workspace/scratch/00e5870f2e88/work/docx_qa/plan_v2/page-6.png",
+        "status": "PASS",
+        "notes": "W10–W13 函数签名、正文和错误条件可读；无孤立标题。"
+      },
+      {
+        "page": 7,
+        "png": "/workspace/scratch/00e5870f2e88/work/docx_qa/plan_v2/page-7.png",
+        "status": "PASS",
+        "notes": "W13 验收、W14–W16 与 R2 章节完整；正文和页脚无碰撞。"
+      },
+      {
+        "page": 8,
+        "png": "/workspace/scratch/00e5870f2e88/work/docx_qa/plan_v2/page-8.png",
+        "status": "PASS",
+        "notes": "W17–W20 正文、箭头与链接完整；末行处于正文边界内，无裁切。"
+      },
+      {
+        "page": 9,
+        "png": "/workspace/scratch/00e5870f2e88/work/docx_qa/plan_v2/page-9.png",
+        "status": "PASS",
+        "notes": "W20 续段、W21–W23 及 R4 标题完整；无缺字或异常空白页。"
+      },
+      {
+        "page": 10,
+        "png": "/workspace/scratch/00e5870f2e88/work/docx_qa/plan_v2/page-10.png",
+        "status": "PASS",
+        "notes": "W23 续段及 W24–W26 完整；路径、引号和中英混排正常。"
+      },
+      {
+        "page": 11,
+        "png": "/workspace/scratch/00e5870f2e88/work/docx_qa/plan_v2/page-11.png",
+        "status": "PASS",
+        "notes": "W27、依赖、资源与验收章节完整；预算变量及底部段落可读。"
+      },
+      {
+        "page": 12,
+        "png": "/workspace/scratch/00e5870f2e88/work/docx_qa/plan_v2/page-12.png",
+        "status": "PASS",
+        "notes": "最终状态与关联证据章节完整；保留合理结束留白，页码为 12/12。"
+      }
+    ],
+    "text_geometry_check": {
+      "status": "PASS",
+      "outside_safe_page_bounds": [],
+      "page_size_pt": [
+        612,
+        792
+      ]
+    },
+    "repeat_table_header_count": 0,
+    "repeat_table_header_note": "w:tblHeader is present on every table. Final tables fit on single pages, so a repeated header is not exercised in this rendering.",
+    "layout_iteration": {
+      "initial_pages": 13,
+      "initial_issue": "Last short paragraph/section occupied a mostly blank final page.",
+      "fix": "Reduced normal and list line spacing from 1.22 to 1.14; retained 11 pt body, Letter page size, content and link destinations.",
+      "final_pages": 12
+    },
+    "qa_artifacts_for_delivery": false,
+    "qa_completed_at_utc": "2026-11-21T23:21:10.673064+00:00"
+  }
+]

@@ -1,0 +1,1439 @@
+{
+  "schema_version": "relaypatch.work_packages/1",
+  "generated_on": "2026-11-21",
+  "plan_source": "02_EXECUTION_PLAN.md",
+  "task_status_source": "tasks/progress.json",
+  "scope_note": "目标工作包，不是已实现清单；starter与既有审查仅为baseline。",
+  "roles": [
+    "execution_lead",
+    "implementation",
+    "evaluation",
+    "research",
+    "independent_review",
+    "release",
+    "documentation"
+  ],
+  "dependency_semantics": "dependencies为整包完成的硬依赖；preparatory_actions可在依赖等待时独立执行并保留证据，但不解除依赖、不将整包标DONE。",
+  "evidence_levels": [
+    "OFFLINE_VERIFIED",
+    "LIVE_VERIFIED",
+    "RESEARCH_VALIDATED"
+  ],
+  "tasks": [
+    {
+      "id": "W00",
+      "title": "核对起步包与基线",
+      "phase": "R0",
+      "owner_role": "execution_lead",
+      "dependencies": [],
+      "inputs": [
+        "00_START_HERE.md",
+        "02_EXECUTION_PLAN.md",
+        "03_TECHNICAL_SPEC.md",
+        "04_EVALUATION_PROTOCOL.md",
+        "relaypatch/IMPLEMENTATION_STATUS.md",
+        "reviews/code_review.md"
+      ],
+      "outputs": [
+        "artifacts/bootstrap/manifest.json",
+        "artifacts/W00/baseline_gap.md",
+        "artifacts/W00/source_manifest.json"
+      ],
+      "acceptance": [
+        "从交接根目录运行 python tasks/bootstrap.py，保存真实测试、demo、verify 和独立检查的退出码及日志",
+        "读取实现与目标差异，不把 starter 测试通过算作 W01–W27 完成",
+        "核验包摘要（如根目录已提供）并冻结本地源码 hash 或提交",
+        "明确 Python/OS 实测范围、无模型/GPU调用事实、下一可执行工作"
+      ],
+      "resources": {
+        "cpu": "local",
+        "network": "none_required",
+        "live_provider": "not_required",
+        "gpu": "not_required",
+        "external_publish": false
+      },
+      "preparatory_actions": [],
+      "evidence_directory": "artifacts/W00",
+      "done_requires": [
+        "对应版本全部验收项实际通过",
+        "命令、退出码、原始日志、源码摘要和限制已记录",
+        "独立审阅或指定验收器确认",
+        "progress.json 与 NEXT_ACTION.md 同步"
+      ],
+      "not_done_when": [
+        "只有接口、mock、设计文档或无法运行的命令",
+        "用离线 fixture 冒充真实 API、框架集成或 GPU 效果",
+        "所需外部资源缺失但整包被改为 DONE"
+      ]
+    },
+    {
+      "id": "W01",
+      "title": "固定数据规范与测试向量",
+      "phase": "R0",
+      "owner_role": "implementation",
+      "dependencies": [
+        "W00"
+      ],
+      "inputs": [
+        "03_TECHNICAL_SPEC.md",
+        "relaypatch/relaypatch/canonical.py",
+        "relaypatch/relaypatch/runtime.py"
+      ],
+      "outputs": [
+        "relaypatch/contracts/",
+        "relaypatch/relaypatch/canonical.py",
+        "relaypatch/tests/test_contracts.py",
+        "artifacts/W01/schema_mapping.md"
+      ],
+      "acceptance": [
+        "版本化 Envelope、ArtifactRef、TaskContract、Receipt、Capability 与未知字段策略",
+        "明确现有 relaypatch/0 到目标 schema 的转换，不静默改旧协议含义",
+        "至少12条规定的跨实现测试向量；拒绝重复键、浮点、非完整Unicode、歧义数字和超限",
+        "字段顺序不改变摘要；受保护值变化改变摘要；独立实现可复算"
+      ],
+      "resources": {
+        "cpu": "local",
+        "network": "none_required",
+        "live_provider": "not_required",
+        "gpu": "not_required",
+        "external_publish": false
+      },
+      "preparatory_actions": [],
+      "evidence_directory": "artifacts/W01",
+      "done_requires": [
+        "对应版本全部验收项实际通过",
+        "命令、退出码、原始日志、源码摘要和限制已记录",
+        "独立审阅或指定验收器确认",
+        "progress.json 与 NEXT_ACTION.md 同步"
+      ],
+      "not_done_when": [
+        "只有接口、mock、设计文档或无法运行的命令",
+        "用离线 fixture 冒充真实 API、框架集成或 GPU 效果",
+        "所需外部资源缺失但整包被改为 DONE"
+      ]
+    },
+    {
+      "id": "W02",
+      "title": "对象存储与授权作用域",
+      "phase": "R0",
+      "owner_role": "implementation",
+      "dependencies": [
+        "W01"
+      ],
+      "inputs": [
+        "relaypatch/contracts/",
+        "relaypatch/relaypatch/store.py",
+        "03_TECHNICAL_SPEC.md"
+      ],
+      "outputs": [
+        "relaypatch/relaypatch/store.py",
+        "relaypatch/tests/test_store.py",
+        "artifacts/W02/scope_and_expiry.md"
+      ],
+      "acceptance": [
+        "不可变对象含作用域、摘要、媒体类型、字节数和有效期；授权来源为可信宿主",
+        "跨任务/租户、过期、破坏、超限读取明确拒绝",
+        "重复put幂等、事务中断后恢复；不自动抓URL或执行内容",
+        "对象失效不全局清库；单用户本地范围不宣称网络多租户认证"
+      ],
+      "resources": {
+        "cpu": "local",
+        "network": "none_required",
+        "live_provider": "not_required",
+        "gpu": "not_required",
+        "external_publish": false
+      },
+      "preparatory_actions": [],
+      "evidence_directory": "artifacts/W02",
+      "done_requires": [
+        "对应版本全部验收项实际通过",
+        "命令、退出码、原始日志、源码摘要和限制已记录",
+        "独立审阅或指定验收器确认",
+        "progress.json 与 NEXT_ACTION.md 同步"
+      ],
+      "not_done_when": [
+        "只有接口、mock、设计文档或无法运行的命令",
+        "用离线 fixture 冒充真实 API、框架集成或 GPU 效果",
+        "所需外部资源缺失但整包被改为 DONE"
+      ]
+    },
+    {
+      "id": "W03",
+      "title": "精确差量与版本冲突",
+      "phase": "R0",
+      "owner_role": "implementation",
+      "dependencies": [
+        "W02"
+      ],
+      "inputs": [
+        "relaypatch/contracts/",
+        "relaypatch/relaypatch/store.py"
+      ],
+      "outputs": [
+        "relaypatch/relaypatch/delta.py",
+        "relaypatch/tests/test_delta.py",
+        "artifacts/W03/cas_results.json"
+      ],
+      "acceptance": [
+        "delta包含base_digest/base_version/expected_result_digest及版本",
+        "仅顶层set/delete，拒绝保护字段、重复操作、无效删除和隐式数组编辑",
+        "同事务比较更新；stale、乱序、重放和真实并发冲突不能部分生效",
+        "缺base取准确当前对象，不让模型猜测；仅报告实测字节，不换算token费用"
+      ],
+      "resources": {
+        "cpu": "local",
+        "network": "none_required",
+        "live_provider": "not_required",
+        "gpu": "not_required",
+        "external_publish": false
+      },
+      "preparatory_actions": [],
+      "evidence_directory": "artifacts/W03",
+      "done_requires": [
+        "对应版本全部验收项实际通过",
+        "命令、退出码、原始日志、源码摘要和限制已记录",
+        "独立审阅或指定验收器确认",
+        "progress.json 与 NEXT_ACTION.md 同步"
+      ],
+      "not_done_when": [
+        "只有接口、mock、设计文档或无法运行的命令",
+        "用离线 fixture 冒充真实 API、框架集成或 GPU 效果",
+        "所需外部资源缺失但整包被改为 DONE"
+      ]
+    },
+    {
+      "id": "W04",
+      "title": "控制消息、根任务预算与幂等",
+      "phase": "R0",
+      "owner_role": "implementation",
+      "dependencies": [
+        "W01"
+      ],
+      "inputs": [
+        "03_TECHNICAL_SPEC.md",
+        "relaypatch/relaypatch/runtime.py",
+        "relaypatch/relaypatch/store.py"
+      ],
+      "outputs": [
+        "relaypatch/relaypatch/control.py",
+        "relaypatch/relaypatch/runtime.py",
+        "relaypatch/tests/test_control.py",
+        "artifacts/W04/lineage_budget_trace.json"
+      ],
+      "acceptance": [
+        "ACK/progress/heartbeat/retry_notification由代码处理，只有合法task-ready产生执行意图",
+        "可信宿主分配root_task_id与lineage_id；子task/handoff换ID不能重置根预算",
+        "执行意图、调用、费用预留、修复预算持久化；重启与并发不超额",
+        "相同agent对无新产物/通过条件变化时有界阻断；独立根任务互不误阻",
+        "重复ACK100次无额外执行；相同key不同载荷冲突；不宣称全局exactly-once"
+      ],
+      "resources": {
+        "cpu": "local",
+        "network": "none_required",
+        "live_provider": "not_required",
+        "gpu": "not_required",
+        "external_publish": false
+      },
+      "preparatory_actions": [],
+      "evidence_directory": "artifacts/W04",
+      "done_requires": [
+        "对应版本全部验收项实际通过",
+        "命令、退出码、原始日志、源码摘要和限制已记录",
+        "独立审阅或指定验收器确认",
+        "progress.json 与 NEXT_ACTION.md 同步"
+      ],
+      "not_done_when": [
+        "只有接口、mock、设计文档或无法运行的命令",
+        "用离线 fixture 冒充真实 API、框架集成或 GPU 效果",
+        "所需外部资源缺失但整包被改为 DONE"
+      ]
+    },
+    {
+      "id": "W05",
+      "title": "会话epoch与材料交付记录",
+      "phase": "R0",
+      "owner_role": "implementation",
+      "dependencies": [
+        "W02",
+        "W04"
+      ],
+      "inputs": [
+        "relaypatch/contracts/",
+        "relaypatch/relaypatch/store.py",
+        "relaypatch/relaypatch/runtime.py"
+      ],
+      "outputs": [
+        "relaypatch/relaypatch/session.py",
+        "relaypatch/relaypatch/materialize.py",
+        "relaypatch/tests/test_materialize.py",
+        "artifacts/W05/lifecycle_matrix.json"
+      ],
+      "acceptance": [
+        "区分存储可读、worker物化、本请求已送入与provider可续接四层证据",
+        "绑定provider/model可观测revision/session/epoch/request/对象与片段",
+        "重启、截断、摘要、模型/模板/系统指令变化后旧收据不能省略必需材料",
+        "closed revision不可见记unknown；hash和收据不等于模型理解/记忆",
+        "完整对象回退与256字段投影限制分开；原独立257字段回归保持通过"
+      ],
+      "resources": {
+        "cpu": "local",
+        "network": "none_required",
+        "live_provider": "not_required",
+        "gpu": "not_required",
+        "external_publish": false
+      },
+      "preparatory_actions": [],
+      "evidence_directory": "artifacts/W05",
+      "done_requires": [
+        "对应版本全部验收项实际通过",
+        "命令、退出码、原始日志、源码摘要和限制已记录",
+        "独立审阅或指定验收器确认",
+        "progress.json 与 NEXT_ACTION.md 同步"
+      ],
+      "not_done_when": [
+        "只有接口、mock、设计文档或无法运行的命令",
+        "用离线 fixture 冒充真实 API、框架集成或 GPU 效果",
+        "所需外部资源缺失但整包被改为 DONE"
+      ]
+    },
+    {
+      "id": "W06",
+      "title": "费用账本与未知成本",
+      "phase": "R0",
+      "owner_role": "implementation",
+      "dependencies": [
+        "W01"
+      ],
+      "inputs": [
+        "03_TECHNICAL_SPEC.md",
+        "04_EVALUATION_PROTOCOL.md",
+        "relaypatch/relaypatch/costs.py"
+      ],
+      "outputs": [
+        "relaypatch/relaypatch/usage.py",
+        "relaypatch/tests/test_usage.py",
+        "artifacts/W06/usage_mapping_contract.json"
+      ],
+      "acceptance": [
+        "Decimal金额；raw_usage保留；数量来源与金额来源分别标识",
+        "cache included/separate与reasoning included口径测试无重复计数",
+        "unknown不变0，list_price_estimate不冒充invoice，字符估算不冒充provider usage",
+        "费用预留和结算幂等；超时结果未知不释放潜在已花额度",
+        "托管GPU不重复计费，自托管秒/租用时长/费率分摊分列"
+      ],
+      "resources": {
+        "cpu": "local",
+        "network": "none_required",
+        "live_provider": "not_required",
+        "gpu": "not_required",
+        "external_publish": false
+      },
+      "preparatory_actions": [],
+      "evidence_directory": "artifacts/W06",
+      "done_requires": [
+        "对应版本全部验收项实际通过",
+        "命令、退出码、原始日志、源码摘要和限制已记录",
+        "独立审阅或指定验收器确认",
+        "progress.json 与 NEXT_ACTION.md 同步"
+      ],
+      "not_done_when": [
+        "只有接口、mock、设计文档或无法运行的命令",
+        "用离线 fixture 冒充真实 API、框架集成或 GPU 效果",
+        "所需外部资源缺失但整包被改为 DONE"
+      ]
+    },
+    {
+      "id": "W07",
+      "title": "离线完整演示与可安装包",
+      "phase": "R0",
+      "owner_role": "implementation",
+      "dependencies": [
+        "W03",
+        "W04",
+        "W05",
+        "W06"
+      ],
+      "inputs": [
+        "relaypatch/",
+        "artifacts/W01/",
+        "artifacts/W02/",
+        "artifacts/W03/",
+        "artifacts/W04/",
+        "artifacts/W05/",
+        "artifacts/W06/"
+      ],
+      "outputs": [
+        "relaypatch/relaypatch/cli.py",
+        "relaypatch/examples/",
+        "relaypatch/README.md",
+        "relaypatch/dist/",
+        "artifacts/W07/install_matrix.json"
+      ],
+      "acceptance": [
+        "任务提交、差量冲突、重复ACK、会话重启、补齐、验收、账本贯通",
+        "不生成假模型答案；模型/GPU/商业账单均标未测",
+        "从wheel干净安装，帮助/demo/verify可运行，schema与必要示例可取得",
+        "实际验证Linux/Windows目标命令；不可用环境标NOT_RUN，不猜兼容",
+        "R0证据标签仅OFFLINE_VERIFIED"
+      ],
+      "resources": {
+        "cpu": "local",
+        "network": "none_required",
+        "live_provider": "not_required",
+        "gpu": "not_required",
+        "external_publish": false
+      },
+      "preparatory_actions": [],
+      "evidence_directory": "artifacts/W07",
+      "done_requires": [
+        "对应版本全部验收项实际通过",
+        "命令、退出码、原始日志、源码摘要和限制已记录",
+        "独立审阅或指定验收器确认",
+        "progress.json 与 NEXT_ACTION.md 同步"
+      ],
+      "not_done_when": [
+        "只有接口、mock、设计文档或无法运行的命令",
+        "用离线 fixture 冒充真实 API、框架集成或 GPU 效果",
+        "所需外部资源缺失但整包被改为 DONE"
+      ]
+    },
+    {
+      "id": "W08",
+      "title": "能力探测与供应商合同",
+      "phase": "R1",
+      "owner_role": "implementation",
+      "dependencies": [
+        "W07"
+      ],
+      "inputs": [
+        "03_TECHNICAL_SPEC.md",
+        "relaypatch/relaypatch/capabilities.py",
+        "官方供应商SDK与固定版本文档"
+      ],
+      "outputs": [
+        "relaypatch/relaypatch/adapters/base.py",
+        "relaypatch/relaypatch/adapters/capabilities.py",
+        "artifacts/W08/capability_matrix.json"
+      ],
+      "acceptance": [
+        "文本、工具、usage、超时、模型ID与会话行为有清楚合同",
+        "official文档声明和实际probe证据分列；未测能力不能填true",
+        "原生ID/embedding/KV默认false，OpenAI-compatible不推断扩展同等",
+        "需付费的probe先过预算；API变更产生新记录"
+      ],
+      "resources": {
+        "cpu": "local",
+        "network": "read_only_official_docs; paid_probe_only_if_authorized",
+        "live_provider": "not_required",
+        "gpu": "not_required",
+        "external_publish": false
+      },
+      "preparatory_actions": [
+        "整理官方SDK版本、类型与错误合同；实现明确unsupported的缺省行为",
+        "准备probe脚本但无授权额度不执行付费调用"
+      ],
+      "evidence_directory": "artifacts/W08",
+      "done_requires": [
+        "对应版本全部验收项实际通过",
+        "命令、退出码、原始日志、源码摘要和限制已记录",
+        "独立审阅或指定验收器确认",
+        "progress.json 与 NEXT_ACTION.md 同步"
+      ],
+      "not_done_when": [
+        "只有接口、mock、设计文档或无法运行的命令",
+        "用离线 fixture 冒充真实 API、框架集成或 GPU 效果",
+        "所需外部资源缺失但整包被改为 DONE"
+      ]
+    },
+    {
+      "id": "W09",
+      "title": "两个真实portable适配器",
+      "phase": "R1",
+      "owner_role": "implementation",
+      "dependencies": [
+        "W08",
+        "W06"
+      ],
+      "inputs": [
+        "artifacts/W08/capability_matrix.json",
+        "relaypatch/relaypatch/adapters/base.py",
+        "已授权的两家provider配置"
+      ],
+      "outputs": [
+        "relaypatch/relaypatch/adapters/",
+        "relaypatch/tests/integration/",
+        "artifacts/W09/live_request_evidence.json"
+      ],
+      "acceptance": [
+        "OpenAI与Anthropic或Gemini中的两家真实请求贯通，模型名来自配置",
+        "每家成功、超时、认证错误、usage保存、结构化结果不合格路径有证据",
+        "记录configured/returned_model、request_id、resolved_revision/visibility；不猜权重",
+        "日志无密钥；无keys或额度保留BLOCKED_EXTERNAL；mock仅解析单元测试"
+      ],
+      "resources": {
+        "cpu": "local",
+        "network": "authorized_provider_endpoints",
+        "live_provider": "required_for_full_acceptance",
+        "gpu": "not_required",
+        "external_publish": false,
+        "budget_refs": [
+          "live_provider_budget_usd",
+          "max_single_request_usd"
+        ]
+      },
+      "preparatory_actions": [
+        "完成请求映射、响应解析、schema和错误分类的离线测试",
+        "读取已有授权记录与环境变量名称，不打印值；生成准确恢复条件"
+      ],
+      "evidence_directory": "artifacts/W09",
+      "done_requires": [
+        "对应版本全部验收项实际通过",
+        "命令、退出码、原始日志、源码摘要和限制已记录",
+        "独立审阅或指定验收器确认",
+        "progress.json 与 NEXT_ACTION.md 同步"
+      ],
+      "not_done_when": [
+        "只有接口、mock、设计文档或无法运行的命令",
+        "用离线 fixture 冒充真实 API、框架集成或 GPU 效果",
+        "所需外部资源缺失但整包被改为 DONE"
+      ]
+    },
+    {
+      "id": "W10",
+      "title": "接收方精确材料编译",
+      "phase": "R1",
+      "owner_role": "implementation",
+      "dependencies": [
+        "W07"
+      ],
+      "inputs": [
+        "03_TECHNICAL_SPEC.md",
+        "relaypatch/contracts/",
+        "relaypatch/relaypatch/materialize.py"
+      ],
+      "outputs": [
+        "relaypatch/relaypatch/compiler.py",
+        "relaypatch/tests/test_compiler.py",
+        "artifacts/W10/coverage_cases.json"
+      ],
+      "acceptance": [
+        "compile_handoff按合同选择精确字段/原文/补丁并关联来源",
+        "保留objective、约束、单位、时点、错误、待决问题与验收引用",
+        "否定词、币种、时区、代码漂移、删除字段与超长引用均覆盖",
+        "预算不足返回未满足字段，不静默截断；默认无额外摘要LLM"
+      ],
+      "resources": {
+        "cpu": "local",
+        "network": "none_required",
+        "live_provider": "not_required",
+        "gpu": "not_required",
+        "external_publish": false
+      },
+      "preparatory_actions": [],
+      "evidence_directory": "artifacts/W10",
+      "done_requires": [
+        "对应版本全部验收项实际通过",
+        "命令、退出码、原始日志、源码摘要和限制已记录",
+        "独立审阅或指定验收器确认",
+        "progress.json 与 NEXT_ACTION.md 同步"
+      ],
+      "not_done_when": [
+        "只有接口、mock、设计文档或无法运行的命令",
+        "用离线 fixture 冒充真实 API、框架集成或 GPU 效果",
+        "所需外部资源缺失但整包被改为 DONE"
+      ]
+    },
+    {
+      "id": "W11",
+      "title": "可信验收与有限修复",
+      "phase": "R1",
+      "owner_role": "implementation",
+      "dependencies": [
+        "W09",
+        "W10"
+      ],
+      "inputs": [
+        "03_TECHNICAL_SPEC.md",
+        "relaypatch/relaypatch/adapters/",
+        "relaypatch/relaypatch/compiler.py"
+      ],
+      "outputs": [
+        "relaypatch/relaypatch/verification/",
+        "relaypatch/tests/test_recovery.py",
+        "artifacts/W11/end_to_end_recovery.json"
+      ],
+      "acceptance": [
+        "结构化比较与代码补丁+冻结测试两类验收器，命令来自可信配置",
+        "代码在隔离工作树受限执行，默认无网络；模型不能改验收器",
+        "信息缺失最多2次定向补齐+1次完整授权回退；401/403/预算/隔离错误阻断",
+        "传输重试尊重Retry-After/deadline/余款；unknown副作用先核对",
+        "真实合流路径验收；通过仅证明指定后置条件"
+      ],
+      "resources": {
+        "cpu": "local",
+        "network": "authorized_provider_endpoints",
+        "live_provider": "required_for_full_acceptance",
+        "gpu": "not_required",
+        "external_publish": false,
+        "budget_refs": [
+          "live_provider_budget_usd",
+          "max_single_request_usd"
+        ]
+      },
+      "preparatory_actions": [
+        "实现确定性验收器与离线恢复状态负例",
+        "准备真实适配器挂接点；占位响应不算end-to-end通过"
+      ],
+      "evidence_directory": "artifacts/W11",
+      "done_requires": [
+        "对应版本全部验收项实际通过",
+        "命令、退出码、原始日志、源码摘要和限制已记录",
+        "独立审阅或指定验收器确认",
+        "progress.json 与 NEXT_ACTION.md 同步"
+      ],
+      "not_done_when": [
+        "只有接口、mock、设计文档或无法运行的命令",
+        "用离线 fixture 冒充真实 API、框架集成或 GPU 效果",
+        "所需外部资源缺失但整包被改为 DONE"
+      ]
+    },
+    {
+      "id": "W12",
+      "title": "强基线与完整交接实验",
+      "phase": "R1",
+      "owner_role": "evaluation",
+      "dependencies": [
+        "W11",
+        "W06"
+      ],
+      "inputs": [
+        "04_EVALUATION_PROTOCOL.md",
+        "relaypatch/relaypatch/verification/",
+        "两家已验证适配器"
+      ],
+      "outputs": [
+        "relaypatch/bench/baselines/",
+        "relaypatch/bench/compare.py",
+        "artifacts/W12/preregistration.json",
+        "artifacts/W12/results/"
+      ],
+      "acceptance": [
+        "至少优化单agent、原生handoff、原生缓存、固定规则引用及RelayPatch",
+        "冻结任务/信息权限/版本/预算/评分，按来源簇划分，holdout不调参",
+        "随机执行顺序，冷/热缓存分层，完整失败/重试/回退入账",
+        "按04功效与非劣程序执行；资源不足结论INCONCLUSIVE而非放宽标准",
+        "主张总收益需真实完整任务，不以字节或kernel微基准替代"
+      ],
+      "resources": {
+        "cpu": "local",
+        "network": "authorized_provider_endpoints",
+        "live_provider": "required_for_full_acceptance",
+        "gpu": "not_required",
+        "external_publish": false,
+        "budget_refs": [
+          "live_provider_budget_usd",
+          "max_single_request_usd"
+        ]
+      },
+      "preparatory_actions": [
+        "实现无API的任务生成器、评分器、split/hash和统计脚本",
+        "生成费用/样本预算估算及完整preregistration草案；真实结果目录保持空或NOT_RUN"
+      ],
+      "evidence_directory": "artifacts/W12",
+      "done_requires": [
+        "对应版本全部验收项实际通过",
+        "命令、退出码、原始日志、源码摘要和限制已记录",
+        "独立审阅或指定验收器确认",
+        "progress.json 与 NEXT_ACTION.md 同步"
+      ],
+      "not_done_when": [
+        "只有接口、mock、设计文档或无法运行的命令",
+        "用离线 fixture 冒充真实 API、框架集成或 GPU 效果",
+        "所需外部资源缺失但整包被改为 DONE"
+      ]
+    },
+    {
+      "id": "W13",
+      "title": "本地报告与可重放导出",
+      "phase": "R1",
+      "owner_role": "implementation",
+      "dependencies": [
+        "W12"
+      ],
+      "inputs": [
+        "artifacts/W12/results/",
+        "relaypatch/relaypatch/usage.py"
+      ],
+      "outputs": [
+        "relaypatch/relaypatch/report.py",
+        "relaypatch/examples/report.html",
+        "artifacts/W13/report.json",
+        "artifacts/W13/report_validation.json"
+      ],
+      "acceptance": [
+        "脱网HTML与JSON数值一致，首页含任务结果、费用完整度、次数与基线差",
+        "全部图有单位/样本量，unknown不填0，数据不能执行HTML或JavaScript",
+        "事件可追溯触发、材料与回退；请求结构脱敏",
+        "提供可重放trace；真实效果与offline fixture分开"
+      ],
+      "resources": {
+        "cpu": "local",
+        "network": "none_required",
+        "live_provider": "not_required",
+        "gpu": "not_required",
+        "external_publish": false
+      },
+      "preparatory_actions": [
+        "用明确标记的offline fixture完成静态报告渲染和转义测试",
+        "结果适配接口可提前编写，但没有真实W12输入不认完整效果报告"
+      ],
+      "evidence_directory": "artifacts/W13",
+      "done_requires": [
+        "对应版本全部验收项实际通过",
+        "命令、退出码、原始日志、源码摘要和限制已记录",
+        "独立审阅或指定验收器确认",
+        "progress.json 与 NEXT_ACTION.md 同步"
+      ],
+      "not_done_when": [
+        "只有接口、mock、设计文档或无法运行的命令",
+        "用离线 fixture 冒充真实 API、框架集成或 GPU 效果",
+        "所需外部资源缺失但整包被改为 DONE"
+      ]
+    },
+    {
+      "id": "W14",
+      "title": "R1发行候选验收",
+      "phase": "R1",
+      "owner_role": "release",
+      "dependencies": [
+        "W07",
+        "W09",
+        "W11",
+        "W12",
+        "W13"
+      ],
+      "inputs": [
+        "relaypatch/dist/",
+        "artifacts/W09/",
+        "artifacts/W11/",
+        "artifacts/W12/",
+        "artifacts/W13/"
+      ],
+      "outputs": [
+        "artifacts/W14/release_candidate/",
+        "artifacts/W14/capability_matrix.json",
+        "artifacts/W14/release_decision.md"
+      ],
+      "acceptance": [
+        "干净wheel安装后真实两供应商完整工作流与核心负例通过",
+        "README安装、配置、一处hook由真实代码验证",
+        "只写已测模型/版本，成本未成立则删省钱标题并标诊断实验",
+        "资源/质量阻塞准确列出；没有外发授权只形成完整可审阅发行候选"
+      ],
+      "resources": {
+        "cpu": "local",
+        "network": "authorized_provider_endpoints",
+        "live_provider": "required_for_full_acceptance",
+        "gpu": "not_required",
+        "external_publish": false,
+        "budget_refs": [
+          "live_provider_budget_usd",
+          "max_single_request_usd"
+        ]
+      },
+      "preparatory_actions": [
+        "准备release清单、版本与支持矩阵生成器",
+        "无需外发可构建本地候选；live验收缺失时不贴LIVE_VERIFIED"
+      ],
+      "evidence_directory": "artifacts/W14",
+      "done_requires": [
+        "对应版本全部验收项实际通过",
+        "命令、退出码、原始日志、源码摘要和限制已记录",
+        "独立审阅或指定验收器确认",
+        "progress.json 与 NEXT_ACTION.md 同步"
+      ],
+      "not_done_when": [
+        "只有接口、mock、设计文档或无法运行的命令",
+        "用离线 fixture 冒充真实 API、框架集成或 GPU 效果",
+        "所需外部资源缺失但整包被改为 DONE"
+      ]
+    },
+    {
+      "id": "W15",
+      "title": "LangGraph薄层接入",
+      "phase": "R2",
+      "owner_role": "implementation",
+      "dependencies": [
+        "W14"
+      ],
+      "inputs": [
+        "稳定R1 SDK",
+        "固定版LangGraph官方文档/包"
+      ],
+      "outputs": [
+        "relaypatch/relaypatch/integrations/langgraph.py",
+        "relaypatch/examples/langgraph/",
+        "artifacts/W15/integration.json"
+      ],
+      "acceptance": [
+        "只接handoff边，不夺取工具/并行/checkpoint所有权",
+        "接入前后同图结果、恢复、并行分支、自定义工具和不兼容状态验证",
+        "控制事件不进入模型历史，真实宿主调用计数可审阅",
+        "只声明实测框架版本；框架mock不算集成"
+      ],
+      "resources": {
+        "cpu": "local",
+        "network": "official_framework_sources_and_authorized_providers",
+        "live_provider": "required_for_full_acceptance",
+        "gpu": "not_required",
+        "external_publish": false,
+        "budget_refs": [
+          "live_provider_budget_usd",
+          "max_single_request_usd"
+        ]
+      },
+      "preparatory_actions": [
+        "阅读固定框架接口，准备薄层设计与本地真实框架确定性例子",
+        "本地工具图可测协议行为；未用真实LLM不得称费用节省"
+      ],
+      "evidence_directory": "artifacts/W15",
+      "done_requires": [
+        "对应版本全部验收项实际通过",
+        "命令、退出码、原始日志、源码摘要和限制已记录",
+        "独立审阅或指定验收器确认",
+        "progress.json 与 NEXT_ACTION.md 同步"
+      ],
+      "not_done_when": [
+        "只有接口、mock、设计文档或无法运行的命令",
+        "用离线 fixture 冒充真实 API、框架集成或 GPU 效果",
+        "所需外部资源缺失但整包被改为 DONE"
+      ]
+    },
+    {
+      "id": "W16",
+      "title": "MCP工具与宿主控制接入",
+      "phase": "R2",
+      "owner_role": "implementation",
+      "dependencies": [
+        "W14"
+      ],
+      "inputs": [
+        "稳定R1 SDK",
+        "固定版MCP官方规范与SDK"
+      ],
+      "outputs": [
+        "relaypatch/relaypatch/integrations/mcp.py",
+        "relaypatch/examples/mcp/",
+        "artifacts/W16/host_trace.json"
+      ],
+      "acceptance": [
+        "stdio工具offer/need/deliver/complete/inspect，schema区分bytes/token",
+        "真实工具discover、非法输入、取消、超时往返通过",
+        "ACK由宿主拦截/代码消费，必须在真实宿主测是否唤醒模型",
+        "HTTP须独立认证/访问控制/限额后才发布；MCP不宣称latent"
+      ],
+      "resources": {
+        "cpu": "local",
+        "network": "official_protocol_sources_and_authorized_host",
+        "live_provider": "required_for_full_acceptance",
+        "gpu": "not_required",
+        "external_publish": false,
+        "budget_refs": [
+          "live_provider_budget_usd",
+          "max_single_request_usd"
+        ]
+      },
+      "preparatory_actions": [
+        "实现真实本地stdio协议往返和schema测试",
+        "宿主未具备模型计数观测时标不具备零调用证据"
+      ],
+      "evidence_directory": "artifacts/W16",
+      "done_requires": [
+        "对应版本全部验收项实际通过",
+        "命令、退出码、原始日志、源码摘要和限制已记录",
+        "独立审阅或指定验收器确认",
+        "progress.json 与 NEXT_ACTION.md 同步"
+      ],
+      "not_done_when": [
+        "只有接口、mock、设计文档或无法运行的命令",
+        "用离线 fixture 冒充真实 API、框架集成或 GPU 效果",
+        "所需外部资源缺失但整包被改为 DONE"
+      ]
+    },
+    {
+      "id": "W17",
+      "title": "A2A标准绑定",
+      "phase": "R2",
+      "owner_role": "implementation",
+      "dependencies": [
+        "W15",
+        "W16"
+      ],
+      "inputs": [
+        "已验证SDK与MCP接入",
+        "固定版A2A规范"
+      ],
+      "outputs": [
+        "relaypatch/relaypatch/integrations/a2a.py",
+        "artifacts/W17/interoperability.json"
+      ],
+      "acceptance": [
+        "task/artifact/state映射固定版A2A标准字段或协商扩展",
+        "不向不支持方发送必需私有字段；原协议对象可导出",
+        "两种独立实际实现验证往返、取消、重复、不可达材料和大对象",
+        "A2A路由能力不替代tensor消费能力"
+      ],
+      "resources": {
+        "cpu": "local",
+        "network": "official_protocol_sources_and_local_test_peers",
+        "live_provider": "not_required",
+        "gpu": "not_required",
+        "external_publish": false
+      },
+      "preparatory_actions": [
+        "准备字段映射与扩展协商测试向量",
+        "可完成真实本地协议互操作准备，但等待R1/R2完整支持范围确认"
+      ],
+      "evidence_directory": "artifacts/W17",
+      "done_requires": [
+        "对应版本全部验收项实际通过",
+        "命令、退出码、原始日志、源码摘要和限制已记录",
+        "独立审阅或指定验收器确认",
+        "progress.json 与 NEXT_ACTION.md 同步"
+      ],
+      "not_done_when": [
+        "只有接口、mock、设计文档或无法运行的命令",
+        "用离线 fixture 冒充真实 API、框架集成或 GPU 效果",
+        "所需外部资源缺失但整包被改为 DONE"
+      ]
+    },
+    {
+      "id": "W18",
+      "title": "三个可重放完整场景",
+      "phase": "R2",
+      "owner_role": "implementation",
+      "dependencies": [
+        "W15",
+        "W16"
+      ],
+      "inputs": [
+        "已验证框架与provider适配",
+        "04_EVALUATION_PROTOCOL.md"
+      ],
+      "outputs": [
+        "relaypatch/examples/code_repair/",
+        "relaypatch/examples/data_validation/",
+        "relaypatch/examples/hybrid_research/",
+        "artifacts/W18/scenario_results.json"
+      ],
+      "acceptance": [
+        "代码修复、结构化数据核验、混合云本地研究三流程实际贯通",
+        "各含从零命令、产物、故障注入和强基线",
+        "只用合成或授权数据，不连接交易/账户操作",
+        "demo不是客户访谈或市场匹配证明；所有模型usage实际记录"
+      ],
+      "resources": {
+        "cpu": "local",
+        "network": "authorized_provider_endpoints",
+        "live_provider": "required_for_full_acceptance",
+        "gpu": "not_required",
+        "external_publish": false,
+        "budget_refs": [
+          "live_provider_budget_usd",
+          "max_single_request_usd"
+        ]
+      },
+      "preparatory_actions": [
+        "准备许可清楚的fixture、可信验收器和流程图",
+        "不把预生成文本、mock框架或离线流程算真实完整场景"
+      ],
+      "evidence_directory": "artifacts/W18",
+      "done_requires": [
+        "对应版本全部验收项实际通过",
+        "命令、退出码、原始日志、源码摘要和限制已记录",
+        "独立审阅或指定验收器确认",
+        "progress.json 与 NEXT_ACTION.md 同步"
+      ],
+      "not_done_when": [
+        "只有接口、mock、设计文档或无法运行的命令",
+        "用离线 fixture 冒充真实 API、框架集成或 GPU 效果",
+        "所需外部资源缺失但整包被改为 DONE"
+      ]
+    },
+    {
+      "id": "W19",
+      "title": "原生token ID实验",
+      "phase": "R3",
+      "owner_role": "research",
+      "dependencies": [
+        "W07"
+      ],
+      "inputs": [
+        "07_NATIVE_RESEARCH_PLAN.md",
+        "真实支持ID的固定引擎与模型"
+      ],
+      "outputs": [
+        "relaypatch/relaypatch/native/token_ids.py",
+        "artifacts/W19/manifest.json",
+        "artifacts/W19/equivalence_and_cost.json"
+      ],
+      "acceptance": [
+        "G0–G5适用门槛；实际输入接口而非数字文本prompt",
+        "比较完整接收input_ids/mask/位置，覆盖中文、特殊token和模板边界",
+        "分开CPU编解码、bytes、prefill和E2E；不宣称已省生成/账单",
+        "不等价进入输入变化实验；微小收益只保留引擎细节"
+      ],
+      "resources": {
+        "cpu": "local",
+        "network": "approved_model_sources_if_not_cached",
+        "live_provider": "not_required",
+        "gpu": "required_for_effect_claims",
+        "external_publish": false,
+        "budget_refs": [
+          "gpu_budget_hours",
+          "native.max_training_configurations",
+          "native.max_research_rounds"
+        ]
+      },
+      "preparatory_actions": [
+        "实现manifest/schema/拒绝路径及实验脚本",
+        "准备本地tokenizer检查；没有真实推理不填性能结果"
+      ],
+      "evidence_directory": "artifacts/W19",
+      "done_requires": [
+        "对应版本全部验收项实际通过",
+        "命令、退出码、原始日志、源码摘要和限制已记录",
+        "独立审阅或指定验收器确认",
+        "progress.json 与 NEXT_ACTION.md 同步"
+      ],
+      "not_done_when": [
+        "只有接口、mock、设计文档或无法运行的命令",
+        "用离线 fixture 冒充真实 API、框架集成或 GPU 效果",
+        "所需外部资源缺失但整包被改为 DONE"
+      ]
+    },
+    {
+      "id": "W20",
+      "title": "同模型KV导入与传输",
+      "phase": "R3",
+      "owner_role": "research",
+      "dependencies": [
+        "W19"
+      ],
+      "inputs": [
+        "07_NATIVE_RESEARCH_PLAN.md",
+        "W19固定模型/引擎",
+        "已审阅AVP或官方connector"
+      ],
+      "outputs": [
+        "relaypatch/relaypatch/native/kv.py",
+        "artifacts/W20/compatibility.json",
+        "artifacts/W20/benchmark/"
+      ],
+      "acceptance": [
+        "精确权重、adapter、模板、token前缀、mask、位置、cached_length、layout、dtype与scope匹配",
+        "拒绝同形状不同权重、前缀/位置/租户错配、损坏和非法载荷",
+        "先next-token logits与固定解码，再任务质量",
+        "比较完整prefill及原生prefix cache；同机/跨进程/网络分别报告",
+        "导出导入/映射/网络/显存/失败回退全部计入"
+      ],
+      "resources": {
+        "cpu": "local",
+        "network": "approved_model_sources_if_not_cached",
+        "live_provider": "not_required",
+        "gpu": "required_for_effect_claims",
+        "external_publish": false,
+        "budget_refs": [
+          "gpu_budget_hours",
+          "native.max_training_configurations",
+          "native.max_research_rounds"
+        ]
+      },
+      "preparatory_actions": [
+        "实现有界不可执行tensor格式与版本验证器",
+        "建立网络和cache条件清单；模拟传输不算真实GPU性能"
+      ],
+      "evidence_directory": "artifacts/W20",
+      "done_requires": [
+        "对应版本全部验收项实际通过",
+        "命令、退出码、原始日志、源码摘要和限制已记录",
+        "独立审阅或指定验收器确认",
+        "progress.json 与 NEXT_ACTION.md 同步"
+      ],
+      "not_done_when": [
+        "只有接口、mock、设计文档或无法运行的命令",
+        "用离线 fixture 冒充真实 API、框架集成或 GPU 效果",
+        "所需外部资源缺失但整包被改为 DONE"
+      ]
+    },
+    {
+      "id": "W21",
+      "title": "原生路线评测准入",
+      "phase": "R3",
+      "owner_role": "evaluation",
+      "dependencies": [
+        "W19",
+        "W20"
+      ],
+      "inputs": [
+        "artifacts/W19/",
+        "artifacts/W20/",
+        "04_EVALUATION_PROTOCOL.md",
+        "07_NATIVE_RESEARCH_PLAN.md"
+      ],
+      "outputs": [
+        "relaypatch/relaypatch/native/admission.py",
+        "artifacts/W21/route_records/",
+        "artifacts/W21/invalidation_matrix.json"
+      ],
+      "acceptance": [
+        "绑定方向/模型/引擎/方法/参数/任务族/长度/hop/数据split与区间",
+        "能力、实施、实验证据和本次调度分开，未知版本拒绝",
+        "模型或模板/量化/引擎/映射器变更失效",
+        "无真实backend或结果保持unsupported；记录不是语义正确性证书"
+      ],
+      "resources": {
+        "cpu": "local",
+        "network": "approved_model_sources_if_not_cached",
+        "live_provider": "not_required",
+        "gpu": "required_for_effect_claims",
+        "external_publish": false,
+        "budget_refs": [
+          "gpu_budget_hours",
+          "native.max_training_configurations",
+          "native.max_research_rounds"
+        ]
+      },
+      "preparatory_actions": [
+        "编写准入记录schema、到期与版本失效负例",
+        "缺数据只交付模板，不生成passed=true占位认证"
+      ],
+      "evidence_directory": "artifacts/W21",
+      "done_requires": [
+        "对应版本全部验收项实际通过",
+        "命令、退出码、原始日志、源码摘要和限制已记录",
+        "独立审阅或指定验收器确认",
+        "progress.json 与 NEXT_ACTION.md 同步"
+      ],
+      "not_done_when": [
+        "只有接口、mock、设计文档或无法运行的命令",
+        "用离线 fixture 冒充真实 API、框架集成或 GPU 效果",
+        "所需外部资源缺失但整包被改为 DONE"
+      ]
+    },
+    {
+      "id": "W22",
+      "title": "单对异构latent复现",
+      "phase": "R4",
+      "owner_role": "research",
+      "dependencies": [
+        "W07"
+      ],
+      "inputs": [
+        "07_NATIVE_RESEARCH_PLAN.md",
+        "sources/source_index.md",
+        "许可允许且真实可用的上游实现/权重"
+      ],
+      "outputs": [
+        "relaypatch/research/heterogeneous/",
+        "artifacts/W22/reproduction_manifest.json",
+        "artifacts/W22/training_and_inference_ledger.json"
+      ],
+      "acceptance": [
+        "选一个有序模型对，核验代码/权重/许可/资源后运行作者最小设置",
+        "训练/校准/验证/盲测分离，最多预注册两配置，全部训练成本入账",
+        "SwaT文本+tokenizer、XKV双方prefill按方法真实计入",
+        "复现与原创自有任务实验分别标签；单对结果不写全厂商",
+        "无资源BLOCKED_EXTERNAL；两轮预算后按证据停止"
+      ],
+      "resources": {
+        "cpu": "local",
+        "network": "approved_model_sources_if_not_cached",
+        "live_provider": "not_required",
+        "gpu": "required_for_effect_claims",
+        "external_publish": false,
+        "budget_refs": [
+          "gpu_budget_hours",
+          "native.max_training_configurations",
+          "native.max_research_rounds"
+        ]
+      },
+      "preparatory_actions": [
+        "做代码/许可/权重可取得性检查和预算估算",
+        "准备训练/评测脚本与数据分区；假tensor和mock结果不算复现"
+      ],
+      "evidence_directory": "artifacts/W22",
+      "done_requires": [
+        "对应版本全部验收项实际通过",
+        "命令、退出码、原始日志、源码摘要和限制已记录",
+        "独立审阅或指定验收器确认",
+        "progress.json 与 NEXT_ACTION.md 同步"
+      ],
+      "not_done_when": [
+        "只有接口、mock、设计文档或无法运行的命令",
+        "用离线 fixture 冒充真实 API、框架集成或 GPU 效果",
+        "所需外部资源缺失但整包被改为 DONE"
+      ]
+    },
+    {
+      "id": "W23",
+      "title": "多跳、版本漂移与回退",
+      "phase": "R4",
+      "owner_role": "research",
+      "dependencies": [
+        "W21",
+        "W22"
+      ],
+      "inputs": [
+        "artifacts/W21/route_records/",
+        "artifacts/W22/",
+        "07_NATIVE_RESEARCH_PLAN.md"
+      ],
+      "outputs": [
+        "artifacts/W23/hop_results/",
+        "artifacts/W23/route_decision.json",
+        "artifacts/W23/negative_results.md"
+      ],
+      "acceptance": [
+        "1/2/4/8跳阶梯，纯转发链与执行新任务链分开",
+        "数值、单位、否定、来源与代码行为逐跳检查，方向与模型链分层",
+        "记录转换lineage；单跳不得默认为多跳/聚合通过",
+        "版本/长度/任务漂移触发失效；完整回退计费",
+        "两轮未过质量与总收益停止默认产品化，保留负结果"
+      ],
+      "resources": {
+        "cpu": "local",
+        "network": "approved_model_sources_if_not_cached",
+        "live_provider": "not_required",
+        "gpu": "required_for_effect_claims",
+        "external_publish": false,
+        "budget_refs": [
+          "gpu_budget_hours",
+          "native.max_training_configurations",
+          "native.max_research_rounds"
+        ]
+      },
+      "preparatory_actions": [
+        "准备lineage与hop范围拒绝测试、明确多发送者单独实验",
+        "无GPU仅验证协议门槛，不填写多跳质量成绩"
+      ],
+      "evidence_directory": "artifacts/W23",
+      "done_requires": [
+        "对应版本全部验收项实际通过",
+        "命令、退出码、原始日志、源码摘要和限制已记录",
+        "独立审阅或指定验收器确认",
+        "progress.json 与 NEXT_ACTION.md 同步"
+      ],
+      "not_done_when": [
+        "只有接口、mock、设计文档或无法运行的命令",
+        "用离线 fixture 冒充真实 API、框架集成或 GPU 效果",
+        "所需外部资源缺失但整包被改为 DONE"
+      ]
+    },
+    {
+      "id": "W24",
+      "title": "故障注入与独立审查",
+      "phase": "QUALITY",
+      "owner_role": "independent_review",
+      "dependencies": [
+        "W07"
+      ],
+      "inputs": [
+        "03_TECHNICAL_SPEC.md",
+        "04_EVALUATION_PROTOCOL.md",
+        "当时真实源码diff/日志",
+        "reviews/code_review.md"
+      ],
+      "outputs": [
+        "artifacts/W24/review.md",
+        "artifacts/W24/repro/",
+        "artifacts/W24/before_after/"
+      ],
+      "acceptance": [
+        "独立审阅当时声明可用路径；不得提示审阅者预期漏洞",
+        "scope/重放/乱序/预算/缺usage/超限/epoch/native拒绝/部分副作用超时按实际能力覆盖",
+        "缺陷先最小复现，修后相关回归；未实现路径标NOT_RUN或unsupported",
+        "检查哈希事件与mutable completion一致、完整大对象fallback回归",
+        "后续新增真实能力须重新审阅对应版本，不将早期审查外推"
+      ],
+      "resources": {
+        "cpu": "local",
+        "network": "none_required",
+        "live_provider": "not_required",
+        "gpu": "not_required",
+        "external_publish": false
+      },
+      "preparatory_actions": [
+        "可立即阅读starter独立审查证据作为baseline",
+        "后续工作包未完成不妨碍提前发现当前实现缺陷，但不冒记整包DONE"
+      ],
+      "evidence_directory": "artifacts/W24",
+      "done_requires": [
+        "对应版本全部验收项实际通过",
+        "命令、退出码、原始日志、源码摘要和限制已记录",
+        "独立审阅或指定验收器确认",
+        "progress.json 与 NEXT_ACTION.md 同步"
+      ],
+      "not_done_when": [
+        "只有接口、mock、设计文档或无法运行的命令",
+        "用离线 fixture 冒充真实 API、框架集成或 GPU 效果",
+        "所需外部资源缺失但整包被改为 DONE"
+      ]
+    },
+    {
+      "id": "W25",
+      "title": "供应链与发布质量",
+      "phase": "QUALITY",
+      "owner_role": "release",
+      "dependencies": [
+        "W07",
+        "W24"
+      ],
+      "inputs": [
+        "relaypatch/",
+        "artifacts/W24/",
+        "已实现能力矩阵"
+      ],
+      "outputs": [
+        "relaypatch/NOTICE",
+        "relaypatch/CONTRIBUTING.md",
+        "relaypatch/SECURITY.md",
+        "relaypatch/CHANGELOG.md",
+        "artifacts/W25/release_manifest.json"
+      ],
+      "acceptance": [
+        "分别核查代码/论文/数据/模型许可，不打包未授权原文或权重",
+        "源码与可用历史密钥扫描，fixture仅明确假值",
+        "wheel干净安装/必要资源/Windows与Linux实际验证，未测项不得跳过变绿",
+        "锁定依赖、源码或commit摘要、测试环境、支持与失效范围",
+        "当前阶段发行候选不暗示未来live/native已完成"
+      ],
+      "resources": {
+        "cpu": "local",
+        "network": "read_only_license_and_dependency_metadata",
+        "live_provider": "not_required",
+        "gpu": "not_required",
+        "external_publish": false
+      },
+      "preparatory_actions": [
+        "整理LICENSE/NOTICE/安全范围/变更记录与本地wheel流程",
+        "没有平台runner时记录该平台BLOCKED_EXTERNAL并继续其他真实验证"
+      ],
+      "evidence_directory": "artifacts/W25",
+      "done_requires": [
+        "对应版本全部验收项实际通过",
+        "命令、退出码、原始日志、源码摘要和限制已记录",
+        "独立审阅或指定验收器确认",
+        "progress.json 与 NEXT_ACTION.md 同步"
+      ],
+      "not_done_when": [
+        "只有接口、mock、设计文档或无法运行的命令",
+        "用离线 fixture 冒充真实 API、框架集成或 GPU 效果",
+        "所需外部资源缺失但整包被改为 DONE"
+      ]
+    },
+    {
+      "id": "W26",
+      "title": "发布材料与增长准备",
+      "phase": "GROWTH",
+      "owner_role": "documentation",
+      "dependencies": [
+        "W18",
+        "W25"
+      ],
+      "inputs": [
+        "artifacts/W18/",
+        "artifacts/W25/",
+        "真实demo与benchmark结果"
+      ],
+      "outputs": [
+        "artifacts/W26/README.en.md",
+        "artifacts/W26/README.zh.md",
+        "artifacts/W26/demo_recording/",
+        "artifacts/W26/community_drafts/"
+      ],
+      "acceptance": [
+        "英文主README、中文说明、90秒真实演示、对照报告及3个可跑示例",
+        "标题限定任务/版本/样本；不以无分母百分比宣传",
+        "原生通道显式实验性，支持表靠近安装步骤",
+        "社区介绍仅草稿；没有明确授权不发送或发布；无遥测默认开启",
+        "不造star/客户反馈/并购关系，合法公开汇总和自愿反馈分开"
+      ],
+      "resources": {
+        "cpu": "local",
+        "network": "optional_read_only_public_feedback",
+        "live_provider": "not_required",
+        "gpu": "not_required",
+        "external_publish": false
+      },
+      "preparatory_actions": [
+        "先准备诚实描述当前离线核心的草稿，不借未来效果填数字",
+        "整理社区发布模板与可下载报告占位说明；不对外发送"
+      ],
+      "evidence_directory": "artifacts/W26",
+      "done_requires": [
+        "对应版本全部验收项实际通过",
+        "命令、退出码、原始日志、源码摘要和限制已记录",
+        "独立审阅或指定验收器确认",
+        "progress.json 与 NEXT_ACTION.md 同步"
+      ],
+      "not_done_when": [
+        "只有接口、mock、设计文档或无法运行的命令",
+        "用离线 fixture 冒充真实 API、框架集成或 GPU 效果",
+        "所需外部资源缺失但整包被改为 DONE"
+      ]
+    },
+    {
+      "id": "W27",
+      "title": "证据驱动的产品取舍",
+      "phase": "DECISION",
+      "owner_role": "execution_lead",
+      "dependencies": [
+        "W12",
+        "W14",
+        "W18"
+      ],
+      "inputs": [
+        "artifacts/W12/",
+        "artifacts/W14/",
+        "artifacts/W18/",
+        "已有且合法的真实使用证据"
+      ],
+      "outputs": [
+        "artifacts/W27/decision.md",
+        "artifacts/W27/next_scope.json",
+        "tasks/NEXT_ACTION.md"
+      ],
+      "acceptance": [
+        "下一阶段限一个有证据的问题，或有理由停止/转插件/转基准工具",
+        "用日志、实际实验或公开issue支持决定；没有客户反馈明确unknown",
+        "不把部署/使用演示改名为市场匹配证明",
+        "研究支线失败不阻塞便携产品；新投入需可执行预算",
+        "已授权可达工作完成且剩余阻塞有证据/恢复命令时结束本轮"
+      ],
+      "resources": {
+        "cpu": "local",
+        "network": "none_required",
+        "live_provider": "not_required",
+        "gpu": "not_required",
+        "external_publish": false
+      },
+      "preparatory_actions": [
+        "预先建立决策模板与独立产品/插件两种判据",
+        "真实结果缺失时保留待决，不捏造采用率或采购意向"
+      ],
+      "evidence_directory": "artifacts/W27",
+      "done_requires": [
+        "对应版本全部验收项实际通过",
+        "命令、退出码、原始日志、源码摘要和限制已记录",
+        "独立审阅或指定验收器确认",
+        "progress.json 与 NEXT_ACTION.md 同步"
+      ],
+      "not_done_when": [
+        "只有接口、mock、设计文档或无法运行的命令",
+        "用离线 fixture 冒充真实 API、框架集成或 GPU 效果",
+        "所需外部资源缺失但整包被改为 DONE"
+      ]
+    }
+  ]
+}
