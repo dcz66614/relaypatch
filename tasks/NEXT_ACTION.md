@@ -1,4 +1,13 @@
-# 下一步：R15 PASS / GitHub 公开上传待发（FINAL_VERDICT: PASS 已获准）
+# 下一步：R15 PASS / GitHub 公开上传已完成（2026-12-01）
+
+## GitHub 公开上传已完成（2026-12-01，主 agent，SSH 推送，零模型调用）
+
+- **仓库**：https://github.com/dcz66614/relaypatch（公开，Apache-2.0，默认分支 main，HEAD `26446f7`）。Sam 把本 VM 的 SSH 公钥（指纹 SHA256:ydW2FR3S…）加进 dcz66614 账号并新建空公开库；推送走 SSH（ssh.github.com:443，经 CONNECT 隧道）。
+- **上传集**：排除方案，861 文件、52,878,692 B，按 `artifacts/R15/upload_file_manifest_exclude.txt`（SHA256 `0d1be06a…`，含 test_report 修复后版本）。5 个 W12 大日志未推（Drive 仍是完整归档）。分 4 批提交：`84d9720`（90 文件）、`30fb9df`（58 文件）、`c24be40`（138 文件）、`26446f7`（577 文件），每批 fetch 后 diff 为空。
+- **推送后验证**：全新目录干净克隆逐文件 SHA256 与清单比对 861/861 一致，0 缺失/不符/多余；wheel `e0fe7905…` 一致；干净 venv 装 wheel 成功，demo-full status OFFLINE_VERIFIED（model_calls 0），verify PASS；登出视角 Public + Apache-2.0 + HEAD `26446f7…`；克隆树无密钥文件。推送记录 `artifacts/R15/github_push_record.md`。
+- **本文件与 progress.json 同步**：`tasks/progress.json` current_task 改为上传已完成，notes 21 → 22 条；两文件随第 5 批提交推入，Drive 上的副本落后一版，是否同步由主聊定。
+
+**当前状态（2026-11-30 收尾时，历史记录，见上节更新）：R15 PASS / GitHub 公开上传待发。**
 
 **当前状态：R15 PASS / GitHub 公开上传待发（2026-11-30，R15 收尾同步完成，零模型调用）。R15 终审 PASS（2026-11-30 20:05 GMT 发送，同一新对话第 5/5 轮、本对话最后一轮，GPT-6.2 Extra High，菜单确认 "6.2 极高"，GPT 工作 14 分 45 秒，约 20:20 GMT 回复完成；裁决原文 `artifacts/R15/gpt_r15_verdict.md`，9,991 B，SHA256 `c27f6f7a…`）。FINAL_VERDICT: PASS。P1-R8-02 CLOSED；W11 CLOSED（受限执行环境范围）；R15 wheel（`e0fe7905…`，170,474 B，41 条目）正式接受为发行候选；GitHub 公开上传已获准，待执行。GPT 独立核验：wheel 身份 / RECORD 40/40 / 打包文件逐字节一致；干净环境 R15 新测试 5/5、R14 测试 13/13；全量套件 390 OK、standalone 111 OK、验证器 20/20、离线验收 12/12、第 13 步 EXEMPTED — NOT RUN；R14 与 R15 wheel 仅 verifiers.py 与 RECORD 两项不同；Drive 265 文件 264 MATCH + 1 自指行 0 MISMATCH。正式 live3 结论仍 INCONCLUSIVE；P0 0。非阻断：live3 仍 INCONCLUSIVE；Python 3.11 / Windows 未测；OOM / kill-asap 边界未证实。`tasks/progress.json` 已改为 R15_PASS / current_task GitHub 公开上传待执行。**
 
